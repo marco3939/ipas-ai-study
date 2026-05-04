@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧠 科目一 心智圖 — 人工智慧技術應用規劃</title>
+<style>
+:root { --accent: #059669; --bg-top: #d1fae5; }
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: #f9fafb;
+    color: #1f2329;
+    margin: 0; padding: 0;
+    line-height: 1.7;
+}
+.header {
+    background: linear-gradient(135deg, #d1fae5, #fef3c7);
+    padding: 24px 28px 20px;
+    border-bottom: 3px solid #059669;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+}
+.header h1 { margin: 0 0 4px; font-size: 22px; color: #059669; }
+.header .sub { font-size: 13px; color: #5e6470; }
+.toc-toggle {
+    position: absolute; right: 16px; top: 24px;
+    background: #059669; color: #fff; border: none;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px;
+    cursor: pointer; font-weight: 600;
+}
+.layout { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; }
+.toc {
+    flex-shrink: 0; width: 260px; padding: 20px 16px;
+    border-right: 1px solid #e3e6eb; height: calc(100vh - 80px);
+    overflow-y: auto; position: sticky; top: 80px;
+    font-size: 13px; line-height: 1.6; background: #fff;
+}
+.toc h3 { font-size: 12px; color: #5e6470; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+.toc a { display: block; color: #1f2329; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+.toc a:hover { background: #f1f5f9; color: #059669; }
+.toc a.h2 { font-weight: 700; color: #059669; margin-top: 6px; }
+.toc a.h3 { padding-left: 14px; }
+.toc a.h4 { padding-left: 24px; font-size: 12px; color: #5e6470; }
+.content {
+    flex: 1; padding: 24px 32px;
+    max-width: 920px;
+    word-break: break-word;
+}
+.content h1, .content h2, .content h3, .content h4 {
+    color: #059669;
+    margin-top: 26px; margin-bottom: 10px; font-weight: 700;
+    scroll-margin-top: 90px;
+}
+.content h1 { font-size: 24px; border-bottom: 2px solid #059669; padding-bottom: 8px; }
+.content h2 { font-size: 20px; border-bottom: 1px solid #e3e6eb; padding-bottom: 6px; }
+.content h3 { font-size: 17px; }
+.content h4 { font-size: 15px; color: #2e3540; }
+.content p, .content li { font-size: 14px; }
+.content code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 3px;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 13px;
+    color: #db2777;
+}
+.content pre {
+    background: #1f2329; color: #e3e6eb; padding: 14px 18px;
+    border-radius: 8px; overflow-x: auto; font-size: 12.5px;
+    line-height: 1.55;
+}
+.content pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+.content table {
+    border-collapse: collapse; width: 100%; margin: 12px 0;
+    font-size: 13px;
+}
+.content table th, .content table td {
+    border: 1px solid #e3e6eb; padding: 8px 12px; text-align: left;
+    vertical-align: top;
+}
+.content table th { background: #f8fafc; font-weight: 700; color: #059669; }
+.content table tr:nth-child(2n) td { background: #fafbfc; }
+.content blockquote {
+    border-left: 4px solid #059669;
+    background: #f8fafc; padding: 8px 14px; margin: 12px 0;
+    color: #5e6470; font-size: 13.5px; border-radius: 0 6px 6px 0;
+}
+.content hr { border: none; border-top: 1px dashed #d8dde4; margin: 28px 0; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 4px 0; }
+.content strong { color: #1f2329; }
+.content a { color: #059669; }
+.search-box {
+    width: 100%; padding: 6px 10px; border: 1px solid #d8dde4;
+    border-radius: 6px; font-size: 13px; margin-bottom: 12px; font-family: inherit;
+}
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .toc { display: none; }
+    .toc.show { display: block; width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid #e3e6eb; }
+    .content { padding: 16px; }
+    .toc-toggle { display: block; }
+}
+@media (min-width: 769px) {
+    .toc-toggle { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🧠 科目一 心智圖 — 人工智慧技術應用規劃</h1>
+  <div class="sub">L211 / L212 / L213 三大塊階層展開</div>
+  <button class="toc-toggle" type="button">📋 目錄</button>
+</div>
+<div class="layout">
+  <aside class="toc"><input class="search-box" id="search" placeholder="🔍 搜尋章節...">
+<h3>目錄</h3>
+<a class="h2" href="#l211-ai-相關技術應用">L211 AI 相關技術應用</a>
+<a class="h3" href="#l21101-自然語言處理-nlp">L21101 自然語言處理(NLP)</a>
+<a class="h4" href="#技術演進四階段">技術演進四階段</a>
+<a class="h4" href="#前處理技術">前處理技術</a>
+<a class="h4" href="#詞向量-詞嵌入光譜">詞向量 / 詞嵌入光譜</a>
+<a class="h4" href="#transformer-架構">Transformer 架構</a>
+<a class="h4" href="#nlp-任務類型">NLP 任務類型</a>
+<a class="h4" href="#評估指標">評估指標</a>
+<a class="h4" href="#進階技術">進階技術</a>
+<a class="h3" href="#l21102-電腦視覺-cv">L21102 電腦視覺(CV)</a>
+<a class="h4" href="#任務四階層">任務四階層</a>
+<a class="h4" href="#cnn-元件">CNN 元件</a>
+<a class="h4" href="#經典-cnn-架構演進">經典 CNN 架構演進</a>
+<a class="h4" href="#進階模型">進階模型</a>
+<a class="h4" href="#評估指標">評估指標</a>
+<a class="h4" href="#標註方式">標註方式</a>
+<a class="h4" href="#風險與治理">風險與治理</a>
+<a class="h3" href="#l21103-生成式-ai">L21103 生成式 AI</a>
+<a class="h4" href="#黃仁勳-ai-四階段-2025-ces">黃仁勳 AI 四階段(2025 CES)</a>
+<a class="h4" href="#鑑別式-vs-生成式">鑑別式 vs 生成式</a>
+<a class="h4" href="#生成模型四大家族">生成模型四大家族</a>
+<a class="h4" href="#應用領域">應用領域</a>
+<a class="h4" href="#風險與治理">風險與治理</a>
+<a class="h4" href="#評估指標">評估指標</a>
+<a class="h3" href="#l21104-多模態-ai">L21104 多模態 AI</a>
+<a class="h4" href="#模態類型">模態類型</a>
+<a class="h4" href="#演進三階段">演進三階段</a>
+<a class="h4" href="#融合策略">融合策略</a>
+<a class="h4" href="#代表模型">代表模型</a>
+<a class="h4" href="#應用情境">應用情境</a>
+<a class="h2" href="#l212-ai-導入評估規劃">L212 AI 導入評估規劃</a>
+<a class="h3" href="#l21201-ai-導入評估">L21201 AI 導入評估</a>
+<a class="h4" href="#業務需求分析">業務需求分析</a>
+<a class="h4" href="#技術可行性評估">技術可行性評估</a>
+<a class="h4" href="#成本效益分析">成本效益分析</a>
+<a class="h4" href="#組織成熟度盤點">組織成熟度盤點</a>
+<a class="h4" href="#風險辨識">風險辨識</a>
+<a class="h4" href="#poc-概念驗證">POC(概念驗證)</a>
+<a class="h3" href="#l21202-ai-導入規劃">L21202 AI 導入規劃</a>
+<a class="h4" href="#規劃核心原則">規劃核心原則</a>
+<a class="h4" href="#人力資源角色">人力資源角色</a>
+<a class="h4" href="#任務分解與時程">任務分解與時程</a>
+<a class="h4" href="#跨部門協作">跨部門協作</a>
+<a class="h4" href="#任務追蹤工具">任務追蹤工具</a>
+<a class="h4" href="#三種導入模式">三種導入模式</a>
+<a class="h3" href="#l21203-ai-風險管理">L21203 AI 風險管理</a>
+<a class="h4" href="#風險類型三層">風險類型三層</a>
+<a class="h4" href="#gdpr-七大資料主體權利">GDPR 七大資料主體權利</a>
+<a class="h4" href="#風險評估工具">風險評估工具</a>
+<a class="h4" href="#xai-可解釋-ai">XAI 可解釋 AI</a>
+<a class="h2" href="#l213-ai-技術應用與系統部署">L213 AI 技術應用與系統部署</a>
+<a class="h3" href="#l21301-數據準備與模型選擇">L21301 數據準備與模型選擇</a>
+<a class="h3" href="#l21302-ai-技術系統集成與部署">L21302 AI 技術系統集成與部署</a>
+<a class="h4" href="#部署模式">部署模式</a>
+<a class="h4" href="#容器化與編排">容器化與編排</a>
+<a class="h4" href="#高吞吐架構">高吞吐架構</a>
+<a class="h4" href="#mlops-流程">MLOps 流程</a>
+<a class="h4" href="#部署策略">部署策略</a>
+<a class="h4" href="#漂移偵測">漂移偵測</a>
+<a class="h4" href="#工具">工具</a>
+<a class="h4" href="#不可否認性-金融監管">不可否認性(金融監管)</a>
+<a class="h4" href="#對抗性攻擊防禦">對抗性攻擊防禦</a></aside>
+  <main class="content">
+    <h1>科目一 人工智慧技術應用規劃(L21)</h1>
+<h2 id="l211-ai-相關技術應用">L211 AI 相關技術應用</h2>
+<h3 id="l21101-自然語言處理-nlp">L21101 自然語言處理(NLP)</h3>
+<h4 id="技術演進四階段">技術演進四階段</h4>
+<ul>
+<li>規則式方法(1980s–1990s)</li>
+<li>ELIZA、專家系統</li>
+<li>限制:無法理解語意、擴展性差</li>
+<li>統計語言模型(1990s–2010s)</li>
+<li>N-gram、HMM、CRF</li>
+<li>限制:無法捕捉長距離依賴</li>
+<li>深度學習時代(2010s)</li>
+<li>RNN、LSTM、GRU</li>
+<li>限制:訓練時間長、難以並行</li>
+<li>預訓練語言模型(2018–至今)</li>
+<li>BERT、GPT、T5、RoBERTa</li>
+<li>自注意力機制、雙向上下文</li>
+</ul>
+<h4 id="前處理技術">前處理技術</h4>
+<ul>
+<li>Tokenization 分詞</li>
+<li>中文需斷詞字典或子詞 BPE</li>
+<li>POS Tagging 詞性標注</li>
+<li>Lemmatization 詞形還原</li>
+<li>running → run(保留語意)</li>
+<li>Stemming 詞幹提取</li>
+<li>happiness → happi(快但結果未必有效字)</li>
+<li>Stopword Removal 停用詞移除</li>
+</ul>
+<h4 id="詞向量-詞嵌入光譜">詞向量 / 詞嵌入光譜</h4>
+<ul>
+<li>純離散表示</li>
+<li>One-hot Encoding(高維稀疏、無語意)</li>
+<li>Bag of Words(忽略順序)</li>
+<li>統計型表示</li>
+<li>TF-IDF(TF × IDF)</li>
+<li>公式:TF=詞頻/總詞數,IDF=log(|D|/含詞文件數)</li>
+<li>長文本陷阱:常見詞權重被放大</li>
+<li>統計共現</li>
+<li>N-grams(短範圍上下文)</li>
+<li>靜態詞嵌入(分布式)</li>
+<li>Word2Vec(預測式)<ul>
+<li>CBOW:上下文預測中心詞,收斂快</li>
+<li>Skip-gram:中心詞預測上下文,低頻詞效果佳</li>
+</ul>
+</li>
+<li>GloVe(共現統計式 + 矩陣分解)</li>
+<li>FastText(子詞 n-gram,可處理 OOV)</li>
+<li>語境型詞嵌入(動態)</li>
+<li>ELMo(BiLSTM)</li>
+<li>BERT(雙向 Transformer + MLM)</li>
+<li>GPT(單向 Transformer + 自迴歸)</li>
+</ul>
+<h4 id="transformer-架構">Transformer 架構</h4>
+<ul>
+<li>核心元件</li>
+<li>Self-Attention 自注意力<ul>
+<li>解決長距離依賴</li>
+<li>全平行架構</li>
+</ul>
+</li>
+<li>Multi-head Attention<ul>
+<li>從不同表示子空間捕捉多樣化關聯</li>
+</ul>
+</li>
+<li>Positional Encoding 位置編碼<ul>
+<li>補回順序資訊(Self-Attention 本身對順序不變)</li>
+</ul>
+</li>
+<li>Encoder-Decoder</li>
+<li>Feed-Forward Network</li>
+<li>Residual Connection + Layer Normalization</li>
+<li>易考陷阱</li>
+<li>Multi-head 不是為了省參數或加速</li>
+<li>Attention Collapse → 對策:稀疏化約束</li>
+</ul>
+<h4 id="nlp-任務類型">NLP 任務類型</h4>
+<ul>
+<li>文本分類 / 情感分析(Sentiment Analysis)</li>
+<li>判斷正向 / 負向 / 中性</li>
+<li>命名實體辨識(NER)</li>
+<li>人名、地名、組織、金額、日期</li>
+<li>機器翻譯(NMT)</li>
+<li>自動摘要</li>
+<li>對話系統 / 問答</li>
+<li>主題建模(LDA)</li>
+</ul>
+<h4 id="評估指標">評估指標</h4>
+<ul>
+<li>BLEU(機器翻譯)</li>
+<li>n-gram 重疊 + 簡短懲罰</li>
+<li>ROUGE(自動摘要)</li>
+<li>ROUGE-N、ROUGE-L、ROUGE-S</li>
+<li>人工評估(流暢性、準確性)</li>
+</ul>
+<h4 id="進階技術">進階技術</h4>
+<ul>
+<li>Prompt Engineering 提示工程</li>
+<li>Few-shot / Zero-shot / Chain-of-Thought</li>
+<li>Fine-tuning 微調</li>
+<li>RAG 檢索增強生成</li>
+<li>比喻:LLM 閉卷、RAG 開卷</li>
+<li>檢索階段挑戰:語意相似但意圖不符</li>
+<li>工具:Faiss、ScaNN</li>
+<li>低資源語言 → Back-Translation 反向翻譯</li>
+<li>多任務學習(任務間競爭 → Loss 權重平衡)</li>
+</ul>
+<hr />
+<h3 id="l21102-電腦視覺-cv">L21102 電腦視覺(CV)</h3>
+<h4 id="任務四階層">任務四階層</h4>
+<ul>
+<li>影像分類(Image Classification)</li>
+<li>整張圖片貼一個標籤</li>
+<li>物件偵測(Object Detection)</li>
+<li>邊界框 + 類別</li>
+<li>模型:YOLO(快)、Faster R-CNN(準)、SSD(平衡)</li>
+<li>語意分割(Semantic Segmentation)</li>
+<li>像素分類但不分實體</li>
+<li>模型:FCN、U-Net</li>
+<li>實例分割(Instance Segmentation)</li>
+<li>像素 + 實體 ID</li>
+<li>模型:Mask R-CNN</li>
+<li>全景分割(Panoptic Segmentation)</li>
+<li>語意 + 實例整合</li>
+</ul>
+<h4 id="cnn-元件">CNN 元件</h4>
+<ul>
+<li>Convolutional Layer 卷積層</li>
+<li>第一層:抽取低階局部特徵(邊緣、紋理)</li>
+<li>中層:中階特徵(部位、形狀)</li>
+<li>後層:高階語意(物件)</li>
+<li>Pooling Layer 池化層</li>
+<li>Max Pooling:取最大值,保留顯著特徵</li>
+<li>Average Pooling:平均</li>
+<li>Activation Layer 激活層</li>
+<li>ReLU = max(0, x)</li>
+<li>Fully Connected Layer 全連接層</li>
+<li>Softmax(輸出類別機率)</li>
+<li>核心優勢</li>
+<li>區域感知(Local Receptive Field)</li>
+<li>參數共享(Parameter Sharing)</li>
+<li>大幅降低參數量與計算複雜度</li>
+</ul>
+<h4 id="經典-cnn-架構演進">經典 CNN 架構演進</h4>
+<ul>
+<li>LeNet(5 層,手寫數字)</li>
+<li>AlexNet(2012 ImageNet 突破,引入 ReLU + Dropout)</li>
+<li>VGG(深度 19 層,3×3 小卷積核)</li>
+<li>VGG16:13 Conv + 3 FC,FC 層佔 90%+ 參數</li>
+<li>GoogLeNet / Inception</li>
+<li>ResNet(殘差連接,可達 152 層,解決梯度消失)</li>
+<li>DenseNet</li>
+<li>MobileNet / EfficientNet(輕量化)</li>
+</ul>
+<h4 id="進階模型">進階模型</h4>
+<ul>
+<li>Vision Transformer(ViT)</li>
+<li>CLIP(對比學習圖文對齊)</li>
+<li>DALL·E、Stable Diffusion、Midjourney</li>
+<li>SAM(Segment Anything Model)</li>
+</ul>
+<h4 id="評估指標">評估指標</h4>
+<ul>
+<li>Accuracy 準確率</li>
+<li>Top-5 Error</li>
+<li>Confusion Matrix 混淆矩陣</li>
+<li>IoU(Intersection over Union)</li>
+<li>公式:IoU = 重疊面積 / 聯集面積</li>
+<li>0~1,&gt;0.5 視為成功</li>
+<li>mAP(mean Average Precision)</li>
+<li>IoU 閾值越高 → 評估越嚴格</li>
+</ul>
+<h4 id="標註方式">標註方式</h4>
+<ul>
+<li>Label(整圖類別)→ 影像分類</li>
+<li>Bounding Box → 物件偵測</li>
+<li>Pixel Mask → 語意分割</li>
+<li>Pixel Mask + Instance ID → 實例分割</li>
+<li>Keypoint → 姿態估計</li>
+<li>工具:LabelImg、CVAT、LabelMe、SuperAnnotate</li>
+</ul>
+<h4 id="風險與治理">風險與治理</h4>
+<ul>
+<li>資料隱私(GDPR、PII)</li>
+<li>模型偏見(資料來源不平衡、標註偏誤)</li>
+<li>Data Drift 資料漂移</li>
+<li>模型版本管理 + MLOps</li>
+</ul>
+<hr />
+<h3 id="l21103-生成式-ai">L21103 生成式 AI</h3>
+<h4 id="黃仁勳-ai-四階段-2025-ces">黃仁勳 AI 四階段(2025 CES)</h4>
+<ul>
+<li>Perception AI(感知)</li>
+<li>Generative AI(生成)</li>
+<li>Agentic AI(代理)</li>
+<li>Physical AI(物理)</li>
+</ul>
+<h4 id="鑑別式-vs-生成式">鑑別式 vs 生成式</h4>
+<ul>
+<li>鑑別式 Discriminative</li>
+<li>學決策邊界</li>
+<li>用於分類、預測</li>
+<li>模型:SVM、決策樹、CNN、Logistic Regression</li>
+<li>生成式 Generative</li>
+<li>學資料分布</li>
+<li>用於產出新樣本</li>
+<li>模型:GPT、VAE、GAN、Diffusion、Naive Bayes</li>
+</ul>
+<h4 id="生成模型四大家族">生成模型四大家族</h4>
+<ul>
+<li>Transformer(Attention + 自迴歸)</li>
+<li>文字 / 多模態</li>
+<li>優點:可擴展超大模型</li>
+<li>缺點:訓練成本高</li>
+<li>定位:LLM 主流核心</li>
+<li>GAN(對抗學習)</li>
+<li>影像生成</li>
+<li>優點:細節銳利</li>
+<li>缺點:訓練不穩、Mode Collapse</li>
+<li>對策:WGAN(Wasserstein 距離)、梯度懲罰</li>
+<li>VAE(變分自編碼器)</li>
+<li>機率潛在空間</li>
+<li>優點:訓練穩定</li>
+<li>缺點:影像較模糊</li>
+<li>Diffusion(逐步去噪)</li>
+<li>影像 / 多模態主流</li>
+<li>優點:品質穩、多樣性高</li>
+<li>缺點:推論慢</li>
+<li>代表:Stable Diffusion、DALL·E、Midjourney、Sora</li>
+</ul>
+<h4 id="應用領域">應用領域</h4>
+<ul>
+<li>文本生成(ChatGPT、Claude、Gemini、LLaMA)</li>
+<li>圖像生成(Midjourney、Stable Diffusion、Adobe Firefly)</li>
+<li>語音合成 TTS(ElevenLabs、Tacotron 2、VITS、Whisper)</li>
+<li>影片生成(Runway、Sora)</li>
+<li>程式碼生成(GitHub Copilot、Cursor)</li>
+</ul>
+<h4 id="風險與治理">風險與治理</h4>
+<ul>
+<li>幻覺 Hallucination</li>
+<li>著作權侵權 → 訓練資料篩選 + 授權驗證</li>
+<li>偏見放大</li>
+<li>Deepfake 深偽濫用</li>
+<li>對齊機制</li>
+<li>RLHF(人類反饋強化學習)</li>
+<li>紅隊測試 Red Teaming</li>
+<li>Watermarking 浮水印 / Digital Fingerprint</li>
+</ul>
+<h4 id="評估指標">評估指標</h4>
+<ul>
+<li>MOS(Mean Opinion Score,語音自然度)</li>
+<li>WER(Word Error Rate)</li>
+<li>生成延遲</li>
+</ul>
+<hr />
+<h3 id="l21104-多模態-ai">L21104 多模態 AI</h3>
+<h4 id="模態類型">模態類型</h4>
+<ul>
+<li>文字 / 影像 / 語音 / 感測器資料</li>
+</ul>
+<h4 id="演進三階段">演進三階段</h4>
+<ul>
+<li>早期:特徵串接 + 傳統 ML</li>
+<li>深度學習:模態專屬網路 + 融合層</li>
+<li>現代:Transformer + Self-Attention 統一架構</li>
+</ul>
+<h4 id="融合策略">融合策略</h4>
+<ul>
+<li>Early Fusion 早期融合(資料層級)</li>
+<li>Late Fusion 晚期融合(特徵 / 決策層級)</li>
+</ul>
+<h4 id="代表模型">代表模型</h4>
+<ul>
+<li>CLIP(對比學習圖文對齊;零樣本分類)</li>
+<li>BLIP / BLIP-2(視覺問答 VQA)</li>
+<li>Flamingo(Few-shot 多模態)</li>
+<li>ImageBind(整合 6 種模態)</li>
+<li>M3AE</li>
+<li>GPT-4V / Gemini(多模態 LLM)</li>
+</ul>
+<h4 id="應用情境">應用情境</h4>
+<ul>
+<li>智慧醫療(影像 + 病歷 + 時序)</li>
+<li>自駕車(攝影 + 雷達 + LiDAR)</li>
+<li>智慧城市(監控 + 感測 + 文字)</li>
+<li>多模態缺失對策</li>
+<li>訓練模態缺失感知模型(優於零向量填充)</li>
+</ul>
+<hr />
+<h2 id="l212-ai-導入評估規劃">L212 AI 導入評估規劃</h2>
+<h3 id="l21201-ai-導入評估">L21201 AI 導入評估</h3>
+<h4 id="業務需求分析">業務需求分析</h4>
+<ul>
+<li>痛點識別</li>
+<li>跨部門訪談 / 利益關係人(Stakeholders)</li>
+<li>As-Is vs To-Be 流程差異</li>
+<li>KPI 設定</li>
+</ul>
+<h4 id="技術可行性評估">技術可行性評估</h4>
+<ul>
+<li>資料品質(完整性、一致性、代表性)</li>
+<li>IT 能力與系統整合(伺服器、雲端、ETL)</li>
+<li>AI 適配性(監督 / 非監督 / 強化 / 生成)</li>
+</ul>
+<h4 id="成本效益分析">成本效益分析</h4>
+<ul>
+<li>ROI 投資報酬率</li>
+<li>公式:(回報 − 成本) / 成本 × 100%</li>
+<li>NPV 淨現值</li>
+<li>公式:Σ(現金流ₜ / (1+r)ᵗ) − 初始投資</li>
+<li>Payback Period 回收期</li>
+<li>公式:初始投資 / 年淨現金流</li>
+<li>限制:未考慮時間價值</li>
+</ul>
+<h4 id="組織成熟度盤點">組織成熟度盤點</h4>
+<ul>
+<li>數位成熟度(Digital Maturity)</li>
+<li>資料治理(Data Governance)</li>
+<li>跨部門協作能力</li>
+</ul>
+<h4 id="風險辨識">風險辨識</h4>
+<ul>
+<li>法規(GDPR / PDPA / HIPAA / PCI-DSS)</li>
+<li>資料隱私</li>
+<li>模型穩定性 / 黑箱風險</li>
+<li>組織變革阻力</li>
+</ul>
+<h4 id="poc-概念驗證">POC(概念驗證)</h4>
+<ul>
+<li>條件設計</li>
+<li>範圍清晰、風險可控</li>
+<li>具代表性業務流程</li>
+<li>資料與技術資源就緒</li>
+<li>利益關係人支持</li>
+<li>評估方式</li>
+<li>量化:準確率、效能、成本節省</li>
+<li>質化:使用者回饋</li>
+</ul>
+<hr />
+<h3 id="l21202-ai-導入規劃">L21202 AI 導入規劃</h3>
+<h4 id="規劃核心原則">規劃核心原則</h4>
+<ul>
+<li>情境 / 目的導向</li>
+<li>資源盤點(資料、人力、預算)</li>
+<li>彈性調整</li>
+</ul>
+<h4 id="人力資源角色">人力資源角色</h4>
+<ul>
+<li>專案負責人 Project Manager</li>
+<li>資料工程師</li>
+<li>AI 模型開發者</li>
+<li>UI/UX 設計師</li>
+<li>業務顧問</li>
+<li>系統架構師</li>
+<li>測試工程師</li>
+</ul>
+<h4 id="任務分解與時程">任務分解與時程</h4>
+<ul>
+<li>甘特圖(Gantt Chart)</li>
+<li>時間 + 任務,顯示關鍵路徑</li>
+<li>工作分解結構(WBS)</li>
+<li>由上而下拆解、責任明確</li>
+<li>短衝(Sprint)</li>
+<li>1–4 週固定週期</li>
+<li>Scrum 三角色:Product Owner、Scrum Master、Development Team</li>
+<li>五活動:Sprint Planning、Daily Scrum、Sprint Review、Sprint Retrospective、Sprint</li>
+<li>三產出:Product Backlog、Sprint Backlog、Increment</li>
+</ul>
+<h4 id="跨部門協作">跨部門協作</h4>
+<ul>
+<li>協作流程設計</li>
+<li>例行同步節奏(週例會)</li>
+<li>共用工具平台(Jira、Notion、Slack)</li>
+</ul>
+<h4 id="任務追蹤工具">任務追蹤工具</h4>
+<ul>
+<li>Trello(Kanban,輕量)</li>
+<li>Asana(任務分層 + 時間軸)</li>
+<li>JIRA(技術團隊 + 敏捷)</li>
+<li>ClickUp(混合彈性)</li>
+</ul>
+<h4 id="三種導入模式">三種導入模式</h4>
+<ul>
+<li>商業服務(Low/No-code、AutoML)</li>
+<li>快速、技術門檻低</li>
+<li>限制:彈性低、長期成本、隱私</li>
+<li>內部開發</li>
+<li>高度客製、自主性</li>
+<li>需充足技術人才</li>
+<li>委外開發</li>
+<li>借助專業</li>
+<li>需注意合約 + 資料安全</li>
+</ul>
+<hr />
+<h3 id="l21203-ai-風險管理">L21203 AI 風險管理</h3>
+<h4 id="風險類型三層">風險類型三層</h4>
+<ul>
+<li>技術層</li>
+<li>資料品質</li>
+<li>模型穩定性</li>
+<li>黑箱風險(→ XAI 可解釋 AI)</li>
+<li>對抗性攻擊(→ Adversarial Training)</li>
+<li>產出不確定性</li>
+<li>組織人力層</li>
+<li>跨部門溝通</li>
+<li>技能短缺</li>
+<li>變革抗拒</li>
+<li>法規層</li>
+<li>個資與隱私<ul>
+<li>GDPR(歐盟)</li>
+<li>PDPA(台灣)</li>
+<li>CCPA(美加州)</li>
+<li>HIPAA(美醫療)</li>
+<li>PCI-DSS(支付卡)</li>
+</ul>
+</li>
+<li>侵權風險</li>
+</ul>
+<h4 id="gdpr-七大資料主體權利">GDPR 七大資料主體權利</h4>
+<ul>
+<li>刪除權 / 遺忘權(Art.17)</li>
+<li>修正權(Art.16)</li>
+<li>資料可攜權(Art.20)</li>
+<li>反對自動化決策權(Art.22)</li>
+<li>查閱權(Art.15)</li>
+<li>處理限制權(Art.18)</li>
+<li>同意原則(Art.6/7)</li>
+</ul>
+<h4 id="風險評估工具">風險評估工具</h4>
+<ul>
+<li>風險矩陣(發生機率 × 影響程度)</li>
+<li>風險等級(低 / 中 / 高)</li>
+<li>風險緩解策略(轉移、規避、降低、接受)</li>
+</ul>
+<h4 id="xai-可解釋-ai">XAI 可解釋 AI</h4>
+<ul>
+<li>應用情境(高風險場景)</li>
+<li>醫療診斷</li>
+<li>金融風控</li>
+<li>招聘 / 教育</li>
+<li>公部門 / 法務</li>
+<li>工具</li>
+<li>SHAP</li>
+<li>LIME</li>
+<li>Partial Dependence Plot</li>
+</ul>
+<hr />
+<h2 id="l213-ai-技術應用與系統部署">L213 AI 技術應用與系統部署</h2>
+<h3 id="l21301-數據準備與模型選擇">L21301 數據準備與模型選擇</h3>
+<ul>
+<li>資料品質檢核</li>
+<li>特徵工程基礎</li>
+<li>模型選型考量</li>
+</ul>
+<h3 id="l21302-ai-技術系統集成與部署">L21302 AI 技術系統集成與部署</h3>
+<h4 id="部署模式">部署模式</h4>
+<ul>
+<li>Batch Serving(批次,如每日報表)</li>
+<li>Real-time Serving(即時 API)</li>
+<li>Edge Serving(邊緣裝置 / On-prem)</li>
+</ul>
+<h4 id="容器化與編排">容器化與編排</h4>
+<ul>
+<li>Docker(容器化)</li>
+<li>Kubernetes(編排管理、自動擴展、Pod 排程)</li>
+<li>Auto Scaling 自動彈性伸縮</li>
+</ul>
+<h4 id="高吞吐架構">高吞吐架構</h4>
+<ul>
+<li>水平擴展 + Auto Scaling(優於垂直擴展)</li>
+<li>Message Queue(Kafka)</li>
+<li>Stream Processing(Flink、Spark Streaming)</li>
+</ul>
+<h4 id="mlops-流程">MLOps 流程</h4>
+<ul>
+<li>CI/CD</li>
+<li>每次 commit 觸發測試</li>
+<li>Model Registry(MLflow)</li>
+<li>Feature Store</li>
+<li>持續監控</li>
+</ul>
+<h4 id="部署策略">部署策略</h4>
+<ul>
+<li>Canary Release(金絲雀發布,5% 流量試用)</li>
+<li>Phased Rollout(漸進式部署,從單一專科逐步擴展)</li>
+<li>A/B Testing</li>
+<li>Shadow Deployment</li>
+<li>藍綠部署</li>
+</ul>
+<h4 id="漂移偵測">漂移偵測</h4>
+<ul>
+<li>Data Drift(輸入分佈改變)</li>
+<li>PSI(Population Stability Index)<ul>
+<li>&lt;0.1 穩定 / 0.1–0.25 警戒 / &gt;0.25 顯著</li>
+</ul>
+</li>
+<li>KL Divergence</li>
+<li>Concept Drift(輸入–標籤關係改變)</li>
+<li>Model Drift(模型效能下滑)</li>
+</ul>
+<h4 id="工具">工具</h4>
+<ul>
+<li>MLflow、Weights &amp; Biases、SageMaker、Vertex AI、Kubeflow</li>
+</ul>
+<h4 id="不可否認性-金融監管">不可否認性(金融監管)</h4>
+<ul>
+<li>加密雜湊值 Hash</li>
+<li>數位簽章 Digital Signature</li>
+</ul>
+<h4 id="對抗性攻擊防禦">對抗性攻擊防禦</h4>
+<ul>
+<li>前處理過濾</li>
+<li>Adversarial Training(訓練中)</li>
+<li>規則引擎(後處理)</li>
+<li>注意:網路防火牆「不」針對模型脆弱性</li>
+</ul>
+  </main>
+</div>
+<script>
+// 目錄高亮 + 搜尋
+(function(){
+    const search = document.getElementById('search');
+    const tocLinks = document.querySelectorAll('.toc a');
+    if (search) {
+        search.addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            tocLinks.forEach(a => {
+                a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
+            });
+        });
+    }
+    const tocToggle = document.querySelector('.toc-toggle');
+    const toc = document.querySelector('.toc');
+    if (tocToggle && toc) {
+        tocToggle.addEventListener('click', () => toc.classList.toggle('show'));
+    }
+})();
+</script>
+</body>
+</html>

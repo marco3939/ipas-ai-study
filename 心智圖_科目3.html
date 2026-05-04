@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧠 科目三 心智圖 — 機器學習技術與應用</title>
+<style>
+:root { --accent: #7c3aed; --bg-top: #e9d5ff; }
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: #f9fafb;
+    color: #1f2329;
+    margin: 0; padding: 0;
+    line-height: 1.7;
+}
+.header {
+    background: linear-gradient(135deg, #e9d5ff, #fef3c7);
+    padding: 24px 28px 20px;
+    border-bottom: 3px solid #7c3aed;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+}
+.header h1 { margin: 0 0 4px; font-size: 22px; color: #7c3aed; }
+.header .sub { font-size: 13px; color: #5e6470; }
+.toc-toggle {
+    position: absolute; right: 16px; top: 24px;
+    background: #7c3aed; color: #fff; border: none;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px;
+    cursor: pointer; font-weight: 600;
+}
+.layout { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; }
+.toc {
+    flex-shrink: 0; width: 260px; padding: 20px 16px;
+    border-right: 1px solid #e3e6eb; height: calc(100vh - 80px);
+    overflow-y: auto; position: sticky; top: 80px;
+    font-size: 13px; line-height: 1.6; background: #fff;
+}
+.toc h3 { font-size: 12px; color: #5e6470; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+.toc a { display: block; color: #1f2329; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+.toc a:hover { background: #f1f5f9; color: #7c3aed; }
+.toc a.h2 { font-weight: 700; color: #7c3aed; margin-top: 6px; }
+.toc a.h3 { padding-left: 14px; }
+.toc a.h4 { padding-left: 24px; font-size: 12px; color: #5e6470; }
+.content {
+    flex: 1; padding: 24px 32px;
+    max-width: 920px;
+    word-break: break-word;
+}
+.content h1, .content h2, .content h3, .content h4 {
+    color: #7c3aed;
+    margin-top: 26px; margin-bottom: 10px; font-weight: 700;
+    scroll-margin-top: 90px;
+}
+.content h1 { font-size: 24px; border-bottom: 2px solid #7c3aed; padding-bottom: 8px; }
+.content h2 { font-size: 20px; border-bottom: 1px solid #e3e6eb; padding-bottom: 6px; }
+.content h3 { font-size: 17px; }
+.content h4 { font-size: 15px; color: #2e3540; }
+.content p, .content li { font-size: 14px; }
+.content code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 3px;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 13px;
+    color: #db2777;
+}
+.content pre {
+    background: #1f2329; color: #e3e6eb; padding: 14px 18px;
+    border-radius: 8px; overflow-x: auto; font-size: 12.5px;
+    line-height: 1.55;
+}
+.content pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+.content table {
+    border-collapse: collapse; width: 100%; margin: 12px 0;
+    font-size: 13px;
+}
+.content table th, .content table td {
+    border: 1px solid #e3e6eb; padding: 8px 12px; text-align: left;
+    vertical-align: top;
+}
+.content table th { background: #f8fafc; font-weight: 700; color: #7c3aed; }
+.content table tr:nth-child(2n) td { background: #fafbfc; }
+.content blockquote {
+    border-left: 4px solid #7c3aed;
+    background: #f8fafc; padding: 8px 14px; margin: 12px 0;
+    color: #5e6470; font-size: 13.5px; border-radius: 0 6px 6px 0;
+}
+.content hr { border: none; border-top: 1px dashed #d8dde4; margin: 28px 0; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 4px 0; }
+.content strong { color: #1f2329; }
+.content a { color: #7c3aed; }
+.search-box {
+    width: 100%; padding: 6px 10px; border: 1px solid #d8dde4;
+    border-radius: 6px; font-size: 13px; margin-bottom: 12px; font-family: inherit;
+}
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .toc { display: none; }
+    .toc.show { display: block; width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid #e3e6eb; }
+    .content { padding: 16px; }
+    .toc-toggle { display: block; }
+}
+@media (min-width: 769px) {
+    .toc-toggle { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🧠 科目三 心智圖 — 機器學習技術與應用</h1>
+  <div class="sub">L231 / L232 / L233 / L234 四大塊階層展開</div>
+  <button class="toc-toggle" type="button">📋 目錄</button>
+</div>
+<div class="layout">
+  <aside class="toc"><input class="search-box" id="search" placeholder="🔍 搜尋章節...">
+<h3>目錄</h3>
+<a class="h2" href="#l231-機器學習基礎數學">L231 機器學習基礎數學</a>
+<a class="h3" href="#l23101-機率-統計之機器學習基礎應用">L23101 機率/統計之機器學習基礎應用</a>
+<a class="h4" href="#條件機率與貝氏定理">條件機率與貝氏定理</a>
+<a class="h4" href="#機率分佈">機率分佈</a>
+<a class="h4" href="#估計方法">估計方法</a>
+<a class="h4" href="#損失函數家族">損失函數家族</a>
+<a class="h4" href="#蒙地卡羅方法">蒙地卡羅方法</a>
+<a class="h3" href="#l23102-線性代數之機器學習基礎應用">L23102 線性代數之機器學習基礎應用</a>
+<a class="h4" href="#基本元素">基本元素</a>
+<a class="h4" href="#範數-norm">範數(Norm)</a>
+<a class="h4" href="#矩陣運算">矩陣運算</a>
+<a class="h4" href="#矩陣分解">矩陣分解</a>
+<a class="h4" href="#應用情境">應用情境</a>
+<a class="h3" href="#l23103-數值優化技術與方法">L23103 數值優化技術與方法</a>
+<a class="h4" href="#優化問題三元素">優化問題三元素</a>
+<a class="h4" href="#凸-vs-非凸">凸 vs 非凸</a>
+<a class="h4" href="#梯度下降變體">梯度下降變體</a>
+<a class="h4" href="#自適應優化器">自適應優化器</a>
+<a class="h4" href="#學習率排程">學習率排程</a>
+<a class="h4" href="#梯度問題">梯度問題</a>
+<a class="h2" href="#l232-機器學習與深度學習">L232 機器學習與深度學習</a>
+<a class="h3" href="#l23201-機器學習原理與技術">L23201 機器學習原理與技術</a>
+<a class="h4" href="#學習範式-8-大角度-機器學習分類總表">學習範式 8 大角度(《機器學習分類總表》)</a>
+<a class="h4" href="#mdp-馬可夫決策過程-強化學習">MDP 馬可夫決策過程(強化學習)</a>
+<a class="h4" href="#bias-variance-tradeoff-必背">Bias-Variance Tradeoff(必背)</a>
+<a class="h3" href="#l23202-常見機器學習演算法">L23202 常見機器學習演算法</a>
+<a class="h4" href="#監督式學習-迴歸">監督式學習 — 迴歸</a>
+<a class="h4" href="#監督式學習-分類">監督式學習 — 分類</a>
+<a class="h4" href="#集成式學習-ensemble">集成式學習(Ensemble)</a>
+<a class="h4" href="#非監督式-分群-聚類">非監督式 — 分群 / 聚類</a>
+<a class="h4" href="#非監督式-降維">非監督式 — 降維</a>
+<a class="h4" href="#關聯規則">關聯規則</a>
+<a class="h4" href="#異常偵測">異常偵測</a>
+<a class="h3" href="#l23203-深度學習原理與框架">L23203 深度學習原理與框架</a>
+<a class="h4" href="#神經網路基礎">神經網路基礎</a>
+<a class="h4" href="#激活函數">激活函數</a>
+<a class="h4" href="#過擬合對策-6-面向">過擬合對策(6 面向)</a>
+<a class="h4" href="#前饋網路-mlp-feedforward">前饋網路(MLP / Feedforward)</a>
+<a class="h4" href="#cnn-卷積神經網路">CNN 卷積神經網路</a>
+<a class="h4" href="#rnn-lstm-gru">RNN / LSTM / GRU</a>
+<a class="h4" href="#transformer">Transformer</a>
+<a class="h4" href="#生成模型四大家族">生成模型四大家族</a>
+<a class="h4" href="#框架">框架</a>
+<a class="h2" href="#l233-機器學習建模與參數調校">L233 機器學習建模與參數調校</a>
+<a class="h3" href="#l23301-數據準備與特徵工程">L23301 數據準備與特徵工程</a>
+<a class="h4" href="#缺失值處理">缺失值處理</a>
+<a class="h4" href="#異常值處理">異常值處理</a>
+<a class="h4" href="#特徵選擇">特徵選擇</a>
+<a class="h4" href="#特徵衍生與聚合">特徵衍生與聚合</a>
+<a class="h4" href="#編碼">編碼</a>
+<a class="h4" href="#縮放">縮放</a>
+<a class="h4" href="#資料增強">資料增強</a>
+<a class="h3" href="#l23302-模型選擇與架構設計">L23302 模型選擇與架構設計</a>
+<a class="h4" href="#任務-模型對應">任務 → 模型對應</a>
+<a class="h4" href="#選擇考量">選擇考量</a>
+<a class="h3" href="#l23303-模型訓練-評估與驗證">L23303 模型訓練、評估與驗證</a>
+<a class="h4" href="#資料切分">資料切分</a>
+<a class="h4" href="#訓練模式">訓練模式</a>
+<a class="h4" href="#分類評估指標">分類評估指標</a>
+<a class="h4" href="#迴歸評估指標">迴歸評估指標</a>
+<a class="h4" href="#聚類評估指標">聚類評估指標</a>
+<a class="h4" href="#偏差-變異權衡">偏差–變異權衡</a>
+<a class="h3" href="#l23304-模型調整與優化">L23304 模型調整與優化</a>
+<a class="h4" href="#超參數">超參數</a>
+<a class="h4" href="#超參數搜尋">超參數搜尋</a>
+<a class="h4" href="#正則化">正則化</a>
+<a class="h4" href="#不平衡資料對策">不平衡資料對策</a>
+<a class="h4" href="#模型壓縮">模型壓縮</a>
+<a class="h4" href="#mlops-工具">MLOps 工具</a>
+<a class="h2" href="#l234-機器學習治理">L234 機器學習治理</a>
+<a class="h3" href="#l23401-數據隱私-安全與合規">L23401 數據隱私、安全與合規</a>
+<a class="h4" href="#個資識別風險">個資識別風險</a>
+<a class="h4" href="#資料分類與敏感度">資料分類與敏感度</a>
+<a class="h4" href="#pia-隱私影響評估">PIA 隱私影響評估</a>
+<a class="h4" href="#基礎匿名化">基礎匿名化</a>
+<a class="h4" href="#進階-pets">進階 PETs</a>
+<a class="h4" href="#法規遵循">法規遵循</a>
+<a class="h4" href="#合法使用依據">合法使用依據</a>
+<a class="h4" href="#內部治理">內部治理</a>
+<a class="h3" href="#l23402-演算法偏見與公平性">L23402 演算法偏見與公平性</a>
+<a class="h4" href="#ai-偏見來源-資料層面">AI 偏見來源(資料層面)</a>
+<a class="h4" href="#偏見影響">偏見影響</a>
+<a class="h4" href="#公平性指標">公平性指標</a>
+<a class="h4" href="#公平性工具">公平性工具</a>
+<a class="h4" href="#偏見修正三階段">偏見修正三階段</a>
+<a class="h4" href="#ai-公平治理機制">AI 公平治理機制</a></aside>
+  <main class="content">
+    <h1>科目三 機器學習技術與應用(L23)</h1>
+<h2 id="l231-機器學習基礎數學">L231 機器學習基礎數學</h2>
+<h3 id="l23101-機率-統計之機器學習基礎應用">L23101 機率/統計之機器學習基礎應用</h3>
+<h4 id="條件機率與貝氏定理">條件機率與貝氏定理</h4>
+<ul>
+<li>條件機率:P(A|B) = P(A∩B)/P(B)</li>
+<li>貝氏定理:P(A|B) = P(B|A)·P(A)/P(B)</li>
+<li>應用:Naïve Bayes 分類、機率推論、醫療診斷</li>
+</ul>
+<h4 id="機率分佈">機率分佈</h4>
+<ul>
+<li>離散</li>
+<li>伯努利、二項、泊松</li>
+<li>連續</li>
+<li>常態、均勻、指數、卡方、t、F</li>
+<li>多元常態(Multivariate Normal)</li>
+</ul>
+<h4 id="估計方法">估計方法</h4>
+<ul>
+<li>MLE 最大概似估計</li>
+<li>MAP 最大事後估計(含先驗)</li>
+<li>共軛先驗</li>
+</ul>
+<h4 id="損失函數家族">損失函數家族</h4>
+<ul>
+<li>迴歸:MSE、MAE、Huber</li>
+<li>分類:Cross-Entropy、Hinge、Focal Loss</li>
+<li>排序:Ranking Loss、Contrastive Loss</li>
+</ul>
+<h4 id="蒙地卡羅方法">蒙地卡羅方法</h4>
+<ul>
+<li>隨機抽樣模擬不確定情境</li>
+<li>應用:風險分析、選擇權定價、條件機率估算</li>
+</ul>
+<hr />
+<h3 id="l23102-線性代數之機器學習基礎應用">L23102 線性代數之機器學習基礎應用</h3>
+<h4 id="基本元素">基本元素</h4>
+<ul>
+<li>純量(Scalar)</li>
+<li>向量(Vector)</li>
+<li>矩陣(Matrix)</li>
+<li>張量(Tensor)</li>
+</ul>
+<h4 id="範數-norm">範數(Norm)</h4>
+<ul>
+<li>L1 範數(絕對值總和、曼哈頓距離)</li>
+<li>應用:Lasso 正則化(產生稀疏解)</li>
+<li>L2 範數(平方和開根號、歐幾里得距離)</li>
+<li>應用:Ridge 正則化、向量長度</li>
+</ul>
+<h4 id="矩陣運算">矩陣運算</h4>
+<ul>
+<li>加減、純量乘</li>
+<li>矩陣乘法(模型核心運算)</li>
+<li>轉置(Transpose)</li>
+<li>逆矩陣(Inverse)/ 偽逆(Pseudo-Inverse)</li>
+<li>行列式 / 跡</li>
+</ul>
+<h4 id="矩陣分解">矩陣分解</h4>
+<ul>
+<li>特徵值分解(EVD;A = QΛQᵀ)</li>
+<li>限對稱方陣</li>
+<li>奇異值分解(SVD;M = UΣVᵀ)</li>
+<li>任意 m×n 矩陣</li>
+<li>應用:PCA、推薦系統、影像壓縮、LSA</li>
+<li>PCA(主成分分析)</li>
+<li>LDA(線性判別分析)</li>
+<li>NMF(非負矩陣分解)</li>
+</ul>
+<h4 id="應用情境">應用情境</h4>
+<ul>
+<li>線性迴歸:y = Xθ</li>
+<li>神經網路前向:z = Wx + b</li>
+<li>特徵投影 / 空間壓縮</li>
+</ul>
+<hr />
+<h3 id="l23103-數值優化技術與方法">L23103 數值優化技術與方法</h3>
+<h4 id="優化問題三元素">優化問題三元素</h4>
+<ul>
+<li>目標函數(Objective Function)</li>
+<li>決策變數(權重 + 偏差)</li>
+<li>約束條件</li>
+</ul>
+<h4 id="凸-vs-非凸">凸 vs 非凸</h4>
+<ul>
+<li>凸函數</li>
+<li>唯一全域最優</li>
+<li>非凸函數</li>
+<li>多個局部最優</li>
+<li>鞍點(Saddle Point)</li>
+<li>對策:Momentum、Adam、隨機重啟</li>
+</ul>
+<h4 id="梯度下降變體">梯度下降變體</h4>
+<ul>
+<li>批次梯度下降(Batch GD)</li>
+<li>全資料、穩定、慢</li>
+<li>隨機梯度下降(SGD)</li>
+<li>單筆、快、震盪大</li>
+<li>Mini-batch SGD(現代主流)</li>
+<li>小批量、平衡</li>
+</ul>
+<h4 id="自適應優化器">自適應優化器</h4>
+<ul>
+<li>Momentum</li>
+<li>加慣性,克服局部震盪</li>
+<li>Nesterov Accelerated Gradient</li>
+<li>Adagrad</li>
+<li>自適應學習率(歷史梯度平方和)</li>
+<li>適稀疏特徵</li>
+<li>限制:學習率過度衰減</li>
+<li>RMSprop</li>
+<li>滑動平均修正 Adagrad</li>
+<li>適 RNN</li>
+<li>Adam(Adaptive Moment Estimation)</li>
+<li>結合 Momentum + RMSprop</li>
+<li>內建動量機制(高頻考點)</li>
+<li>AdamW</li>
+</ul>
+<h4 id="學習率排程">學習率排程</h4>
+<ul>
+<li>Step Decay</li>
+<li>Cosine Annealing</li>
+<li>Warm-up</li>
+</ul>
+<h4 id="梯度問題">梯度問題</h4>
+<ul>
+<li>梯度消失:LSTM/GRU、ResNet、ReLU、合適初始化</li>
+<li>梯度爆炸:Gradient Clipping(裁剪)</li>
+<li>內部協變偏移 → BatchNorm / LayerNorm</li>
+</ul>
+<hr />
+<h2 id="l232-機器學習與深度學習">L232 機器學習與深度學習</h2>
+<h3 id="l23201-機器學習原理與技術">L23201 機器學習原理與技術</h3>
+<h4 id="學習範式-8-大角度-機器學習分類總表">學習範式 8 大角度(《機器學習分類總表》)</h4>
+<ul>
+<li>學習訊號</li>
+<li>監督式 Supervised</li>
+<li>非監督式 Unsupervised</li>
+<li>半監督式 Semi-supervised</li>
+<li>自監督式 Self-supervised</li>
+<li>強化式 Reinforcement</li>
+<li>資料到達</li>
+<li>批次學習 Batch</li>
+<li>線上學習 Online</li>
+<li>增量學習 Incremental</li>
+<li>知識轉移</li>
+<li>遷移學習 Transfer</li>
+<li>多任務 Multi-task</li>
+<li>元學習 Meta-learning(learning to learn)</li>
+<li>終身學習 Lifelong / Continual(避免災難性遺忘)</li>
+<li>標註稀少</li>
+<li>主動學習 Active</li>
+<li>弱監督 Weakly Supervised</li>
+<li>少樣本 Few-shot</li>
+<li>一樣本 One-shot</li>
+<li>零樣本 Zero-shot</li>
+<li>模型目的</li>
+<li>判別式 Discriminative(分類邊界)</li>
+<li>生成式 Generative(學分布)</li>
+<li>表徵式 Representation Learning</li>
+<li>模型組合</li>
+<li>集成 Ensemble</li>
+<li>深度 Deep Learning</li>
+<li>機率式 Probabilistic(Bayesian Network、HMM)</li>
+<li>隱私架構</li>
+<li>聯邦 Federated</li>
+<li>分散式 Distributed</li>
+<li>隱私保護 Privacy-preserving</li>
+<li>任務形式</li>
+<li>分類、迴歸、分群、降維、異常、排序、推薦</li>
+</ul>
+<h4 id="mdp-馬可夫決策過程-強化學習">MDP 馬可夫決策過程(強化學習)</h4>
+<ul>
+<li>元素</li>
+<li>Agent 代理人</li>
+<li>Environment 環境</li>
+<li>State 狀態</li>
+<li>Action 動作</li>
+<li>Reward 報酬</li>
+<li>Policy 策略</li>
+<li>V / Q 值函數</li>
+<li>演算法</li>
+<li>Q-Learning</li>
+<li>SARSA</li>
+<li>DQN(Deep Q-Network)</li>
+<li>Policy Gradient</li>
+<li>Actor-Critic(A2C / A3C)</li>
+<li>PPO</li>
+</ul>
+<h4 id="bias-variance-tradeoff-必背">Bias-Variance Tradeoff(必背)</h4>
+<ul>
+<li>Bias 高 → 欠擬合(模型太簡單)</li>
+<li>Variance 高 → 過擬合(模型太敏感)</li>
+<li>不可兼得,需取得平衡</li>
+</ul>
+<hr />
+<h3 id="l23202-常見機器學習演算法">L23202 常見機器學習演算法</h3>
+<h4 id="監督式學習-迴歸">監督式學習 — 迴歸</h4>
+<ul>
+<li>線性迴歸(Linear Regression)</li>
+<li>OLS 最小平方估計</li>
+<li>評估指標<ul>
+<li>MSE、RMSE、MAE</li>
+<li>R²(0.85 = 85% 變異被解釋)</li>
+<li>Adjusted R²</li>
+</ul>
+</li>
+<li>Ridge Regression(L2)</li>
+<li>抑制權重幅度</li>
+<li>適多重共線性</li>
+<li>Lasso Regression(L1)</li>
+<li>稀疏化、自動特徵選擇</li>
+<li>Elastic Net(L1 + L2)</li>
+<li>多項式迴歸</li>
+<li>SVR(Support Vector Regression;ε-不敏感區)</li>
+</ul>
+<h4 id="監督式學習-分類">監督式學習 — 分類</h4>
+<ul>
+<li>Logistic Regression</li>
+<li>伯努利假設;Sigmoid;對數勝率(Log-Odds)線性</li>
+<li>多類別 → Softmax</li>
+<li>評估:Accuracy、Precision、Recall、F1、ROC-AUC</li>
+<li>SVM(Support Vector Machine)</li>
+<li>最大邊界(Margin)</li>
+<li>支持向量</li>
+<li>軟邊界 C</li>
+<li>核函數(Kernel Trick)<ul>
+<li>線性、多項式、RBF、Sigmoid</li>
+</ul>
+</li>
+<li>應用:文字分類、影像分類</li>
+<li>決策樹(Decision Tree)</li>
+<li>分裂準則<ul>
+<li>基尼不純度(Gini)</li>
+<li>資訊增益(Information Gain)</li>
+<li>熵(Entropy)</li>
+</ul>
+</li>
+<li>演算法:CART、ID3、C4.5</li>
+<li>超參數:max_depth、min_samples_split</li>
+<li>剪枝:前剪枝 / 後剪枝</li>
+<li>KNN(K-Nearest Neighbors)</li>
+<li>惰性學習</li>
+<li>距離型 → 必須特徵縮放</li>
+<li>K 值選擇:奇數 + 交叉驗證</li>
+<li>限制:維度詛咒、計算成本</li>
+<li>Naïve Bayes</li>
+<li>條件獨立假設</li>
+<li>高斯 / 多項式 / 伯努利</li>
+<li>Laplace 平滑(處理零機率)</li>
+<li>LDA / QDA(線性 / 二次判別分析)</li>
+</ul>
+<h4 id="集成式學習-ensemble">集成式學習(Ensemble)</h4>
+<ul>
+<li>Bagging(並行降變異)</li>
+<li>Random Forest 隨機森林<ul>
+<li>Bootstrap + 隨機特徵</li>
+<li>評估:準確率、OOB 誤差、特徵重要性</li>
+</ul>
+</li>
+<li>Boosting(串行降偏差)</li>
+<li>AdaBoost</li>
+<li>GBDT(梯度提升)</li>
+<li>XGBoost<ul>
+<li>引入 L1/L2 正則</li>
+<li>缺失值自動處理</li>
+<li>Block 結構並行化</li>
+</ul>
+</li>
+<li>LightGBM<ul>
+<li>Histogram-based</li>
+<li>Leaf-wise 分裂</li>
+</ul>
+</li>
+<li>CatBoost</li>
+<li>Stacking(堆疊)</li>
+<li>Voting(投票)</li>
+</ul>
+<h4 id="非監督式-分群-聚類">非監督式 — 分群 / 聚類</h4>
+<ul>
+<li>K-Means</li>
+<li>質心(Centroid)</li>
+<li>需指定 K</li>
+<li>對策:手肘法(Elbow)+ Silhouette Score</li>
+<li>限制:球狀群、對離群值敏感</li>
+<li>階層式分群(Hierarchical Clustering)</li>
+<li>凝聚式(由下而上)</li>
+<li>分裂式(由上而下)</li>
+<li>Dendrogram 樹狀圖</li>
+<li>DBSCAN</li>
+<li>兩超參數:ε(鄰域半徑)+ MinPts</li>
+<li>點分類<ul>
+<li>Core Point(鄰域 ≥ MinPts)</li>
+<li>Border Point(在 Core 鄰域內)</li>
+<li>Noise Point(雜訊)</li>
+</ul>
+</li>
+<li>高維失效 → 維度詛咒</li>
+<li>HDBSCAN</li>
+<li>GMM(高斯混合模型)</li>
+<li>EM 演算法</li>
+</ul>
+<h4 id="非監督式-降維">非監督式 — 降維</h4>
+<ul>
+<li>PCA(主成分分析)</li>
+<li>非監督、線性</li>
+<li>找最大變異方向</li>
+<li>累積解釋變異量(80% 為常見門檻)</li>
+<li>必須先標準化</li>
+<li>LDA(線性判別分析)</li>
+<li>唯一監督式降維</li>
+<li>類別間距大 + 類別內距小</li>
+<li>ICA(獨立成分分析)</li>
+<li>找彼此獨立的成分</li>
+<li>應用:訊號分離、語音、腦波</li>
+<li>SVD(奇異值分解)</li>
+<li>文字探勘、推薦系統</li>
+<li>Kernel PCA(非線性)</li>
+<li>t-SNE</li>
+<li>非線性、視覺化用、不適合建模前處理</li>
+<li>UMAP</li>
+<li>與 t-SNE 比較,速度較快</li>
+<li>Autoencoder(深度學習式降維)</li>
+<li>線性 AE 退化為 PCA</li>
+<li>NMF(非負矩陣分解)</li>
+<li>結果非負、易解釋</li>
+<li>Random Projection</li>
+</ul>
+<h4 id="關聯規則">關聯規則</h4>
+<ul>
+<li>Apriori 演算法</li>
+<li>Apriori 性質(反單調性)</li>
+<li>FP-Growth</li>
+<li>三指標</li>
+<li>Support 支持度(共現比例)</li>
+<li>Confidence 信賴度(條件機率)</li>
+<li>Lift 提升度(&gt;1 為正向)</li>
+</ul>
+<h4 id="異常偵測">異常偵測</h4>
+<ul>
+<li>Isolation Forest(孤立森林)</li>
+<li>基於樹的非參數</li>
+<li>高維友善</li>
+<li>One-Class SVM</li>
+<li>Autoencoder(重建誤差)</li>
+<li>LOF(Local Outlier Factor)</li>
+</ul>
+<hr />
+<h3 id="l23203-深度學習原理與框架">L23203 深度學習原理與框架</h3>
+<h4 id="神經網路基礎">神經網路基礎</h4>
+<ul>
+<li>人工神經元(加權求和 + 激活)</li>
+<li>感知器(Perceptron)</li>
+<li>前向傳播 Forward Propagation</li>
+<li>反向傳播 Backpropagation</li>
+<li>連鎖律 Chain Rule</li>
+<li>計算梯度 → 更新參數</li>
+</ul>
+<h4 id="激活函數">激活函數</h4>
+<ul>
+<li>Sigmoid(0–1,適二元;易飽和)</li>
+<li>Tanh(−1 至 1)</li>
+<li>ReLU = max(0, x)(現代主流、避免梯度消失)</li>
+<li>Leaky ReLU</li>
+<li>Softmax(多類別、輸出機率分佈)</li>
+<li>GELU(BERT)</li>
+</ul>
+<h4 id="過擬合對策-6-面向">過擬合對策(6 面向)</h4>
+<ul>
+<li>資料面:增加資料量、資料增強、清理</li>
+<li>特徵面:特徵選擇、特徵降維</li>
+<li>模型面:降低複雜度、L1/L2、剪枝、Dropout</li>
+<li>訓練面:Early Stopping、BatchNorm</li>
+<li>評估面:驗證集、交叉驗證、避免資料洩漏</li>
+<li>集成面:Bagging、Boosting 控制</li>
+</ul>
+<h4 id="前饋網路-mlp-feedforward">前饋網路(MLP / Feedforward)</h4>
+<ul>
+<li>全連接層堆疊</li>
+<li>適表格資料</li>
+</ul>
+<h4 id="cnn-卷積神經網路">CNN 卷積神經網路</h4>
+<ul>
+<li>元件</li>
+<li>Conv Layer(局部感受野 + 權重共享)</li>
+<li>Pooling(Max / Average)</li>
+<li>全連接 + Softmax</li>
+<li>關鍵特性</li>
+<li>Stride、Padding、Filter / Kernel、Feature Map</li>
+<li>經典架構</li>
+<li>LeNet → AlexNet → VGG → GoogLeNet → ResNet → DenseNet → MobileNet → EfficientNet</li>
+</ul>
+<h4 id="rnn-lstm-gru">RNN / LSTM / GRU</h4>
+<ul>
+<li>RNN(循環神經網路)</li>
+<li>序列資料</li>
+<li>限制:梯度消失、無法平行</li>
+<li>LSTM(長短期記憶)</li>
+<li>三門:Input / Forget / Output Gate</li>
+<li>Cell State 細胞狀態</li>
+<li>解決長距離依賴</li>
+<li>GRU(LSTM 簡化版,兩門)</li>
+<li>BiRNN(雙向 RNN)</li>
+</ul>
+<h4 id="transformer">Transformer</h4>
+<ul>
+<li>核心:Self-Attention</li>
+<li>Multi-head Attention(不同表示子空間)</li>
+<li>Positional Encoding(因 Self-Attention 對順序不變)</li>
+<li>Encoder-Decoder</li>
+<li>Residual + Layer Normalization</li>
+<li>演化模型</li>
+<li>BERT(雙向理解)</li>
+<li>GPT(單向生成)</li>
+<li>T5(Text-to-Text)</li>
+<li>ViT(Vision Transformer)</li>
+<li>Longformer / Reformer / Performer(長序列)</li>
+</ul>
+<h4 id="生成模型四大家族">生成模型四大家族</h4>
+<ul>
+<li>Autoencoder(基礎重建)</li>
+<li>VAE(機率潛變數;訓練穩定但影像模糊)</li>
+<li>GAN(對抗訓練;細節銳利但 Mode Collapse)</li>
+<li>WGAN 用 Wasserstein 距離緩解</li>
+<li>Diffusion(逐步去噪;品質穩多樣性高)</li>
+</ul>
+<h4 id="框架">框架</h4>
+<ul>
+<li>TensorFlow / Keras(Google)</li>
+<li>PyTorch(Meta;研究主流)</li>
+<li>JAX</li>
+<li>Hugging Face Transformers</li>
+<li>ONNX / TensorRT / TFLite(部署)</li>
+</ul>
+<hr />
+<h2 id="l233-機器學習建模與參數調校">L233 機器學習建模與參數調校</h2>
+<h3 id="l23301-數據準備與特徵工程">L23301 數據準備與特徵工程</h3>
+<h4 id="缺失值處理">缺失值處理</h4>
+<ul>
+<li>直接刪除</li>
+<li>統計填補(均值 / 中位數 / 眾數)</li>
+<li>預測模型填補(KNN、迴歸)</li>
+<li>缺失指標編碼(新增欄位)</li>
+</ul>
+<h4 id="異常值處理">異常值處理</h4>
+<ul>
+<li>統計法:Z-score、IQR</li>
+<li>視覺化:箱型圖、散佈圖</li>
+<li>機器學習:Isolation Forest、LOF</li>
+<li>處理:移除 / 截尾 / 標記保留</li>
+</ul>
+<h4 id="特徵選擇">特徵選擇</h4>
+<ul>
+<li>Filter:卡方、相關係數、資訊增益</li>
+<li>快、與模型無關、忽略交互</li>
+<li>Wrapper:Forward / Backward Selection、RFE</li>
+<li>準但慢</li>
+<li>Embedded:Lasso、樹特徵重要度</li>
+<li>融入模型訓練</li>
+</ul>
+<h4 id="特徵衍生與聚合">特徵衍生與聚合</h4>
+<ul>
+<li>數學特徵(對數、比值、差分)</li>
+<li>互動特徵(乘積、交互組合)</li>
+<li>時間特徵(年/月/日/星期/假日)</li>
+<li>聚合特徵(顧客近 3 月平均)</li>
+</ul>
+<h4 id="編碼">編碼</h4>
+<ul>
+<li>One-hot Encoding</li>
+<li>Ordinal Encoding(有序)</li>
+<li>Label Encoding(陷阱:無序資料引入虛假順序)</li>
+<li>Target Encoding(注意資料洩漏)</li>
+</ul>
+<h4 id="縮放">縮放</h4>
+<ul>
+<li>Min-Max(0–1)</li>
+<li>Z-score(均值 0 標準差 1;不會壓到 [0,1])</li>
+<li>Robust Scaling(中位數 + IQR,對極端值穩健)</li>
+</ul>
+<h4 id="資料增強">資料增強</h4>
+<ul>
+<li>圖像:翻轉、旋轉、裁剪、色彩</li>
+<li>文字:同義字替換、隨機插入 / 刪除</li>
+<li>時序:Jittering、視窗裁切</li>
+<li>表格:SMOTE(合成少數類)</li>
+</ul>
+<hr />
+<h3 id="l23302-模型選擇與架構設計">L23302 模型選擇與架構設計</h3>
+<h4 id="任務-模型對應">任務 → 模型對應</h4>
+<ul>
+<li>分類</li>
+<li>簡單可解釋 → Logistic、決策樹</li>
+<li>邊界清晰高維小樣本 → SVM</li>
+<li>複雜資料 → 神經網路、集成</li>
+<li>迴歸</li>
+<li>線性 → Linear Regression</li>
+<li>非線性 → 樹模型、神經網路</li>
+<li>非監督</li>
+<li>球狀分群 → K-means</li>
+<li>雜訊與形狀不規則 → DBSCAN</li>
+<li>降維前處理 → PCA</li>
+<li>視覺化 → t-SNE / UMAP</li>
+</ul>
+<h4 id="選擇考量">選擇考量</h4>
+<ul>
+<li>資料規模與品質</li>
+<li>解釋性需求</li>
+<li>訓練 / 推論成本</li>
+<li>部署環境(雲 / 邊緣)</li>
+<li>即時性需求</li>
+</ul>
+<hr />
+<h3 id="l23303-模型訓練-評估與驗證">L23303 模型訓練、評估與驗證</h3>
+<h4 id="資料切分">資料切分</h4>
+<ul>
+<li>Hold-out(訓練 / 驗證 / 測試)</li>
+<li>K-fold 交叉驗證</li>
+<li>Stratified K-fold(類別比例維持)</li>
+<li>LOOCV(留一)</li>
+<li>Stratified LOOCV(小樣本 + 不平衡)</li>
+<li>Time Series CV / Rolling Window(時序專用)</li>
+<li>Bootstrap</li>
+</ul>
+<h4 id="訓練模式">訓練模式</h4>
+<ul>
+<li>Batch GD</li>
+<li>SGD</li>
+<li>Mini-batch SGD</li>
+</ul>
+<h4 id="分類評估指標">分類評估指標</h4>
+<ul>
+<li>Confusion Matrix(TP/FP/TN/FN)</li>
+<li>Accuracy = (TP+TN)/總數</li>
+<li>不平衡資料禁用</li>
+<li>Precision = TP/(TP+FP)</li>
+<li>Recall = TP/(TP+FN)</li>
+<li>F1 = 2PR/(P+R)</li>
+<li>F-beta(β&gt;1 重 Recall;β&lt;1 重 Precision)</li>
+<li>ROC-AUC、PR-AUC</li>
+<li>Macro / Micro / Weighted F1</li>
+</ul>
+<h4 id="迴歸評估指標">迴歸評估指標</h4>
+<ul>
+<li>MSE、RMSE、MAE</li>
+<li>MAPE</li>
+<li>R²、Adjusted R²</li>
+</ul>
+<h4 id="聚類評估指標">聚類評估指標</h4>
+<ul>
+<li>Silhouette Score</li>
+<li>Davies-Bouldin Index</li>
+<li>Calinski-Harabasz Index</li>
+</ul>
+<h4 id="偏差-變異權衡">偏差–變異權衡</h4>
+<ul>
+<li>Bias 高 → 欠擬合</li>
+<li>Variance 高 → 過擬合</li>
+<li>透過模型容量 + 正則化取捨</li>
+</ul>
+<hr />
+<h3 id="l23304-模型調整與優化">L23304 模型調整與優化</h3>
+<h4 id="超參數">超參數</h4>
+<ul>
+<li>學習率(Learning Rate)</li>
+<li>批次大小(Batch Size)</li>
+<li>網路深度與寬度</li>
+<li>激活函數</li>
+<li>優化器</li>
+<li>正則化係數</li>
+</ul>
+<h4 id="超參數搜尋">超參數搜尋</h4>
+<ul>
+<li>Grid Search(全組合)</li>
+<li>Random Search(高維更有效率)</li>
+<li>Bayesian Optimization(動態調整)</li>
+<li>Hyperband</li>
+<li>AutoML(Optuna、Vertex AI)</li>
+</ul>
+<h4 id="正則化">正則化</h4>
+<ul>
+<li>L1 Lasso(稀疏)</li>
+<li>L2 Ridge(權重縮小)</li>
+<li>Elastic Net(L1 + L2)</li>
+<li>Dropout(隨機關閉神經元)</li>
+<li>Batch Normalization</li>
+<li>Layer Normalization</li>
+<li>Early Stopping + Patience</li>
+<li>Label Smoothing</li>
+</ul>
+<h4 id="不平衡資料對策">不平衡資料對策</h4>
+<ul>
+<li>過採樣(SMOTE)</li>
+<li>欠採樣</li>
+<li>類別權重(class_weight)</li>
+<li>Focal Loss</li>
+<li>評估改用 Recall / F1 / PR-AUC</li>
+</ul>
+<h4 id="模型壓縮">模型壓縮</h4>
+<ul>
+<li>剪枝(Pruning)</li>
+<li>知識蒸餾(Knowledge Distillation;教師→學生)</li>
+<li>量化(Quantization;FP32→INT8)</li>
+<li>量化感知訓練(QAT)</li>
+<li>混合精度訓練(FP16+FP32)</li>
+<li>低秩分解</li>
+<li>稀疏化</li>
+</ul>
+<h4 id="mlops-工具">MLOps 工具</h4>
+<ul>
+<li>MLflow、W&amp;B(實驗追蹤)</li>
+<li>SageMaker、Vertex AI、Kubeflow Pipelines(流程)</li>
+<li>Model Registry(版本管理)</li>
+</ul>
+<hr />
+<h2 id="l234-機器學習治理">L234 機器學習治理</h2>
+<h3 id="l23401-數據隱私-安全與合規">L23401 數據隱私、安全與合規</h3>
+<h4 id="個資識別風險">個資識別風險</h4>
+<ul>
+<li>直接識別資訊(PII)</li>
+<li>準識別資訊</li>
+<li>間接識別資訊</li>
+<li>重識別風險(Re-identification)</li>
+</ul>
+<h4 id="資料分類與敏感度">資料分類與敏感度</h4>
+<ul>
+<li>公開 / 內部 / 機密</li>
+<li>一般 / 個人 / 高度敏感</li>
+</ul>
+<h4 id="pia-隱私影響評估">PIA 隱私影響評估</h4>
+<ul>
+<li>資料流盤點 → 風險辨識 → 影響分析 → 緩解 → 持續監督</li>
+</ul>
+<h4 id="基礎匿名化">基礎匿名化</h4>
+<ul>
+<li>Masking(王○○)</li>
+<li>Hashing(SHA-256)</li>
+<li>Generalization(出生日期 → 年代)</li>
+<li>Suppression(隱藏)</li>
+</ul>
+<h4 id="進階-pets">進階 PETs</h4>
+<ul>
+<li>k-匿名(K-Anonymity)</li>
+<li>l-多樣性</li>
+<li>t-接近性</li>
+<li>隨機擾動(Noise Injection)</li>
+<li>差分隱私(Differential Privacy)</li>
+<li>DP-SGD</li>
+<li>ε(隱私預算)</li>
+<li>聯邦學習(Federated Learning)</li>
+<li>不傳原始資料,僅交換模型參數</li>
+<li>同態加密(Homomorphic Encryption;FHE / PHE)</li>
+<li>加密狀態下可進行數值運算</li>
+<li>安全多方計算(Secure Multi-party Computation, MPC)</li>
+<li>數位簽章</li>
+</ul>
+<h4 id="法規遵循">法規遵循</h4>
+<ul>
+<li>GDPR(歐盟,涵蓋全球處理 EU 個資者)</li>
+<li>PDPA(台灣個資法)</li>
+<li>CCPA(美國加州)</li>
+<li>HIPAA(美國醫療)</li>
+<li>PCI-DSS(支付卡)</li>
+</ul>
+<h4 id="合法使用依據">合法使用依據</h4>
+<ul>
+<li>明確同意(Explicit Consent;自由、明確、可撤回)</li>
+<li>契約必要</li>
+<li>公共利益 / 學術研究</li>
+<li>非個人資料(經匿名化)</li>
+</ul>
+<h4 id="內部治理">內部治理</h4>
+<ul>
+<li>AI 治理委員會</li>
+<li>Chief AI Officer</li>
+<li>Data Steward</li>
+<li>Data Catalog</li>
+<li>Model Card(模型說明書)</li>
+<li>權限控管 + 稽核紀錄</li>
+</ul>
+<hr />
+<h3 id="l23402-演算法偏見與公平性">L23402 演算法偏見與公平性</h3>
+<h4 id="ai-偏見來源-資料層面">AI 偏見來源(資料層面)</h4>
+<ul>
+<li>抽樣偏差(Sampling Bias)</li>
+<li>訓練樣本族群不代表整體</li>
+<li>特徵偏差(Feature Bias)</li>
+<li>變數與敏感屬性高度相關</li>
+<li>標籤偏差(Label Bias)</li>
+<li>人工標註主觀偏見</li>
+<li>確認偏差(Confirmation Bias)</li>
+<li>歷史性偏見</li>
+</ul>
+<h4 id="偏見影響">偏見影響</h4>
+<ul>
+<li>弱勢群體受歧視</li>
+<li>企業品牌信譽受損</li>
+<li>法律與監管風險</li>
+</ul>
+<h4 id="公平性指標">公平性指標</h4>
+<ul>
+<li>Demographic Parity(群體平等率)</li>
+<li>各群體獲得正向預測比例相等</li>
+<li>Equal Opportunity(機會平等)</li>
+<li>真正例的 TPR 相等</li>
+<li>Equalized Odds</li>
+<li>TPR + FPR 都相等</li>
+<li>Predictive Parity</li>
+<li>Calibration(結果校準)</li>
+</ul>
+<h4 id="公平性工具">公平性工具</h4>
+<ul>
+<li>IBM AI Fairness 360(AIF360)</li>
+<li>Microsoft Fairlearn</li>
+</ul>
+<h4 id="偏見修正三階段">偏見修正三階段</h4>
+<ul>
+<li>Pre-processing(資料前處理)</li>
+<li>重新採樣 / 重加權</li>
+<li>去除敏感特徵(注意:代理變數仍可重建)</li>
+<li>In-processing(訓練中)</li>
+<li>對抗式去偏(Adversarial Debiasing)</li>
+<li>公平性約束</li>
+<li>Post-processing(後處理)</li>
+<li>結果門檻調整(Threshold Adjustment)</li>
+<li>結果校準(Calibration)</li>
+</ul>
+<h4 id="ai-公平治理機制">AI 公平治理機制</h4>
+<ul>
+<li>公平性政策與標準</li>
+<li>公平性指標訂定</li>
+<li>持續監控</li>
+<li>員工教育</li>
+<li>對外透明溝通(Model Card、報告書)</li>
+</ul>
+  </main>
+</div>
+<script>
+// 目錄高亮 + 搜尋
+(function(){
+    const search = document.getElementById('search');
+    const tocLinks = document.querySelectorAll('.toc a');
+    if (search) {
+        search.addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            tocLinks.forEach(a => {
+                a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
+            });
+        });
+    }
+    const tocToggle = document.querySelector('.toc-toggle');
+    const toc = document.querySelector('.toc');
+    if (tocToggle && toc) {
+        tocToggle.addEventListener('click', () => toc.classList.toggle('show'));
+    }
+})();
+</script>
+</body>
+</html>

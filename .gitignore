@@ -1,0 +1,5 @@
+# 不推送本腳本本身與系統檔
+push-to-github.ps1
+一鍵推上GitHub.ps1
+.DS_Store
+Thumbs.db

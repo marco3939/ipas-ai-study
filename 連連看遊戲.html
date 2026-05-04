@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>IPAS AI 中級 — 連連看遊戲</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fef3c7 100%);
+    color: #1f2329;
+    margin: 0; padding: 0; min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .header {
+    background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .title { font-size: 18px; font-weight: 800; color: #1e40af; margin: 0 0 4px; }
+  .subtitle { font-size: 12px; color: #5e6470; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;
+  }
+  .stat {
+    background: #f8fafc; border-radius: 8px; padding: 6px 8px; text-align: center;
+  }
+  .stat .num { font-size: 16px; font-weight: 700; color: #1f2329; line-height: 1.2; }
+  .stat .lbl { font-size: 10px; color: #5e6470; }
+
+  .controls {
+    background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .controls label { font-size: 12px; color: #5e6470; font-weight: 600; }
+  .controls select, .controls button {
+    border: 1px solid #d8dde4; border-radius: 8px; padding: 6px 12px;
+    font-size: 13px; background: #fff; cursor: pointer; font-family: inherit;
+  }
+  .controls button { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+  .controls button.secondary { background: #fff; color: #2563eb; }
+  .controls button.danger { background: #fff; color: #dc2626; border-color: #dc2626; }
+  .progress-bar {
+    height: 6px; background: #e3e6eb; border-radius: 4px; overflow: hidden; margin-top: 8px;
+  }
+  .progress-bar > div { height: 100%; background: linear-gradient(90deg, #2563eb, #22c55e); transition: width 0.3s; width: 0; }
+
+  .question-card {
+    background: #fff; border-radius: 16px; padding: 24px 20px; margin-bottom: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .cat-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .term-zh { font-size: 28px; font-weight: 800; color: #1f2329; line-height: 1.2; margin: 4px 0; word-break: break-word; }
+  .term-en { font-size: 13px; color: #5e6470; font-style: italic; margin-top: 4px; }
+  .question-prompt { font-size: 13px; color: #5e6470; margin-top: 14px; }
+
+  .options {
+    display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+  }
+  .option {
+    background: #fff; border: 2px solid #e3e6eb; border-radius: 10px;
+    padding: 12px 16px; cursor: pointer; text-align: left;
+    font-size: 14px; line-height: 1.4;
+    transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .option:hover:not(.disabled) { border-color: #2563eb; background: #f4f8ff; }
+  .option .letter {
+    flex-shrink: 0; width: 26px; height: 26px;
+    background: #f1f5f9; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: #5e6470;
+  }
+  .option .text { flex: 1; }
+  .option.disabled { cursor: default; }
+  .option.correct { border-color: #22c55e; background: #ecfdf5; }
+  .option.correct .letter { background: #22c55e; color: #fff; }
+  .option.wrong { border-color: #ef4444; background: #fef2f2; }
+  .option.wrong .letter { background: #ef4444; color: #fff; }
+  .option.disabled.untouched { opacity: 0.6; }
+
+  .feedback {
+    background: #fff; border-radius: 12px; padding: 16px;
+    margin-bottom: 12px; display: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .feedback.show { display: block; }
+  .feedback .result {
+    font-size: 18px; font-weight: 800; margin-bottom: 8px;
+  }
+  .feedback .hint {
+    font-size: 14px; color: #2e3540; padding: 10px 12px;
+    background: #f8fafc; border-radius: 8px; border-left: 4px solid #2563eb;
+    margin-top: 8px;
+  }
+  .feedback .hint b { color: #1e40af; }
+
+  .nav-row {
+    display: flex; gap: 8px; justify-content: space-between; align-items: center;
+    margin-top: 12px;
+  }
+  .btn {
+    background: #2563eb; color: #fff; border: none; border-radius: 8px;
+    padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: inherit; flex: 1; max-width: 200px;
+  }
+  .btn:disabled { background: #b3bcc9; cursor: not-allowed; }
+  .btn.secondary { background: #fff; color: #2563eb; border: 1.5px solid #2563eb; }
+
+  .completion {
+    text-align: center; padding: 30px 20px; background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .completion .emoji { font-size: 64px; margin-bottom: 12px; }
+  .completion h2 { margin: 0 0 12px; font-size: 22px; color: #1e40af; }
+  .completion .score { font-size: 48px; font-weight: 800; color: #2563eb; margin: 12px 0; }
+  .completion .breakdown { font-size: 14px; color: #5e6470; line-height: 1.8; }
+
+  .keypad-hint {
+    text-align: center; font-size: 11px; color: #999; margin-top: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .term-zh { font-size: 22px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">🎯 IPAS AI 中級 — 連連看遊戲</div>
+    <div class="subtitle">看名詞 · 選對應定義 · 共 443 題</div>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="stat-current">0</div><div class="lbl">當前題</div></div>
+      <div class="stat"><div class="num" id="stat-total">0</div><div class="lbl">總題數</div></div>
+      <div class="stat"><div class="num" id="stat-correct">0</div><div class="lbl">答對</div></div>
+      <div class="stat"><div class="num" id="stat-rate">—</div><div class="lbl">正確率</div></div>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+
+  <div class="controls">
+    <label>類別:</label>
+    <select id="filter-cat">
+      <option value="all">全部 443 題</option>
+      <option value="A">A 共通基礎</option>
+      <option value="B">B 科目一 AI 應用</option>
+      <option value="C">C 科目二 大數據</option>
+      <option value="D">D 科目三 機器學習</option>
+      <option value="E">E 高頻陷阱</option>
+    </select>
+    <label>順序:</label>
+    <select id="filter-order">
+      <option value="random">隨機</option>
+      <option value="seq">依編號</option>
+      <option value="wrong">只練錯題</option>
+    </select>
+    <button class="secondary" onclick="restart()">重新開始</button>
+    <button class="danger" onclick="resetAll()">清除紀錄</button>
+  </div>
+
+  <div id="game-area"></div>
+</div>
+
+<script>
+const CARDS = [{"n": 1, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "監督式學習 (Supervised)", "col2": "用「有答案」資料訓練", "col3": "老師批改作業"}, {"n": 2, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "非監督式學習 (Unsupervised)", "col2": "用「無答案」資料找結構", "col3": "自己整理書桌"}, {"n": 3, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "半監督式學習 (Semi-supervised)", "col2": "少量答案 + 大量無答案", "col3": "老師只給範例"}, {"n": 4, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "自監督式學習 (Self-supervised)", "col2": "資料本身產生訓練訊號", "col3": "玩填空遊戲"}, {"n": 5, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "強化式學習 (Reinforcement)", "col2": "透過獎懲學行為", "col3": "訓練狗坐下"}, {"n": 6, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "遷移學習 (Transfer Learning)", "col2": "把舊任務知識搬到新任務", "col3": "會騎機車學騎車"}, {"n": 7, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "多任務學習 (Multi-task)", "col2": "同時學多個相關任務", "col3": "一心多用"}, {"n": 8, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "元學習 (Meta-learning)", "col2": "學「如何更快學」", "col3": "學讀書方法"}, {"n": 9, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "終身學習 (Lifelong/Continual)", "col2": "學新但不忘舊", "col3": "避免「災難性遺忘」"}, {"n": 10, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "主動學習 (Active Learning)", "col2": "模型挑值得標註的樣本", "col3": "學生自己提問題"}, {"n": 11, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "弱監督學習 (Weakly Supervised)", "col2": "用不精確或雜訊標籤", "col3": "模糊提示也能學"}, {"n": 12, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "少樣本學習 (Few-shot)", "col2": "極少樣本學新任務", "col3": "看 3 張就懂"}, {"n": 13, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "一樣本學習 (One-shot)", "col2": "每類只給 1 個樣本", "col3": "人臉辨識首見即記"}, {"n": 14, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "零樣本學習 (Zero-shot)", "col2": "完全沒看過也能分類", "col3": "看描述猜動物"}, {"n": 15, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "批次學習 (Batch Learning)", "col2": "一次用全部資料訓練", "col3": "期中考一次到位"}, {"n": 16, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "線上學習 (Online Learning)", "col2": "資料來就立即更新", "col3": "邊看邊學"}, {"n": 17, "main": "A", "main_name": "共通基礎", "sub": "A1", "sub_name": "學習範式", "col1": "增量學習 (Incremental)", "col2": "不必全部重訓即更新", "col3": "加章節不重讀全書"}, {"n": 18, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "鑑別式 (Discriminative)", "col2": "學「邊界」分類 / 預測", "col3": "畫線分組"}, {"n": 19, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "生成式 (Generative)", "col2": "學「分布」造新樣本", "col3": "模仿畫家"}, {"n": 20, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "表徵學習 (Representation)", "col2": "自動學有用的特徵", "col3": "自己整理重點"}, {"n": 21, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "集成學習 (Ensemble)", "col2": "多模型集思廣益", "col3": "投票最準"}, {"n": 22, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "深度學習 (Deep Learning)", "col2": "多層神經網路自動學特徵", "col3": "層層抽象"}, {"n": 23, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "機率式學習 (Probabilistic)", "col2": "用機率分布建模", "col3": "算機率而非答案"}, {"n": 24, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "聯邦學習 (Federated)", "col2": "資料不集中,只傳模型參數", "col3": "各自練習互傳心得"}, {"n": 25, "main": "A", "main_name": "共通基礎", "sub": "A2", "sub_name": "模型本質", "col1": "分散式學習 (Distributed)", "col2": "運算分散在多機", "col3": "大家分工算"}, {"n": 26, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "過擬合 (Overfitting)", "col2": "訓練好、測試差", "col3": "死背題庫"}, {"n": 27, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "欠擬合 (Underfitting)", "col2": "訓練、測試都差", "col3": "沒讀書"}, {"n": 28, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "偏差 (Bias)", "col2": "模型「想太少」看不到規律", "col3": "太簡單"}, {"n": 29, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "變異 (Variance)", "col2": "模型「想太多」對雜訊敏感", "col3": "太敏感"}, {"n": 30, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "偏差–變異權衡", "col2": "Bias 與 Variance 不可兼得", "col3": "蹺蹺板"}, {"n": 31, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "泛化能力 (Generalization)", "col2": "模型對「新資料」的表現", "col3": "舉一反三"}, {"n": 32, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "資料洩漏 (Data Leakage)", "col2": "測試資訊偷偷進訓練", "col3": "偷看答案"}, {"n": 33, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "模型漂移 (Model Drift)", "col2": "模型表現隨時間變差", "col3": "過期商品"}, {"n": 34, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "資料漂移 (Data Drift)", "col2": "輸入分佈隨時間變", "col3": "顧客口味變"}, {"n": 35, "main": "A", "main_name": "共通基礎", "sub": "A3", "sub_name": "訓練核心觀念", "col1": "概念漂移 (Concept Drift)", "col2": "輸入–標籤關係變了", "col3": "詐欺手法翻新"}, {"n": 36, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "Accuracy 準確率", "col2": "全部答對的比例", "col3": "整體考試分數"}, {"n": 37, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "Precision 精確率", "col2": "預測為正中真為正比例", "col3": "抓的犯人多少真犯"}, {"n": 38, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "Recall 召回率", "col2": "真為正中被找出的比例", "col3": "真犯人抓到幾成"}, {"n": 39, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "F1 分數", "col2": "P 與 R 的調和平均", "col3": "兩者兼顧"}, {"n": 40, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "F-beta", "col2": "β>1 重 Recall;β<1 重 Precision", "col3": "偏重哪邊看 β"}, {"n": 41, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "ROC-AUC", "col2": "模型分辨正負類的能力", "col3": "越接近 1 越強"}, {"n": 42, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "混淆矩陣 (Confusion Matrix)", "col2": "TP/FP/TN/FN 表格", "col3": "對錯交叉表"}, {"n": 43, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "MSE/RMSE/MAE", "col2": "迴歸誤差三指標", "col3": "MSE 罰大誤差"}, {"n": 44, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "R² 決定係數", "col2": "模型解釋變異的比例", "col3": "0.85 = 解釋 85%"}, {"n": 45, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "IoU", "col2": "預測框與真實框重疊比例", "col3": "重疊越多越準"}, {"n": 46, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "mAP", "col2": "物件偵測綜合精準度", "col3": "IoU 閾值越高越嚴"}, {"n": 47, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "BLEU", "col2": "機器翻譯 n-gram 相似度", "col3": "翻譯像不像"}, {"n": 48, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "ROUGE", "col2": "摘要召回率指標", "col3": "抓到關鍵詞了沒"}, {"n": 49, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "MOS", "col2": "人耳評語音自然度", "col3": "1–5 分主觀打分"}, {"n": 50, "main": "A", "main_name": "共通基礎", "sub": "A4", "sub_name": "評估指標", "col1": "WER 字錯率", "col2": "語音辨識錯誤率", "col3": "越低越準"}, {"n": 51, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "NLP 自然語言處理", "col2": "讓電腦理解 / 產生人話", "col3": "翻譯機"}, {"n": 52, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "NLU 自然語言理解", "col2": "NLP 中「聽懂」階段", "col3": "聽得懂"}, {"n": 53, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "NLG 自然語言生成", "col2": "NLP 中「說出」階段", "col3": "說得出"}, {"n": 54, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Tokenization 分詞", "col2": "把句子切成詞或子詞", "col3": "切水果"}, {"n": 55, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "POS 詞性標注", "col2": "標每個詞的語法角色", "col3": "名/動/形"}, {"n": 56, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "NER 命名實體辨識", "col2": "抽出人名、地名、金額", "col3": "找專有名詞"}, {"n": 57, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Lemmatization 詞形還原", "col2": "running → run(保留語意)", "col3": "還原原型"}, {"n": 58, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Stemming 詞幹提取", "col2": "暴力裁字尾(可能不是字)", "col3": "happiness → happi"}, {"n": 59, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Stopword 停用詞", "col2": "「的、在、is」等高頻無用詞", "col3": "沒重點的字"}, {"n": 60, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "One-hot Encoding", "col2": "一位 1、其餘 0 的稀疏向量", "col3": "開關燈"}, {"n": 61, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Bag of Words", "col2": "只算詞頻,忽略順序", "col3": "字詞袋裝"}, {"n": 62, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "TF-IDF", "col2": "詞頻 × 稀有度", "col3": "強調關鍵詞"}, {"n": 63, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "N-gram", "col2": "連續 N 個詞當特徵", "col3": "短語片段"}, {"n": 64, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Word2Vec", "col2": "預測式靜態詞嵌入", "col3": "CBOW / Skip-gram"}, {"n": 65, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "CBOW", "col2": "上下文 → 預測中心詞", "col3": "看周圍猜中間"}, {"n": 66, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Skip-gram", "col2": "中心詞 → 預測上下文", "col3": "看中間猜周圍"}, {"n": 67, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "GloVe", "col2": "共現統計矩陣分解詞向量", "col3": "全局詞共現"}, {"n": 68, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "FastText", "col2": "子詞 n-gram 加總,可處理 OOV", "col3": "拼字亦可猜"}, {"n": 69, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "ELMo", "col2": "BiLSTM 語境型詞嵌入", "col3": "看上下文變意思"}, {"n": 70, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "BERT", "col2": "雙向 Transformer + MLM", "col3": "雙向理解王"}, {"n": 71, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "MLM 遮罩語言模型", "col2": "隨機遮詞讓模型猜", "col3": "填空練習"}, {"n": 72, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "GPT", "col2": "單向 Transformer + 自迴歸", "col3": "一字接一字"}, {"n": 73, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "T5", "col2": "所有 NLP 任務都當「文字→文字」", "col3": "統一格式"}, {"n": 74, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "RNN", "col2": "循環神經網路,序列依時序", "col3": "一個接一個"}, {"n": 75, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "LSTM", "col2": "RNN + 三門解決梯度消失", "col3": "有記憶閥門"}, {"n": 76, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "GRU", "col2": "LSTM 簡化版(兩門)", "col3": "精簡記憶"}, {"n": 77, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Self-Attention 自注意力", "col2": "詞與詞間直接算關聯", "col3": "全班互看"}, {"n": 78, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Multi-head Attention", "col2": "多組 Attention 看不同子空間", "col3": "多角度觀察"}, {"n": 79, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Positional Encoding", "col2": "補回位置資訊", "col3": "標座號"}, {"n": 80, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "RAG 檢索增強生成", "col2": "先查資料再生成答案", "col3": "開卷考"}, {"n": 81, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Hallucination 幻覺", "col2": "LLM 一本正經胡說八道", "col3": "編故事"}, {"n": 82, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Prompt Engineering", "col2": "設計提示詞引導模型", "col3": "下指令藝術"}, {"n": 83, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Few-shot Learning", "col2": "Prompt 給幾個範例", "col3": "看樣學樣"}, {"n": 84, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Chain-of-Thought (CoT)", "col2": "先推理後答案", "col3": "寫過程"}, {"n": 85, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Fine-tuning 微調", "col2": "用特定領域資料再訓練", "col3": "補習班加強"}, {"n": 86, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "BLEU / ROUGE", "col2": "翻譯 / 摘要評估指標", "col3": "比對相似度"}, {"n": 87, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Back-Translation 反向翻譯", "col2": "譯回再譯來補語料", "col3": "自製平行語料"}, {"n": 88, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B1", "sub_name": "NLP", "col1": "Attention Collapse", "col2": "注意力分布太平均失焦", "col3": "看哪都一樣"}, {"n": 89, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Image Classification 影像分類", "col2": "整張圖貼一個類別", "col3": "這是貓還是狗"}, {"n": 90, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Object Detection 物件偵測", "col2": "框出位置 + 類別", "col3": "圈出人臉"}, {"n": 91, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Semantic Segmentation 語意分割", "col2": "像素分類但不分實體", "col3": "全部車輛同色"}, {"n": 92, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Instance Segmentation 實例分割", "col2": "像素分類 + 區分個體", "col3": "每台車不同色"}, {"n": 93, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Panoptic Segmentation 全景分割", "col2": "語意 + 實例整合", "col3": "兩者合一"}, {"n": 94, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "CNN 卷積神經網路", "col2": "用卷積核掃描圖像", "col3": "拿放大鏡看局部"}, {"n": 95, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Convolutional Layer 卷積層", "col2": "抽局部特徵(邊緣、紋理)", "col3": "第一層看線條"}, {"n": 96, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Pooling 池化", "col2": "下採樣降維(取最大或平均)", "col3": "縮圖"}, {"n": 97, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Local Receptive Field", "col2": "卷積核只看小區域", "col3": "局部視野"}, {"n": 98, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Parameter Sharing", "col2": "同一 kernel 全圖共用", "col3": "一把刷子掃全圖"}, {"n": 99, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "LeNet", "col2": "最早 CNN(手寫數字)", "col3": "CNN 鼻祖"}, {"n": 100, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "AlexNet", "col2": "2012 ImageNet 突破", "col3": "DL 元年"}, {"n": 101, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "VGG", "col2": "深度 19 層 + 3×3 小卷積", "col3": "深而簡"}, {"n": 102, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "ResNet", "col2": "殘差連接,可達 152 層", "col3": "跳線解梯度消失"}, {"n": 103, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "YOLO", "col2": "即時物件偵測", "col3": "一次看完"}, {"n": 104, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Faster R-CNN", "col2": "區域提議 + 高準確度", "col3": "兩階段精準"}, {"n": 105, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "U-Net", "col2": "編解碼 + Skip,醫學影像", "col3": "U 字型"}, {"n": 106, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "Mask R-CNN", "col2": "Faster R-CNN + 像素遮罩", "col3": "加遮罩"}, {"n": 107, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "IoU 交集比聯集", "col2": "預測框與真實框重疊度", "col3": "重疊越多越準"}, {"n": 108, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "mAP 平均精準度", "col2": "IoU 閾值越高越嚴", "col3": "物件偵測指標王"}, {"n": 109, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "ViT Vision Transformer", "col2": "把圖切片給 Transformer 處理", "col3": "圖也用 Attention"}, {"n": 110, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "CLIP", "col2": "圖文對比學習至共享空間", "col3": "看文字找圖"}, {"n": 111, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "SAM (Segment Anything)", "col2": "Meta 通用分割模型", "col3": "任意分割"}, {"n": 112, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B2", "sub_name": "CV", "col1": "LabelImg / CVAT", "col2": "影像標註工具", "col3": "人工畫框"}, {"n": 113, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "GAN 對抗生成", "col2": "生成器 vs 判別器互相欺騙", "col3": "偽造者 vs 警察"}, {"n": 114, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Generator 生成器", "col2": "從噪聲做新樣本", "col3": "偽造大師"}, {"n": 115, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Discriminator 判別器", "col2": "分辨真假樣本", "col3": "鑑定師"}, {"n": 116, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Mode Collapse 模式崩潰", "col2": "GAN 老產出同樣東西", "col3": "沒創意"}, {"n": 117, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "WGAN", "col2": "用 Wasserstein 距離穩定訓練", "col3": "改評分制"}, {"n": 118, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "VAE 變分自編碼器", "col2": "機率潛在空間 + 重建", "col3": "壓縮再解壓"}, {"n": 119, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Diffusion 擴散模型", "col2": "逐步去噪生成", "col3": "從雪花還原圖"}, {"n": 120, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Stable Diffusion", "col2": "開源主流圖像生成", "col3": "開源 DALL·E"}, {"n": 121, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "DALL·E", "col2": "OpenAI 文字→圖像", "col3": "畫畫機"}, {"n": 122, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Midjourney", "col2": "藝術風格商業生成", "col3": "美術館等級"}, {"n": 123, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Autoregressive 自迴歸", "col2": "一個接一個生成", "col3": "接龍"}, {"n": 124, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "RLHF 人類反饋強化學習", "col2": "用人類偏好訓練模型", "col3": "讓 AI 學人類愛好"}, {"n": 125, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Red Teaming 紅隊", "col2": "主動誘發有害輸出找漏洞", "col3": "模擬攻擊"}, {"n": 126, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Alignment 對齊", "col2": "讓模型符合人類價值", "col3": "AI 學做人"}, {"n": 127, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Deepfake 深偽", "col2": "AI 偽造影音", "col3": "換臉騙術"}, {"n": 128, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Watermarking 浮水印", "col2": "標記 AI 生成內容", "col3": "蓋章追溯"}, {"n": 129, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Agentic AI 代理式", "col2": "能自主規劃多步任務", "col3": "小秘書"}, {"n": 130, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B3", "sub_name": "生成式 AI", "col1": "Autonomous System 自治系統", "col2": "在授權內自主完成", "col3": "老闆只設目標"}, {"n": 131, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Multimodal AI 多模態", "col2": "同時處理多種感知", "col3": "五感並用"}, {"n": 132, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Modality 模態", "col2": "一種資料類型(文/圖/聲)", "col3": "感官"}, {"n": 133, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Early Fusion 早期融合", "col2": "在原始資料層整合", "col3": "食材先混"}, {"n": 134, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Late Fusion 晚期融合", "col2": "各自抽特徵後再合併", "col3": "各自烹調最後拼盤"}, {"n": 135, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Batch Serving", "col2": "定期批次推論", "col3": "每日報表"}, {"n": 136, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Real-time Serving", "col2": "即時 API 推論", "col3": "秒回"}, {"n": 137, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Edge Serving", "col2": "在裝置端推論", "col3": "不上雲"}, {"n": 138, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Docker", "col2": "容器化執行環境", "col3": "把程式裝箱"}, {"n": 139, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Kubernetes (K8s)", "col2": "容器編排平台", "col3": "貨櫃指揮中心"}, {"n": 140, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Auto Scaling", "col2": "流量大就自動加機", "col3": "自動擴點"}, {"n": 141, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Canary Release", "col2": "5% 流量試新版", "col3": "小白鼠先測"}, {"n": 142, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Phased Rollout 漸進部署", "col2": "從一個專科逐步擴展", "col3": "分區開放"}, {"n": 143, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "A/B Testing", "col2": "兩版本流量分流比較", "col3": "雙盲測試"}, {"n": 144, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "MLOps", "col2": "ML 版的 DevOps", "col3": "ML 自動化流水線"}, {"n": 145, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "CI 持續整合", "col2": "commit 觸發自動測試", "col3": "自動驗收"}, {"n": 146, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "Model Registry", "col2": "集中管理模型版本", "col3": "模型書架"}, {"n": 147, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "PSI Population Stability Index", "col2": "偵測輸入分佈漂移", "col3": "顧客變了沒"}, {"n": 148, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B4", "sub_name": "多模態與部署", "col1": "KL Divergence", "col2": "衡量分佈差異", "col3": "分佈距離尺"}, {"n": 149, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "POC 概念驗證", "col2": "小範圍測試可行性", "col3": "試做小樣品"}, {"n": 150, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "ROI 投資報酬率", "col2": "(回報−成本)/成本", "col3": "賺多少倍"}, {"n": 151, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "NPV 淨現值", "col2": "折現後的總價值", "col3": "折現後賺多少"}, {"n": 152, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Payback Period 回收期", "col2": "投資多久回本", "col3": "幾年回本"}, {"n": 153, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "KPI 關鍵績效指標", "col2": "量化目標", "col3": "業績達標數字"}, {"n": 154, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "As-Is / To-Be", "col2": "現況流程 / 理想流程", "col3": "現在 / 未來"}, {"n": 155, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Stakeholder 利害關係人", "col2": "與專案有關的人", "col3": "各方勢力"}, {"n": 156, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Risk Matrix 風險矩陣", "col2": "機率×影響的二維表", "col3": "紅黃綠燈"}, {"n": 157, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "XAI 可解釋 AI", "col2": "讓 AI 決策可被理解", "col3": "解釋為什麼"}, {"n": 158, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "SHAP / LIME", "col2": "兩大 XAI 解釋工具", "col3": "看特徵貢獻"}, {"n": 159, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Model Card 模型說明書", "col2": "紀錄模型用途、限制", "col3": "模型身分證"}, {"n": 160, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Data Catalog 資料目錄", "col2": "集中盤點所有資料", "col3": "圖書館目錄"}, {"n": 161, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "GDPR", "col2": "歐盟個資保護法", "col3": "歐洲護資"}, {"n": 162, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "PDPA 台灣個資法", "col2": "台灣個資保護", "col3": "台版 GDPR"}, {"n": 163, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "HIPAA", "col2": "美國醫療資訊法", "col3": "美醫療隱私"}, {"n": 164, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "PCI-DSS", "col2": "信用卡支付安全標準", "col3": "刷卡防護"}, {"n": 165, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "GDPR Art.17 刪除權", "col2": "用戶可要求刪資料", "col3": "被遺忘權"}, {"n": 166, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "GDPR Art.22 反對自動化決策", "col2": "用戶可要求人工複核", "col3": "真人重看"}, {"n": 167, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "DPIA 隱私影響評估", "col2": "評估資料處理風險", "col3": "隱私體檢"}, {"n": 168, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Non-repudiation 不可否認性", "col2": "行為可追溯不能賴帳", "col3": "簽名作證"}, {"n": 169, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Digital Signature 數位簽章", "col2": "加密證明簽署者身分", "col3": "電子章"}, {"n": 170, "main": "B", "main_name": "科目一 人工智慧技術應用規劃", "sub": "B5", "sub_name": "AI 治理與評估", "col1": "Adversarial Attack 對抗攻擊", "col2": "微小擾動騙過模型", "col3": "隱形改造"}, {"n": 171, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Mean 算術平均", "col2": "加總除以個數", "col3": "普通平均"}, {"n": 172, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Geometric Mean 幾何平均", "col2": "n 個值的乘積開 n 次方", "col3": "算成長率用"}, {"n": 173, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Harmonic Mean 調和平均", "col2": "n / Σ(1/xᵢ)", "col3": "算速率用"}, {"n": 174, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Median 中位數", "col2": "排序後中間那個", "col3": "不怕極端值"}, {"n": 175, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Mode 眾數", "col2": "最常出現的值", "col3": "最熱門"}, {"n": 176, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Variance 變異數", "col2": "與平均距離平方平均", "col3": "散得多遠"}, {"n": 177, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "SD 標準差", "col2": "變異數開根號", "col3": "Var 的平方根"}, {"n": 178, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Range 全距", "col2": "最大值 − 最小值", "col3": "跨多遠"}, {"n": 179, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "IQR 四分位距", "col2": "Q3 − Q1", "col3": "中間 50% 範圍"}, {"n": 180, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Q1/Q2/Q3 四分位數", "col2": "25%、50%、75% 切點", "col3": "切四等分"}, {"n": 181, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Box Plot 箱形圖", "col2": "視覺化分位數與離群值", "col3": "盒鬚圖"}, {"n": 182, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Skewness 偏度", "col2": "分佈對稱程度", "col3": "尾巴偏哪邊"}, {"n": 183, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Kurtosis 峰度", "col2": "尾部厚度與峰尖度", "col3": "多尖、多胖尾"}, {"n": 184, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Z-score", "col2": "(x−μ)/σ", "col3": "離平均幾個 σ"}, {"n": 185, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C1", "sub_name": "敘述統計", "col1": "Outlier 離群值", "col2": "偏離整體的極端值", "col3": "班上特例"}, {"n": 186, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "PMF 機率質量函數", "col2": "離散值的點機率", "col3": "骰子各面機率"}, {"n": 187, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "PDF 機率密度函數", "col2": "連續值的密度", "col3": "點密度"}, {"n": 188, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "CDF 累積分佈函數", "col2": "機率累加到某值", "col3": "累計到此"}, {"n": 189, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "E(X) 期望值", "col2": "隨機變數平均", "col3": "長期平均"}, {"n": 190, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Var(X) 變異數", "col2": "平方偏差平均", "col3": "散開程度"}, {"n": 191, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Bernoulli 伯努利", "col2": "單次成敗試驗", "col3": "拋一次硬幣"}, {"n": 192, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Binomial 二項分佈", "col2": "n 次伯努利的成功次數", "col3": "拋 n 次"}, {"n": 193, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Poisson 卜瓦松", "col2": "固定時間內事件數", "col3": "平均 λ 次"}, {"n": 194, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Normal 常態分佈", "col2": "鐘型對稱", "col3": "鐘形曲線"}, {"n": 195, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Uniform 均勻分佈", "col2": "各值機率相同", "col3": "機率扁平"}, {"n": 196, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Exponential 指數分佈", "col2": "等待時間;無記憶性", "col3": "不管等多久從頭算"}, {"n": 197, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Chi-square 卡方", "col2": "常態平方和", "col3": "用於卡方檢定"}, {"n": 198, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "CLT 中央極限定理", "col2": "樣本均值趨近常態", "col3": "平均一定鐘形"}, {"n": 199, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C2", "sub_name": "機率分佈", "col1": "Lognormal 對數常態", "col2": "取 log 後為常態", "col3": "偏態變對稱"}, {"n": 200, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "H₀ 虛無假設", "col2": "「沒有差異」的預設立場", "col3": "嫌犯無罪推定"}, {"n": 201, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "H₁ 對立假設", "col2": "「有差異」的主張", "col3": "想證明的事"}, {"n": 202, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "α 顯著水準", "col2": "容許型一錯誤上限", "col3": "誤判紅線"}, {"n": 203, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "p 值", "col2": "「假如 H₀ 真」出現此資料機率", "col3": "p 越小越可疑"}, {"n": 204, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Type I Error 型一錯誤", "col2": "誤拒 H₀(假警報)", "col3": "把好人當壞人"}, {"n": 205, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Type II Error 型二錯誤", "col2": "誤留 H₀(漏判)", "col3": "把壞人放走"}, {"n": 206, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Power 檢定力", "col2": "1 − β,正確拒絕能力", "col3": "抓壞人的本事"}, {"n": 207, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "t-test t 檢定", "col2": "比較平均(σ 未知)", "col3": "平均差異測試"}, {"n": 208, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Paired t-test 配對 t", "col2": "同人前後測差值", "col3": "治療前後"}, {"n": 209, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Two-proportion Z 雙比例 Z", "col2": "兩組比例差檢定", "col3": "良率比較"}, {"n": 210, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "ANOVA 變異數分析", "col2": "三組以上平均比較", "col3": "多組均值差"}, {"n": 211, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Chi-square Test 卡方檢定", "col2": "類別變數獨立性 / 適配度", "col3": "類別關聯"}, {"n": 212, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Pearson r", "col2": "線性相關係數 −1~1", "col3": "線性關聯強度"}, {"n": 213, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Spearman ρ", "col2": "等級相關係數", "col3": "排序關聯"}, {"n": 214, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Mann-Whitney U", "col2": "非參數兩組獨立比較", "col3": "t 的非參數版"}, {"n": 215, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "Bonferroni", "col2": "多重檢定 α 校正", "col3": "切蛋糕分配 α"}, {"n": 216, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C3", "sub_name": "假設檢定", "col1": "CI 信賴區間", "col2": "母體參數可能落的範圍", "col3": "估計區間"}, {"n": 217, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "5V", "col2": "Volume/Variety/Velocity/Veracity/Value", "col3": "大數據五大特性"}, {"n": 218, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Structured 結構化", "col2": "表格欄位固定", "col3": "Excel 表"}, {"n": 219, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Semi-structured 半結構化", "col2": "有結構但欄位彈性", "col3": "JSON、XML"}, {"n": 220, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Unstructured 非結構化", "col2": "無固定格式", "col3": "影像、文字、語音"}, {"n": 221, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "MCAR 完全隨機缺失", "col2": "缺失與任何變數無關", "col3": "純隨機"}, {"n": 222, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "MAR 隨機缺失", "col2": "缺失與其他變數有關", "col3": "可預測"}, {"n": 223, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "MNAR 非隨機缺失", "col2": "缺失與該值本身相關", "col3": "高收入不填薪資"}, {"n": 224, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "ETL", "col2": "抽取 / 轉換 / 載入", "col3": "資料搬運三步驟"}, {"n": 225, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Data Lake 資料湖", "col2": "任意格式儲存,事後解析", "col3": "湖中啥都丟"}, {"n": 226, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Data Warehouse 資料倉儲", "col2": "結構化、強治理", "col3": "整理好的書庫"}, {"n": 227, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Data Lakehouse 資料湖倉", "col2": "Lake + Warehouse 結合", "col3": "湖加倉"}, {"n": 228, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "HDFS", "col2": "Hadoop 分散式檔案系統", "col3": "大檔切片存多機"}, {"n": 229, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "NoSQL", "col2": "非關聯式資料庫總稱", "col3": "不只 SQL"}, {"n": 230, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Key-Value DB", "col2": "鍵值對資料庫", "col3": "字典"}, {"n": 231, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Document DB", "col2": "文件型資料庫", "col3": "一卷一卷的"}, {"n": 232, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Graph DB", "col2": "圖形資料庫", "col3": "節點 + 邊"}, {"n": 233, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "ACID", "col2": "原子/一致/隔離/持久", "col3": "交易四特性"}, {"n": 234, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Atomicity 原子性", "col2": "全部成功或全部回復", "col3": "全有或全無"}, {"n": 235, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Consistency 一致性", "col2": "滿足完整性規則", "col3": "規則不破"}, {"n": 236, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Isolation 隔離性", "col2": "並行交易不互擾", "col3": "各自為政"}, {"n": 237, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Durability 持久性", "col2": "已提交永久保存", "col3": "不會消失"}, {"n": 238, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "CAP", "col2": "一致/可用/分區容忍三選二", "col3": "取捨三角"}, {"n": 239, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "RBAC", "col2": "角色為基存取控制", "col3": "看角色給權限"}, {"n": 240, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C4", "sub_name": "資料工程", "col1": "Zero Trust 零信任", "col2": "永遠不預設信任", "col3": "從不放心"}, {"n": 241, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Hadoop / MapReduce", "col2": "批次分散運算經典", "col3": "老牌大數據"}, {"n": 242, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Spark", "col2": "記憶體運算、迭代快", "col3": "Hadoop 加速版"}, {"n": 243, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Flink", "col2": "低延遲串流引擎", "col3": "即時處理"}, {"n": 244, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Beam", "col2": "批次 + 串流統一抽象", "col3": "跨平台抽象"}, {"n": 245, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Kafka", "col2": "訊息佇列(串流)", "col3": "大水管"}, {"n": 246, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Airflow", "col2": "任務排程平台", "col3": "流程編排器"}, {"n": 247, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "HyperLogLog", "col2": "估計不重複數量", "col3": "算「有幾種」"}, {"n": 248, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Count-Min Sketch", "col2": "估計高頻項", "col3": "Top-K 找熱門"}, {"n": 249, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Welford's Method", "col2": "線上算均值/變異數", "col3": "邊收邊算"}, {"n": 250, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Reservoir Sampling", "col2": "串流隨機抽樣", "col3": "蓄水池抽樣"}, {"n": 251, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "t-digest", "col2": "近似分位數", "col3": "估 Q1/Q3 用"}, {"n": 252, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "ARIMA", "col2": "經典時序模型", "col3": "自迴歸 + 差分 + 移動平均"}, {"n": 253, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Prophet", "col2": "Meta 開源時序工具", "col3": "季節 + 節慶友善"}, {"n": 254, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "LDA Topic Model", "col2": "文本主題模型", "col3": "自動找話題"}, {"n": 255, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Apriori", "col2": "購物籃關聯規則演算法", "col3": "啤酒尿布"}, {"n": 256, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Support 支持度", "col2": "同時出現的比例", "col3": "共現多少"}, {"n": 258, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C5", "sub_name": "處理框架與分析", "col1": "Lift 提升度", "col2": ">1 為正向關聯", "col3": "比隨機強多少"}, {"n": 259, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Histogram 直方圖", "col2": "看連續值分佈", "col3": "分桶高度"}, {"n": 260, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "KDE 核密度估計", "col2": "平滑分佈曲線", "col3": "平滑直方圖"}, {"n": 261, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Heatmap 熱力圖", "col2": "顏色強度顯示矩陣值", "col3": "深淺看大小"}, {"n": 262, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Correlation Matrix", "col2": "多變數兩兩相關係數表", "col3": "變數關係表"}, {"n": 263, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Tufte Data Density", "col2": "同空間最大化資訊", "col3": "不浪費版面"}, {"n": 264, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Tableau / Power BI", "col2": "商業 BI 工具", "col3": "拖拉拉做圖"}, {"n": 265, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Grafana", "col2": "即時監控儀表板", "col3": "即時告警牆"}, {"n": 266, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "PII 個資", "col2": "直接可識別個人資訊", "col3": "姓名、ID"}, {"n": 267, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Quasi-Identifier 準識別", "col2": "組合可推回個人", "col3": "出生 + 郵遞區號"}, {"n": 268, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Anonymization 匿名化", "col2": "移除可識別資訊", "col3": "蓋掉名字"}, {"n": 269, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Pseudonymization 偽匿名", "col2": "換代碼但可還原", "col3": "用化名"}, {"n": 270, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "k-Anonymity", "col2": "k 筆紀錄具相同準識別組合", "col3": "至少 k 個雙胞胎"}, {"n": 271, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Differential Privacy 差分隱私", "col2": "加噪保護單筆存在", "col3": "統計加雜訊"}, {"n": 272, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Federated Learning 聯邦", "col2": "不傳原始資料,只傳模型參數", "col3": "各家練自己的"}, {"n": 273, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Homomorphic Encryption 同態加密", "col2": "加密狀態仍可運算", "col3": "鎖著還能算"}, {"n": 274, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "MPC 安全多方計算", "col2": "多方協作不洩漏各自資料", "col3": "暗中合作"}, {"n": 275, "main": "C", "main_name": "科目二 大數據處理分析與應用", "sub": "C6", "sub_name": "視覺化與隱私", "col1": "Hash 雜湊", "col2": "單向轉固定字串", "col3": "不可逆指紋"}, {"n": 277, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "MLE 最大概似", "col2": "找最可能產生資料的參數", "col3": "「最像」估計"}, {"n": 278, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "MAP 最大事後", "col2": "MLE + 先驗信念", "col3": "加先入為主"}, {"n": 279, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Vector 向量", "col2": "數值有序組合", "col3": "一串數字"}, {"n": 280, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Matrix 矩陣", "col2": "二維數值表", "col3": "二維表格"}, {"n": 281, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Tensor 張量", "col2": "多維數值陣列", "col3": "高維矩陣"}, {"n": 282, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "L1 Norm", "col2": "絕對值總和", "col3": "曼哈頓距離"}, {"n": 283, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "L2 Norm", "col2": "平方和開根號", "col3": "直線距離"}, {"n": 284, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Eigenvalue 特徵值", "col2": "矩陣縮放方向的縮放量", "col3": "主軸長度"}, {"n": 285, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Eigenvector 特徵向量", "col2": "矩陣作用後方向不變的向量", "col3": "主軸方向"}, {"n": 286, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "EVD 特徵值分解", "col2": "A=QΛQᵀ(限對稱方陣)", "col3": "主軸拆解"}, {"n": 287, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "SVD 奇異值分解", "col2": "M=UΣVᵀ(任意矩陣)", "col3": "通用分解王"}, {"n": 288, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Convex 凸函數", "col2": "唯一最小值", "col3": "碗型"}, {"n": 289, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Non-convex 非凸", "col2": "多個局部最小", "col3": "山谷地形"}, {"n": 290, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Local Optima 局部最優", "col2": "只是附近最低", "col3": "小山谷"}, {"n": 291, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Saddle Point 鞍點", "col2": "一方向凹一方向凸", "col3": "馬鞍形"}, {"n": 292, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Gradient 梯度", "col2": "函數變化最快方向", "col3": "上坡最陡的路"}, {"n": 293, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Gradient Descent 梯度下降", "col2": "沿負梯度更新參數", "col3": "走下坡找谷底"}, {"n": 294, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Learning Rate 學習率", "col2": "每步走多大", "col3": "步伐大小"}, {"n": 295, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Loss Function 損失函數", "col2": "衡量預測與真實差距", "col3": "錯多少"}, {"n": 296, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "MSE 均方誤差", "col2": "平方平均(罰大誤差)", "col3": "大錯重罰"}, {"n": 297, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Cross-Entropy 交叉熵", "col2": "分類常用損失", "col3": "機率距離"}, {"n": 298, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D1", "sub_name": "數學基礎", "col1": "Monte Carlo 蒙地卡羅", "col2": "隨機抽樣模擬機率", "col3": "大量抽樣估算"}, {"n": 299, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "SGD 隨機梯度下降", "col2": "用一筆/小批資料更新", "col3": "邊走邊修"}, {"n": 300, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Mini-batch", "col2": "小批量更新", "col3": "折衷現代主流"}, {"n": 301, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Momentum 動量", "col2": "累積過去梯度方向", "col3": "慣性續行"}, {"n": 302, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Adagrad", "col2": "自適應學習率(歷史平方)", "col3": "變動少的給多"}, {"n": 303, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "RMSprop", "col2": "滑動平均修正 Adagrad", "col3": "RNN 友善"}, {"n": 304, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Adam", "col2": "Momentum + RMSprop", "col3": "最常用王者"}, {"n": 305, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Gradient Clipping 梯度裁剪", "col2": "限制梯度上限", "col3": "防爆保險絲"}, {"n": 306, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Vanishing Gradient 梯度消失", "col2": "反向傳播時梯度趨 0", "col3": "深層訊號傳不到"}, {"n": 307, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Exploding Gradient 梯度爆炸", "col2": "梯度過大發散", "col3": "數值炸裂"}, {"n": 308, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "L1 / Lasso", "col2": "加絕對值懲罰,稀疏化", "col3": "自動特徵選擇"}, {"n": 309, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "L2 / Ridge", "col2": "加平方懲罰,壓小權重", "col3": "不會歸零"}, {"n": 310, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Elastic Net", "col2": "L1 + L2 結合", "col3": "雙效合一"}, {"n": 311, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Dropout", "col2": "隨機關閉神經元", "col3": "強迫團隊不靠某人"}, {"n": 312, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Batch Normalization", "col2": "批次內標準化", "col3": "穩定訓練"}, {"n": 313, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Layer Normalization", "col2": "樣本內標準化", "col3": "NLP/Transformer 用"}, {"n": 314, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Early Stopping", "col2": "驗證變差就停", "col3": "見好就收"}, {"n": 315, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D2", "sub_name": "優化與正則化", "col1": "Patience 耐心值", "col2": "連續 n 輪未改善才停", "col3": "等等看再決定"}, {"n": 316, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Linear Regression 線性迴歸", "col2": "連續預測,擬合直線", "col3": "直線預測"}, {"n": 317, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "OLS 最小平方法", "col2": "誤差平方和最小化", "col3": "擬合方法經典"}, {"n": 318, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Logistic Regression 邏輯迴歸", "col2": "二元分類用 Sigmoid", "col3": "機率分類器"}, {"n": 319, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Sigmoid", "col2": "把值壓到 (0,1)", "col3": "S 曲線"}, {"n": 320, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Softmax", "col2": "多類別輸出機率", "col3": "多元 Sigmoid"}, {"n": 321, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Decision Tree 決策樹", "col2": "一連串 if-else 分裂", "col3": "流程圖"}, {"n": 322, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Gini Impurity 吉尼不純度", "col2": "樹分裂準則之一", "col3": "越純越好"}, {"n": 323, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Information Gain 資訊增益", "col2": "用熵衡量分裂好壞", "col3": "切後更整齊"}, {"n": 324, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Pruning 剪枝", "col2": "砍掉不必要分支", "col3": "修剪樹枝"}, {"n": 325, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Random Forest 隨機森林", "col2": "多棵樹投票(Bagging)", "col3": "群樹智慧"}, {"n": 326, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Bagging", "col2": "並行訓練多模型平均", "col3": "大家投票"}, {"n": 327, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Boosting", "col2": "串行修正前模型錯誤", "col3": "後浪修前浪"}, {"n": 328, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "AdaBoost", "col2": "加權訓練弱分類器", "col3": "錯題多練"}, {"n": 329, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "GBDT 梯度提升樹", "col2": "逐棵擬合殘差", "col3": "補上一棵的錯"}, {"n": 330, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "XGBoost", "col2": "GBDT + 正則 + 並行", "col3": "GBDT 加強版"}, {"n": 331, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "LightGBM", "col2": "Histogram + Leaf-wise", "col3": "比 XGBoost 更快"}, {"n": 332, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "SVM 支援向量機", "col2": "找最大邊界超平面", "col3": "兩派之間的中線"}, {"n": 333, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Margin 邊界", "col2": "分隔線到最近樣本距離", "col3": "越寬越穩"}, {"n": 334, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Support Vector 支援向量", "col2": "決定邊界的關鍵點", "col3": "邊界上的人"}, {"n": 335, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Kernel Trick 核技巧", "col2": "映射高維讓資料可分", "col3": "升維變直線"}, {"n": 336, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "RBF Kernel", "col2": "徑向基函數核", "col3": "非線性最常用"}, {"n": 337, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "KNN K 近鄰", "col2": "看 K 個最近鄰投票", "col3": "物以類聚"}, {"n": 338, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Curse of Dimensionality", "col2": "維度高所有距離趨同", "col3": "高維看不出近遠"}, {"n": 339, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Naive Bayes 樸素貝氏", "col2": "假設特徵條件獨立", "col3": "簡化貝氏"}, {"n": 340, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "Laplace Smoothing 拉普拉斯平滑", "col2": "防零機率問題", "col3": "加 1 補底"}, {"n": 341, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D3", "sub_name": "監督式演算法", "col1": "LDA / QDA", "col2": "線性 / 二次判別分析", "col3": "機率分類器"}, {"n": 342, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "K-Means", "col2": "指定 K 個質心做分群", "col3": "物以類聚分 K 堆"}, {"n": 343, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Centroid 質心", "col2": "群的平均位置", "col3": "群中心"}, {"n": 344, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Elbow Method 手肘法", "col2": "找 K 值的轉折點", "col3": "看曲線拐彎"}, {"n": 345, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Silhouette Score 輪廓係數", "col2": "群聚緊密 + 分離度", "col3": "越接近 1 越好"}, {"n": 346, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Hierarchical Clustering 階層分群", "col2": "由下而上合併或上而下分裂", "col3": "樹狀分群"}, {"n": 347, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Dendrogram 樹狀圖", "col2": "階層分群的視覺化", "col3": "樹狀層級"}, {"n": 348, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "DBSCAN", "col2": "密度為基的分群", "col3": "找密集點堆"}, {"n": 349, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Core Point 核心點", "col2": "ε 內 ≥ MinPts", "col3": "DBSCAN 主角"}, {"n": 350, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Border Point 邊界點", "col2": "自己非核心但落在 Core 鄰域", "col3": "邊緣支持者"}, {"n": 351, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "Noise Point 雜訊點", "col2": "都不是,被歸為雜訊", "col3": "路人甲"}, {"n": 352, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "ε / MinPts", "col2": "DBSCAN 兩超參數", "col3": "半徑 + 最少點"}, {"n": 353, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "GMM 高斯混合模型", "col2": "用多個常態分群", "col3": "多鐘形混合"}, {"n": 354, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D4", "sub_name": "非監督式", "col1": "EM 演算法", "col2": "GMM 訓練法,期望 + 最大化", "col3": "反覆估計"}, {"n": 355, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "PCA 主成分分析", "col2": "找最大變異方向降維", "col3": "保留主軸"}, {"n": 356, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "LDA 線性判別分析", "col2": "監督式降維、最大化類別分離", "col3": "唯一監督式"}, {"n": 357, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "ICA 獨立成分分析", "col2": "拆成統計獨立成分", "col3": "訊號分離"}, {"n": 358, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "Kernel PCA", "col2": "PCA 的非線性延伸", "col3": "升維後 PCA"}, {"n": 359, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "t-SNE", "col2": "非線性視覺化降維", "col3": "畫圖看群聚"}, {"n": 360, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "UMAP", "col2": "比 t-SNE 快的視覺化降維", "col3": "t-SNE 快車版"}, {"n": 361, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "Autoencoder 自編碼器", "col2": "神經網路壓縮再重建", "col3": "摺紙再展開"}, {"n": 362, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "NMF 非負矩陣分解", "col2": "結果非負、易解釋", "col3": "主題分析常用"}, {"n": 363, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D5", "sub_name": "降維(獨立區塊;高頻考)", "col1": "Random Projection", "col2": "隨機矩陣投影降維", "col3": "隨機砸線"}, {"n": 364, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D6", "sub_name": "異常與關聯", "col1": "Isolation Forest 孤立森林", "col2": "隨機切分孤立異常點", "col3": "異常容易被切出"}, {"n": 365, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D6", "sub_name": "異常與關聯", "col1": "One-Class SVM", "col2": "學「正常」邊界的 SVM", "col3": "找正常範圍"}, {"n": 366, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D6", "sub_name": "異常與關聯", "col1": "LOF 局部離群因子", "col2": "看局部密度比鄰居稀疏", "col3": "跟鄰居比稀疏度"}, {"n": 367, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D6", "sub_name": "異常與關聯", "col1": "Apriori 演算法", "col2": "找頻繁項集 + 規則", "col3": "啤酒尿布找關聯"}, {"n": 368, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Neural Network 神經網路", "col2": "模仿生物神經元疊起來", "col3": "多層計算單元"}, {"n": 369, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Perceptron 感知器", "col2": "最早的神經元模型", "col3": "一個神經元"}, {"n": 370, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "MLP 多層感知器", "col2": "全連接前饋網路", "col3": "標準神經網路"}, {"n": 371, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Backpropagation 反向傳播", "col2": "用連鎖律算梯度更新", "col3": "從錯誤回推修"}, {"n": 372, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Activation 激活函數", "col2": "引入非線性", "col3": "神經元開關"}, {"n": 373, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "ReLU", "col2": "max(0, x),最常用", "col3": "負的歸零"}, {"n": 374, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Tanh", "col2": "(-1,1) 範圍激活", "col3": "Sigmoid 加強"}, {"n": 375, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "LeakyReLU", "col2": "負區也給小斜率", "col3": "不會死亡"}, {"n": 376, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Encoder-Decoder 編碼解碼器", "col2": "壓縮再生成的兩段架構", "col3": "壓再放"}, {"n": 377, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Transformer", "col2": "Self-Attention + 並行架構", "col3": "DL 革命"}, {"n": 378, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Q/K/V", "col2": "Query/Key/Value 三角色", "col3": "提問/鑰匙/答案"}, {"n": 379, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "FFN 前饋網路", "col2": "Transformer 中的全連接層", "col3": "後處理器"}, {"n": 380, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Residual Connection", "col2": "跳線連接", "col3": "跳級保訊號"}, {"n": 381, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Layer Normalization", "col2": "層內歸一化", "col3": "穩定 Transformer"}, {"n": 382, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Tokenization", "col2": "切詞為模型輸入單位", "col3": "切 token"}, {"n": 383, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "BERT / GPT / T5 / ViT", "col2": "主流 Transformer 變體", "col3": "應用全光譜"}, {"n": 384, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Knowledge Distillation 知識蒸餾", "col2": "大模型教小模型", "col3": "老師教學生"}, {"n": 385, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Quantization 量化", "col2": "FP32 → INT8", "col3": "數值降精度"}, {"n": 386, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "QAT 量化感知訓練", "col2": "訓練時即模擬量化", "col3": "預習量化"}, {"n": 387, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Pruning 剪枝", "col2": "砍掉小權重連結", "col3": "修身減肥"}, {"n": 388, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D7", "sub_name": "深度學習", "col1": "Mixed Precision 混合精度", "col2": "FP16 + FP32 訓練", "col3": "雙精度加速"}, {"n": 389, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Hold-out", "col2": "切訓練 / 驗證 / 測試", "col3": "一刀切"}, {"n": 390, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "K-fold CV", "col2": "切 K 份輪流驗證", "col3": "輪流當評審"}, {"n": 391, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Stratified K-fold", "col2": "維持類別比例的 K-fold", "col3": "比例切"}, {"n": 392, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "LOOCV 留一交叉驗證", "col2": "每次留一筆驗證", "col3": "一個一個試"}, {"n": 393, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Stratified LOOCV", "col2": "留一 + 維持比例", "col3": "小資料不平衡用"}, {"n": 394, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Time Series CV", "col2": "訓練只能看過去", "col3": "不能偷看未來"}, {"n": 395, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Rolling Window", "col2": "滑動視窗驗證", "col3": "視窗向前滑"}, {"n": 396, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Bootstrap", "col2": "有放回抽樣評估", "col3": "抽多次再平均"}, {"n": 397, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Hyperparameter 超參數", "col2": "訓練前要設定的參數", "col3": "出廠調節旋鈕"}, {"n": 398, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Grid Search 網格搜尋", "col2": "全組合測試", "col3": "地毯式搜尋"}, {"n": 399, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Random Search 隨機搜尋", "col2": "隨機抽組合測試", "col3": "高維更有效率"}, {"n": 400, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Bayesian Optimization", "col2": "動態調整搜尋方向", "col3": "越測越聰明"}, {"n": 401, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "AutoML", "col2": "自動化模型選擇與調校", "col3": "模型懶人包"}, {"n": 402, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "SMOTE", "col2": "合成少數類樣本", "col3": "造假平衡資料"}, {"n": 403, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Undersampling 欠採樣", "col2": "砍多數類", "col3": "平衡資料簡單法"}, {"n": 404, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Class Weight 類別權重", "col2": "給少數類更高權重", "col3": "重視少數"}, {"n": 405, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D8", "sub_name": "評估與調校", "col1": "Focal Loss", "col2": "強調難分類樣本的損失", "col3": "專心學難題"}, {"n": 406, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Sampling Bias 抽樣偏差", "col2": "訓練樣本不代表整體", "col3": "只訪老顧客"}, {"n": 407, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Feature Bias 特徵偏差", "col2": "變數與敏感屬性高度相關", "col3": "代理特徵"}, {"n": 408, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Label Bias 標籤偏差", "col2": "人工標註帶主觀偏見", "col3": "標註者偏心"}, {"n": 409, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Demographic Parity 群體平等", "col2": "各群體獲正向預測比例相等", "col3": "結果公平"}, {"n": 410, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Equal Opportunity 機會平等", "col2": "真正例的 TPR 各群相等", "col3": "該過的都過"}, {"n": 411, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Equalized Odds", "col2": "TPR + FPR 都相等", "col3": "雙指標公平"}, {"n": 412, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Adversarial Debiasing 對抗去偏", "col2": "訓練時阻止學敏感屬性", "col3": "抗偏訓練"}, {"n": 413, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Calibration 結果校準", "col2": "各群體分數重新對齊", "col3": "調整分數含意"}, {"n": 414, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "Threshold Adjustment 門檻調整", "col2": "各群分類門檻不同", "col3": "對症調門檻"}, {"n": 415, "main": "D", "main_name": "科目三 機器學習技術與應用", "sub": "D9", "sub_name": "偏見與治理", "col1": "AIF360 / Fairlearn", "col2": "兩大公平性工具", "col3": "IBM / 微軟出品"}, {"n": 416, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Standardization", "col2": "「會壓到 [0,1]」是錯的", "col3": "那是 Min-Max;Z-score 均值 0 SD 1"}, {"n": 417, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Label Encoding", "col2": "「無序類別也可用」是錯的", "col3": "會引入虛假順序,用 One-hot"}, {"n": 418, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Accuracy", "col2": "「不平衡資料用 Accuracy」是錯的", "col3": "用 F1 / Recall / ROC-AUC"}, {"n": 419, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "LDA(降維)", "col2": "「不需標籤」是錯的", "col3": "LDA 是唯一監督式降維"}, {"n": 420, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "t-SNE", "col2": "「適合建模前處理」是錯的", "col3": "主要用於視覺化"}, {"n": 421, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "ICA", "col2": "「找最大變異」是錯的", "col3": "找的是統計獨立成分"}, {"n": 422, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Autoencoder", "col2": "「一定線性」是錯的", "col3": "通常做非線性降維"}, {"n": 423, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "NMF", "col2": "「任意正負皆可」是錯的", "col3": "只處理非負資料"}, {"n": 424, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "生成式模型", "col2": "「信用評分卡標準步驟」是錯的", "col3": "不屬於傳統評分卡流程"}, {"n": 425, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Adam 動量", "col2": "「Adam 沒有動量」是錯的", "col3": "Adam「內建」動量 + RMSprop"}, {"n": 426, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "過擬合對策", "col2": "「擴增特徵」是錯的", "col3": "反而提升複雜度"}, {"n": 427, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "p > α", "col2": "「H₀ 為真」是錯的", "col3": "只是「無法拒絕」"}, {"n": 428, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Lift > 1", "col2": "「無關」是錯的", "col3": "是「正向關聯」"}, {"n": 429, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "上鬚(箱形圖)", "col2": "「等於最大值」是錯的", "col3": "只是不含離群值的最大"}, {"n": 430, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "CLT", "col2": "「資料本身會變常態」是錯的", "col3": "是「樣本均值」會趨常態"}, {"n": 431, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "PCA 前處理", "col2": "「不需標準化」是錯的", "col3": "否則大尺度欄位主導"}, {"n": 432, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "二項常態近似", "col2": "「樣本大就行」是錯的", "col3": "需 np>5 且 n(1−p)>5"}, {"n": 433, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "同態加密", "col2": "「需先解密才能算」是錯的", "col3": "加密狀態下可直接運算"}, {"n": 434, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "聯邦學習", "col2": "「集中資料訓練」是錯的", "col3": "資料不離開本地"}, {"n": 435, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "防火牆", "col2": "「對抗對抗樣本」是錯的", "col3": "對抗攻擊需 Adversarial Training"}, {"n": 436, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "DBSCAN", "col2": "「需指定 K」是錯的", "col3": "用 ε + MinPts"}, {"n": 437, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "RNN", "col2": "「平行處理」是錯的", "col3": "必須序列依時序"}, {"n": 438, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Multi-head", "col2": "「為了省參數」是錯的", "col3": "為了多子空間關聯"}, {"n": 439, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "移除敏感欄位", "col2": "「就能消除偏見」是錯的", "col3": "代理變數仍會重建偏見"}, {"n": 440, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "K-fold + 同時調超參", "col2": "「結果可信」是錯的", "col3": "會資料洩漏導致樂觀偏差"}, {"n": 441, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "線性激活函數", "col2": "「多層更強」是錯的", "col3": "多層線性 = 單層線性"}, {"n": 442, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Recall vs Precision", "col2": "「Recall 高就是好」是錯的", "col3": "看任務,漏判代價高才重"}, {"n": 443, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Confidence (Lift)", "col2": "「Confidence 高就有用」未必", "col3": "需配合 Lift > 1"}, {"n": 444, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "XGBoost", "col2": "「等於 Random Forest」是錯的", "col3": "RF=Bagging;XGB=Boosting"}, {"n": 445, "main": "E", "main_name": "高頻陷阱詞", "sub": "D9", "sub_name": "偏見與治理", "col1": "Hard-coding", "col2": "「等於 ML」是錯的", "col3": "寫死規則 vs 從資料學"}];
+const COLORS = {"A": {"bg": "#dbeafe", "border": "#2563eb", "text": "#1e40af", "label": "共通"}, "B": {"bg": "#d1fae5", "border": "#059669", "text": "#065f46", "label": "科一"}, "C": {"bg": "#fed7aa", "border": "#ea580c", "text": "#9a3412", "label": "科二"}, "D": {"bg": "#e9d5ff", "border": "#7c3aed", "text": "#5b21b6", "label": "科三"}, "E": {"bg": "#fecaca", "border": "#dc2626", "text": "#991b1b", "label": "陷阱"}};
+
+const state = {
+  cat: "all",
+  order: "random",
+  pool: [],          // 此輪題目清單(指向 CARDS 索引)
+  pos: 0,            // 當前題目位置
+  answered: 0,
+  correct: 0,
+  wrongIdxs: new Set(),  // 答錯的題目索引(對 CARDS 的索引)
+  currentOptions: [],   // [4 個選項的 cards 索引]
+  currentCorrect: -1,   // 正解的選項位置(0-3)
+  selected: -1,         // 已選的選項位置
+  finished: false,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem("ipas_match_state");
+    if (s) {
+      const p = JSON.parse(s);
+      Object.assign(state, p);
+      state.wrongIdxs = new Set(p.wrongIdxs || []);
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    const s = {
+      cat: state.cat, order: state.order, pool: state.pool, pos: state.pos,
+      answered: state.answered, correct: state.correct,
+      wrongIdxs: Array.from(state.wrongIdxs),
+    };
+    localStorage.setItem("ipas_match_state", JSON.stringify(s));
+  } catch(e) {}
+}
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+function buildPool() {
+  let idxs;
+  if (state.order === "wrong") {
+    idxs = Array.from(state.wrongIdxs);
+    if (idxs.length === 0) {
+      // 沒有錯題,改用全部
+      idxs = CARDS.map((_, i) => i).filter(i => state.cat === "all" || CARDS[i].main === state.cat);
+    } else if (state.cat !== "all") {
+      idxs = idxs.filter(i => CARDS[i].main === state.cat);
+    }
+  } else {
+    idxs = CARDS.map((_, i) => i).filter(i => state.cat === "all" || CARDS[i].main === state.cat);
+  }
+  if (state.order === "random") {
+    idxs = shuffle(idxs);
+  } else if (state.order === "seq") {
+    idxs.sort((a, b) => CARDS[a].n - CARDS[b].n);
+  }
+  state.pool = idxs;
+  state.pos = 0;
+  state.answered = 0;
+  state.correct = 0;
+  state.finished = false;
+}
+
+function pickOptions(cardIdx) {
+  // 從相同 sub 取干擾項;不夠則 main;再不夠則全部
+  const card = CARDS[cardIdx];
+  const sameSubExcl = CARDS.map((c, i) => i)
+    .filter(i => i !== cardIdx && CARDS[i].sub === card.sub);
+  const sameMainExcl = CARDS.map((c, i) => i)
+    .filter(i => i !== cardIdx && CARDS[i].main === card.main && CARDS[i].sub !== card.sub);
+  const others = CARDS.map((c, i) => i)
+    .filter(i => i !== cardIdx && CARDS[i].main !== card.main);
+
+  let candidates = shuffle(sameSubExcl);
+  if (candidates.length < 3) {
+    candidates = candidates.concat(shuffle(sameMainExcl));
+  }
+  if (candidates.length < 3) {
+    candidates = candidates.concat(shuffle(others));
+  }
+  // 去重
+  candidates = Array.from(new Set(candidates));
+  // 取定義文字必須不同(避免完全相同的 col2)
+  const correctText = card.col2;
+  candidates = candidates.filter(i => CARDS[i].col2 !== correctText);
+  candidates = candidates.slice(0, 3);
+
+  // 把正解插入隨機位置
+  const correctPos = Math.floor(Math.random() * 4);
+  const opts = candidates.slice();
+  opts.splice(correctPos, 0, cardIdx);
+  state.currentOptions = opts;
+  state.currentCorrect = correctPos;
+  state.selected = -1;
+}
+
+function render() {
+  const area = document.getElementById("game-area");
+  document.getElementById("stat-total").textContent = state.pool.length;
+  document.getElementById("stat-current").textContent = Math.min(state.pos + 1, state.pool.length);
+  document.getElementById("stat-correct").textContent = state.correct;
+  const rate = state.answered > 0 ? Math.round(state.correct / state.answered * 100) + "%" : "—";
+  document.getElementById("stat-rate").textContent = rate;
+  document.getElementById("progress-fill").style.width = (state.pool.length === 0 ? 0 : (state.pos / state.pool.length * 100)) + "%";
+
+  if (state.pool.length === 0) {
+    area.innerHTML = `<div class="completion">
+      <div class="emoji">🤔</div>
+      <h2>沒有題目可作答</h2>
+      <div class="breakdown">${state.order === "wrong" ? "目前沒有答錯題" : "請選擇其他類別"}</div>
+    </div>`;
+    return;
+  }
+
+  if (state.pos >= state.pool.length) {
+    state.finished = true;
+    saveState();
+    const advice = state.correct / state.answered >= 0.85
+      ? "已達高度熟練!可進入考前最後衝刺。"
+      : state.correct / state.answered >= 0.7
+      ? "中上水準,聚焦答錯題集中複習。"
+      : "需要再加強基礎,建議重做幾輪。";
+    area.innerHTML = `<div class="completion">
+      <div class="emoji">${state.correct/state.answered >= 0.85 ? "🏆" : state.correct/state.answered >= 0.7 ? "🎉" : "💪"}</div>
+      <h2>完成!</h2>
+      <div class="score">${state.correct} / ${state.answered}</div>
+      <div class="breakdown">
+        正確率 ${Math.round(state.correct/state.answered*100)}%<br>
+        錯題 ${state.answered - state.correct} 題
+      </div>
+      <div style="margin-top:16px; font-size:14px; color:#5e6470;">${advice}</div>
+      <div class="nav-row" style="margin-top:20px;">
+        <button class="btn secondary" onclick="restart()">再來一輪</button>
+        <button class="btn" onclick="practiceWrong()">只練錯題</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const cardIdx = state.pool[state.pos];
+  if (state.selected === -1) {
+    pickOptions(cardIdx);
+  }
+  const card = CARDS[cardIdx];
+  const color = COLORS[card.main];
+
+  // 拆中英
+  let zh = card.col1, en = "";
+  const m = card.col1.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  if (m) { zh = m[1].trim(); en = m[2].trim(); }
+  else {
+    const parts = card.col1.split(" ");
+    if (parts.length >= 2 && /^[A-Za-z0-9_\-/²₀₁]+$/.test(parts[0])) {
+      en = parts[0]; zh = parts.slice(1).join(" ");
+    }
+  }
+
+  const optsHtml = state.currentOptions.map((optIdx, i) => {
+    const optCard = CARDS[optIdx];
+    let cls = "option";
+    if (state.selected !== -1) {
+      cls += " disabled";
+      if (i === state.currentCorrect) cls += " correct";
+      else if (i === state.selected) cls += " wrong";
+      else cls += " untouched";
+    }
+    const letter = String.fromCharCode(65 + i);
+    return `<div class="${cls}" onclick="selectOption(${i})">
+      <div class="letter">${letter}</div>
+      <div class="text">${escapeHtml(optCard.col2)}</div>
+    </div>`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (state.selected !== -1) {
+    const isCorrect = state.selected === state.currentCorrect;
+    feedbackHtml = `<div class="feedback show">
+      <div class="result" style="color:${isCorrect ? '#22c55e' : '#ef4444'};">
+        ${isCorrect ? "✅ 答對!" : "❌ 答錯了"}
+      </div>
+      <div class="hint">
+        <b>💡 記憶比喻:</b>${escapeHtml(card.col3)}
+      </div>
+    </div>`;
+  }
+
+  area.innerHTML = `
+    <div class="question-card">
+      <span class="cat-tag" style="background:${color.border};">${card.sub} · ${color.label} · #${String(card.n).padStart(3, '0')}</span>
+      <div class="term-zh">${escapeHtml(zh)}</div>
+      ${en ? `<div class="term-en">${escapeHtml(en)}</div>` : ''}
+      <div class="question-prompt">請選出對應的「正確定義」</div>
+    </div>
+    <div class="options">${optsHtml}</div>
+    ${feedbackHtml}
+    <div class="nav-row">
+      <button class="btn secondary" onclick="prevQ()" ${state.pos === 0 ? 'disabled' : ''}>← 上一題</button>
+      <button class="btn" onclick="nextQ()" ${state.selected === -1 ? 'disabled' : ''}>下一題 →</button>
+    </div>
+    <div class="keypad-hint">鍵盤:1/2/3/4 = 選 A/B/C/D · ← / → = 上下題 · Enter = 下一題</div>
+  `;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function selectOption(i) {
+  if (state.selected !== -1) return;
+  state.selected = i;
+  state.answered++;
+  if (i === state.currentCorrect) {
+    state.correct++;
+    state.wrongIdxs.delete(state.pool[state.pos]);
+  } else {
+    state.wrongIdxs.add(state.pool[state.pos]);
+  }
+  saveState();
+  render();
+}
+
+function nextQ() {
+  if (state.selected === -1) return;
+  state.pos++;
+  state.selected = -1;
+  saveState();
+  render();
+}
+
+function prevQ() {
+  if (state.pos === 0) return;
+  state.pos--;
+  state.selected = -1;
+  render();
+}
+
+function restart() {
+  buildPool();
+  saveState();
+  render();
+}
+
+function practiceWrong() {
+  state.order = "wrong";
+  document.getElementById("filter-order").value = "wrong";
+  buildPool();
+  saveState();
+  render();
+}
+
+function resetAll() {
+  if (!confirm("清除全部作答紀錄?(含錯題清單)")) return;
+  state.wrongIdxs = new Set();
+  state.answered = 0;
+  state.correct = 0;
+  buildPool();
+  saveState();
+  render();
+}
+
+document.getElementById("filter-cat").addEventListener("change", e => {
+  state.cat = e.target.value;
+  buildPool();
+  saveState();
+  render();
+});
+document.getElementById("filter-order").addEventListener("change", e => {
+  state.order = e.target.value;
+  buildPool();
+  saveState();
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if (["1","2","3","4"].includes(e.key)) {
+    selectOption(parseInt(e.key) - 1);
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    nextQ();
+  } else if (e.key === "ArrowLeft") {
+    prevQ();
+  }
+});
+
+loadState();
+// 若沒有題目池或類別已變,重建
+if (!state.pool || state.pool.length === 0) {
+  buildPool();
+}
+// 還原下拉選單
+document.getElementById("filter-cat").value = state.cat;
+document.getElementById("filter-order").value = state.order;
+render();
+</script>
+</body>
+</html>

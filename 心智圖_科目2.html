@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧠 科目二 心智圖 — 大數據處理分析與應用</title>
+<style>
+:root { --accent: #ea580c; --bg-top: #fed7aa; }
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: #f9fafb;
+    color: #1f2329;
+    margin: 0; padding: 0;
+    line-height: 1.7;
+}
+.header {
+    background: linear-gradient(135deg, #fed7aa, #fef3c7);
+    padding: 24px 28px 20px;
+    border-bottom: 3px solid #ea580c;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+}
+.header h1 { margin: 0 0 4px; font-size: 22px; color: #ea580c; }
+.header .sub { font-size: 13px; color: #5e6470; }
+.toc-toggle {
+    position: absolute; right: 16px; top: 24px;
+    background: #ea580c; color: #fff; border: none;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px;
+    cursor: pointer; font-weight: 600;
+}
+.layout { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; }
+.toc {
+    flex-shrink: 0; width: 260px; padding: 20px 16px;
+    border-right: 1px solid #e3e6eb; height: calc(100vh - 80px);
+    overflow-y: auto; position: sticky; top: 80px;
+    font-size: 13px; line-height: 1.6; background: #fff;
+}
+.toc h3 { font-size: 12px; color: #5e6470; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+.toc a { display: block; color: #1f2329; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+.toc a:hover { background: #f1f5f9; color: #ea580c; }
+.toc a.h2 { font-weight: 700; color: #ea580c; margin-top: 6px; }
+.toc a.h3 { padding-left: 14px; }
+.toc a.h4 { padding-left: 24px; font-size: 12px; color: #5e6470; }
+.content {
+    flex: 1; padding: 24px 32px;
+    max-width: 920px;
+    word-break: break-word;
+}
+.content h1, .content h2, .content h3, .content h4 {
+    color: #ea580c;
+    margin-top: 26px; margin-bottom: 10px; font-weight: 700;
+    scroll-margin-top: 90px;
+}
+.content h1 { font-size: 24px; border-bottom: 2px solid #ea580c; padding-bottom: 8px; }
+.content h2 { font-size: 20px; border-bottom: 1px solid #e3e6eb; padding-bottom: 6px; }
+.content h3 { font-size: 17px; }
+.content h4 { font-size: 15px; color: #2e3540; }
+.content p, .content li { font-size: 14px; }
+.content code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 3px;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 13px;
+    color: #db2777;
+}
+.content pre {
+    background: #1f2329; color: #e3e6eb; padding: 14px 18px;
+    border-radius: 8px; overflow-x: auto; font-size: 12.5px;
+    line-height: 1.55;
+}
+.content pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+.content table {
+    border-collapse: collapse; width: 100%; margin: 12px 0;
+    font-size: 13px;
+}
+.content table th, .content table td {
+    border: 1px solid #e3e6eb; padding: 8px 12px; text-align: left;
+    vertical-align: top;
+}
+.content table th { background: #f8fafc; font-weight: 700; color: #ea580c; }
+.content table tr:nth-child(2n) td { background: #fafbfc; }
+.content blockquote {
+    border-left: 4px solid #ea580c;
+    background: #f8fafc; padding: 8px 14px; margin: 12px 0;
+    color: #5e6470; font-size: 13.5px; border-radius: 0 6px 6px 0;
+}
+.content hr { border: none; border-top: 1px dashed #d8dde4; margin: 28px 0; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 4px 0; }
+.content strong { color: #1f2329; }
+.content a { color: #ea580c; }
+.search-box {
+    width: 100%; padding: 6px 10px; border: 1px solid #d8dde4;
+    border-radius: 6px; font-size: 13px; margin-bottom: 12px; font-family: inherit;
+}
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .toc { display: none; }
+    .toc.show { display: block; width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid #e3e6eb; }
+    .content { padding: 16px; }
+    .toc-toggle { display: block; }
+}
+@media (min-width: 769px) {
+    .toc-toggle { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🧠 科目二 心智圖 — 大數據處理分析與應用</h1>
+  <div class="sub">L221 / L222 / L223 / L224 四大塊階層展開</div>
+  <button class="toc-toggle" type="button">📋 目錄</button>
+</div>
+<div class="layout">
+  <aside class="toc"><input class="search-box" id="search" placeholder="🔍 搜尋章節...">
+<h3>目錄</h3>
+<a class="h2" href="#l221-機率統計基礎">L221 機率統計基礎</a>
+<a class="h3" href="#l22101-敘述性統計與資料摘要技術">L22101 敘述性統計與資料摘要技術</a>
+<a class="h4" href="#集中趨勢-三均數-眾數-中位數">集中趨勢(三均數 + 眾數 + 中位數)</a>
+<a class="h4" href="#離散程度">離散程度</a>
+<a class="h4" href="#分佈形狀">分佈形狀</a>
+<a class="h4" href="#z-score-標準化">Z-score 標準化</a>
+<a class="h4" href="#pandas-速查">pandas 速查</a>
+<a class="h3" href="#l22102-機率分佈與資料分佈模型">L22102 機率分佈與資料分佈模型</a>
+<a class="h4" href="#重要數值">重要數值</a>
+<a class="h4" href="#函數類型">函數類型</a>
+<a class="h4" href="#離散型分佈">離散型分佈</a>
+<a class="h4" href="#連續型分佈">連續型分佈</a>
+<a class="h4" href="#分佈擬合與資料建模">分佈擬合與資料建模</a>
+<a class="h3" href="#l22103-假設檢定與統計推論">L22103 假設檢定與統計推論</a>
+<a class="h4" href="#統計推論兩大分支">統計推論兩大分支</a>
+<a class="h4" href="#假設檢定五步驟">假設檢定五步驟</a>
+<a class="h4" href="#兩種錯誤">兩種錯誤</a>
+<a class="h4" href="#平均數的差異檢定">平均數的差異檢定</a>
+<a class="h4" href="#比例檢定">比例檢定</a>
+<a class="h4" href="#類別變數">類別變數</a>
+<a class="h4" href="#相關性">相關性</a>
+<a class="h4" href="#非參數檢定">非參數檢定</a>
+<a class="h4" href="#多重比較">多重比較</a>
+<a class="h2" href="#l222-大數據處理技術">L222 大數據處理技術</a>
+<a class="h3" href="#l22201-數據收集與清理">L22201 數據收集與清理</a>
+<a class="h4" href="#5v-特性">5V 特性</a>
+<a class="h4" href="#資料來源">資料來源</a>
+<a class="h4" href="#資料品質五類問題">資料品質五類問題</a>
+<a class="h3" href="#l22202-數據儲存與管理">L22202 數據儲存與管理</a>
+<a class="h4" href="#資料型態與儲存對應">資料型態與儲存對應</a>
+<a class="h4" href="#nosql-類型">NoSQL 類型</a>
+<a class="h4" href="#分散式儲存">分散式儲存</a>
+<a class="h4" href="#三大資料架構">三大資料架構</a>
+<a class="h4" href="#acid-四特性">ACID 四特性</a>
+<a class="h4" href="#一致性策略">一致性策略</a>
+<a class="h4" href="#治理">治理</a>
+<a class="h4" href="#權限模型">權限模型</a>
+<a class="h4" href="#知識圖譜設計">知識圖譜設計</a>
+<a class="h3" href="#l22203-數據處理技術與工具">L22203 數據處理技術與工具</a>
+<a class="h4" href="#處理框架">處理框架</a>
+<a class="h4" href="#即時-串流">即時 / 串流</a>
+<a class="h4" href="#管線編排-etl-elt">管線編排(ETL/ELT)</a>
+<a class="h4" href="#資料前處理">資料前處理</a>
+<a class="h2" href="#l223-大數據分析方法與工具">L223 大數據分析方法與工具</a>
+<a class="h3" href="#l22301-統計學在大數據中的應用">L22301 統計學在大數據中的應用</a>
+<a class="h4" href="#大數據統計挑戰">大數據統計挑戰</a>
+<a class="h4" href="#應對策略">應對策略</a>
+<a class="h3" href="#l22302-常見的大數據分析方法">L22302 常見的大數據分析方法</a>
+<a class="h4" href="#近似演算法-大數據三大代表">近似演算法(大數據三大代表)</a>
+<a class="h4" href="#時序分析">時序分析</a>
+<a class="h4" href="#圖網路分析">圖網路分析</a>
+<a class="h4" href="#文字分析">文字分析</a>
+<a class="h4" href="#地理空間分析">地理空間分析</a>
+<a class="h4" href="#異常偵測">異常偵測</a>
+<a class="h4" href="#關聯規則">關聯規則</a>
+<a class="h3" href="#l22303-數據可視化工具">L22303 數據可視化工具</a>
+<a class="h4" href="#數值型分佈呈現">數值型分佈呈現</a>
+<a class="h4" href="#多變數關聯">多變數關聯</a>
+<a class="h4" href="#類別型呈現">類別型呈現</a>
+<a class="h4" href="#設計原則-edward-tufte">設計原則(Edward Tufte)</a>
+<a class="h4" href="#工具分類">工具分類</a>
+<a class="h2" href="#l224-大數據在-ai-之應用">L224 大數據在 AI 之應用</a>
+<a class="h3" href="#l22401-大數據與機器學習">L22401 大數據與機器學習</a>
+<a class="h4" href="#大數據-5v-對-ml-流程的影響">大數據 5V 對 ML 流程的影響</a>
+<a class="h4" href="#訓練效能加速">訓練效能加速</a>
+<a class="h4" href="#即時-ml">即時 ML</a>
+<a class="h4" href="#漂移偵測">漂移偵測</a>
+<a class="h3" href="#l22402-大數據在鑑別式-ai-中的應用">L22402 大數據在鑑別式 AI 中的應用</a>
+<a class="h4" href="#任務情境">任務情境</a>
+<a class="h4" href="#模型選用">模型選用</a>
+<a class="h4" href="#標註策略">標註策略</a>
+<a class="h3" href="#l22403-大數據在生成式-ai-中的應用">L22403 大數據在生成式 AI 中的應用</a>
+<a class="h4" href="#資料品質四要素">資料品質四要素</a>
+<a class="h4" href="#應用情境">應用情境</a>
+<a class="h4" href="#偏誤類型">偏誤類型</a>
+<a class="h3" href="#l22404-大數據隱私保護-安全與合規">L22404 大數據隱私保護、安全與合規</a>
+<a class="h4" href="#個資識別">個資識別</a>
+<a class="h4" href="#敏感度層級">敏感度層級</a>
+<a class="h4" href="#pia-隱私影響評估">PIA 隱私影響評估</a>
+<a class="h4" href="#pets-隱私強化技術">PETs(隱私強化技術)</a>
+<a class="h4" href="#法規對照">法規對照</a>
+<a class="h4" href="#合法依據">合法依據</a>
+<a class="h4" href="#隱私技術組合-高頻考點">隱私技術組合(高頻考點)</a></aside>
+  <main class="content">
+    <h1>科目二 大數據處理分析與應用(L22)</h1>
+<h2 id="l221-機率統計基礎">L221 機率統計基礎</h2>
+<h3 id="l22101-敘述性統計與資料摘要技術">L22101 敘述性統計與資料摘要技術</h3>
+<h4 id="集中趨勢-三均數-眾數-中位數">集中趨勢(三均數 + 眾數 + 中位數)</h4>
+<ul>
+<li>算術平均(Arithmetic Mean)</li>
+<li>對極端值敏感</li>
+<li>適用對稱分佈</li>
+<li>幾何平均(Geometric Mean)</li>
+<li>適成長率、報酬率(乘積效應)</li>
+<li>限制:資料須為正</li>
+<li>調和平均(Harmonic Mean)</li>
+<li>適速率 / 效率</li>
+<li>限制:不能為 0 或負</li>
+<li>眾數(Mode)</li>
+<li>出現頻率最高</li>
+<li>適類別資料</li>
+<li>中位數(Median)</li>
+<li>對極端值不敏感</li>
+<li>適長尾、收入、房價</li>
+</ul>
+<h4 id="離散程度">離散程度</h4>
+<ul>
+<li>變異數 Variance / 標準差 SD</li>
+<li>對極端值敏感</li>
+<li>全距 Range(最大 − 最小)</li>
+<li>四分位距 IQR = Q3 − Q1</li>
+<li>四分位數 Q1 / Q2(中位數)/ Q3</li>
+<li>箱形圖 Box Plot</li>
+<li>中位數線 + Q1/Q3 盒</li>
+<li>上鬚:Q3 + 1.5×IQR<ul>
+<li>重點:不等於最大值,僅含「不含離群值」最大</li>
+</ul>
+</li>
+<li>下鬚:Q1 − 1.5×IQR</li>
+<li>離群值:超出鬚範圍以點 / 星標出</li>
+</ul>
+<h4 id="分佈形狀">分佈形狀</h4>
+<ul>
+<li>偏度 Skewness</li>
+<li>
+<blockquote>
+<p>0 右偏(正偏):平均 &gt; 中位數,如收入、房價</p>
+</blockquote>
+</li>
+<li>&lt;0 左偏(負偏):平均 &lt; 中位數</li>
+<li>≈0:對稱(常態)</li>
+<li>峰度 Kurtosis(Pearson 標準=3)</li>
+<li>
+<blockquote>
+<p>3 高峰 Leptokurtic(極端值多)</p>
+</blockquote>
+</li>
+<li>=3 中峰 Mesokurtic(常態)</li>
+<li>&lt;3 扁平 Platykurtic</li>
+</ul>
+<h4 id="z-score-標準化">Z-score 標準化</h4>
+<ul>
+<li>公式:Z = (x − μ) / σ</li>
+<li>|Z| ≥ 3 通常視為異常值</li>
+<li>Z=2:離平均 2 個標準差</li>
+</ul>
+<h4 id="pandas-速查">pandas 速查</h4>
+<ul>
+<li><code>.describe()</code>(一次回傳 8 項)</li>
+<li><code>.isna() / .isnull()</code>(等價)</li>
+<li><code>.fillna().astype('Int64')</code>(支援 NA 整數)</li>
+<li><code>.groupby().sum/mean/count()</code></li>
+<li><code>.nlargest(n)</code></li>
+</ul>
+<hr />
+<h3 id="l22102-機率分佈與資料分佈模型">L22102 機率分佈與資料分佈模型</h3>
+<h4 id="重要數值">重要數值</h4>
+<ul>
+<li>期望值 E(X)</li>
+<li>變異數 Var(X)</li>
+<li>標準差 σ = √Var(X)</li>
+</ul>
+<h4 id="函數類型">函數類型</h4>
+<ul>
+<li>PMF(機率質量函數)— 離散</li>
+<li>PDF(機率密度函數)— 連續</li>
+<li>在某點「值」非機率,需積分得區間</li>
+<li>CDF(累積分佈函數)</li>
+<li>連續 = PDF 積分</li>
+<li>離散 = PMF 累加</li>
+</ul>
+<h4 id="離散型分佈">離散型分佈</h4>
+<ul>
+<li>伯努利(Bernoulli)</li>
+<li>單次試驗,X ∈ {0,1}</li>
+<li>E=p,Var=p(1−p)</li>
+<li>二項(Binomial)</li>
+<li>n 次獨立試驗成功次數</li>
+<li>E=np,Var=np(1−p)</li>
+<li>常態近似條件:np&gt;5 且 n(1−p)&gt;5</li>
+<li>泊松 / 卜瓦松(Poisson)</li>
+<li>固定時間 / 空間內事件次數</li>
+<li>E=λ,Var=λ(兩者相等)</li>
+<li>適用條件:獨立、發生率固定、與時長成正比</li>
+</ul>
+<h4 id="連續型分佈">連續型分佈</h4>
+<ul>
+<li>常態(Normal)</li>
+<li>鐘型對稱</li>
+<li>中央極限定理(CLT):「樣本均值的分佈」會趨近常態</li>
+<li>注意:不是「資料本身」會自動變常態</li>
+<li>均勻(Uniform)</li>
+<li>指數(Exponential)</li>
+<li>等待時間 / 生存時間</li>
+<li>無記憶性 Memoryless</li>
+<li>E=1/λ</li>
+<li>卡方(Chi-square)</li>
+<li>自由度 k</li>
+<li>應用:適配度、獨立性檢定</li>
+<li>t 分佈、F 分佈</li>
+<li>對數常態 / Weibull(可選)</li>
+</ul>
+<h4 id="分佈擬合與資料建模">分佈擬合與資料建模</h4>
+<ul>
+<li>確認資料型態(離散 / 連續)</li>
+<li>選擇候選分佈</li>
+<li>檢查獨立性與固定率假設</li>
+</ul>
+<hr />
+<h3 id="l22103-假設檢定與統計推論">L22103 假設檢定與統計推論</h3>
+<h4 id="統計推論兩大分支">統計推論兩大分支</h4>
+<ul>
+<li>參數估計</li>
+<li>點估計(單一值)</li>
+<li>區間估計(信賴區間 CI)<ul>
+<li>95% CI 解讀:重複抽樣下約 95% 區間涵蓋真實參數</li>
+<li>注意:不是「真實參數有 95% 機率落在此區間」</li>
+</ul>
+</li>
+<li>假設檢定(看 §3 流程)</li>
+</ul>
+<h4 id="假設檢定五步驟">假設檢定五步驟</h4>
+<ul>
+<li>步驟 1:設定 H₀(虛無假設)/ H₁(對立假設)</li>
+<li>雙尾 / 左尾 / 右尾</li>
+<li>步驟 2:選擇檢定方法 + 統計量</li>
+<li>步驟 3:決定顯著水準 α</li>
+<li>α=0.05 普通</li>
+<li>α=0.01 嚴格(藥物 / 安全)</li>
+<li>α=0.10 探索</li>
+<li>步驟 4:計算檢定統計量 + p 值</li>
+<li>步驟 5:比較決策</li>
+<li>p ≤ α → 拒絕 H₀</li>
+<li>p &gt; α → 無法拒絕(不等於 H₀ 為真)</li>
+</ul>
+<h4 id="兩種錯誤">兩種錯誤</h4>
+<ul>
+<li>型一錯誤(Type I, α)</li>
+<li>誤拒 H₀(假警報)</li>
+<li>例:無病誤判為有病</li>
+<li>型二錯誤(Type II, β)</li>
+<li>漏判(漏警報)</li>
+<li>例:有病誤判為無病</li>
+<li>檢定力(Power)= 1 − β</li>
+</ul>
+<h4 id="平均數的差異檢定">平均數的差異檢定</h4>
+<ul>
+<li>單樣本 t 檢定</li>
+<li>樣本均值 vs 已知數值</li>
+<li>獨立樣本 t 檢定</li>
+<li>兩組獨立樣本均值差</li>
+<li>Welch t(變異數不等)</li>
+<li>配對樣本 t 檢定</li>
+<li>同一群前後測量(差值)</li>
+<li>ANOVA 變異數分析</li>
+<li>三組以上獨立樣本均值差</li>
+<li>事後 Tukey HSD</li>
+</ul>
+<h4 id="比例檢定">比例檢定</h4>
+<ul>
+<li>單樣本比例 Z 檢定</li>
+<li>雙比例 Z 檢定</li>
+<li>兩組良率 / 比例比較</li>
+</ul>
+<h4 id="類別變數">類別變數</h4>
+<ul>
+<li>卡方獨立性檢定</li>
+<li>兩類別變數是否相關</li>
+<li>卡方適配度檢定</li>
+<li>觀察分佈 vs 預期分佈</li>
+</ul>
+<h4 id="相關性">相關性</h4>
+<ul>
+<li>皮爾森 r(Pearson)</li>
+<li>線性、需常態</li>
+<li>範圍 −1 至 +1</li>
+<li>斯皮爾曼 ρs(Spearman)</li>
+<li>順序型、單調關係</li>
+</ul>
+<h4 id="非參數檢定">非參數檢定</h4>
+<ul>
+<li>Mann-Whitney U(獨立樣本)</li>
+<li>Wilcoxon Signed-Rank(配對)</li>
+<li>Kruskal-Wallis(三組以上)</li>
+<li>Friedman(配對三組以上)</li>
+</ul>
+<h4 id="多重比較">多重比較</h4>
+<ul>
+<li>Bonferroni 校正(α / m)</li>
+<li>FDR(False Discovery Rate)</li>
+<li>p 值膨脹(大樣本下顯著性過敏)</li>
+</ul>
+<hr />
+<h2 id="l222-大數據處理技術">L222 大數據處理技術</h2>
+<h3 id="l22201-數據收集與清理">L22201 數據收集與清理</h3>
+<h4 id="5v-特性">5V 特性</h4>
+<ul>
+<li>Volume(規模)</li>
+<li>Variety(型態多樣)</li>
+<li>Velocity(速度)</li>
+<li>Veracity(真實性 / 品質)</li>
+<li>Value(價值密度)</li>
+</ul>
+<h4 id="資料來源">資料來源</h4>
+<ul>
+<li>結構化(資料庫、CSV、Parquet)</li>
+<li>半結構化(JSON、XML、Avro、Log)</li>
+<li>非結構化(影像、語音、文字)</li>
+<li>IoT(MQTT、Kafka)</li>
+<li>API(REST、GraphQL)</li>
+<li>爬蟲、開放資料平台</li>
+</ul>
+<h4 id="資料品質五類問題">資料品質五類問題</h4>
+<ul>
+<li>缺失值(Missing)</li>
+<li>MCAR 完全隨機</li>
+<li>MAR 隨機(可由其他變數預測)</li>
+<li>MNAR 非隨機(與該欄位本身相關,如高收入不填)</li>
+<li>處理:填補(均值/中位/KNN)、刪除、保留</li>
+<li>異常值(Outlier)</li>
+<li>偵測:Z-score、IQR、Isolation Forest、LOF</li>
+<li>處理:刪除、截尾、轉換、保留(具預測價值如詐欺)</li>
+<li>重複值</li>
+<li>一致性錯誤(單位 / 格式)</li>
+<li>邏輯錯誤(年齡&gt;120、負金額、體溫43°C)</li>
+</ul>
+<hr />
+<h3 id="l22202-數據儲存與管理">L22202 數據儲存與管理</h3>
+<h4 id="資料型態與儲存對應">資料型態與儲存對應</h4>
+<ul>
+<li>結構化 → RDB / Data Warehouse</li>
+<li>半結構化 → NoSQL / Document DB</li>
+<li>非結構化 → Object Storage / Data Lake</li>
+</ul>
+<h4 id="nosql-類型">NoSQL 類型</h4>
+<ul>
+<li>Key-Value(Redis、DynamoDB)</li>
+<li>Document(MongoDB)</li>
+<li>Column-family(Cassandra、HBase)</li>
+<li>Graph(Neo4j、ArangoDB)</li>
+<li>適合社群網路、推薦、知識圖譜</li>
+</ul>
+<h4 id="分散式儲存">分散式儲存</h4>
+<ul>
+<li>HDFS(Hadoop)</li>
+<li>副本(Replication)</li>
+<li>冗餘</li>
+<li>Failover</li>
+<li>物件儲存(S3、MinIO)</li>
+</ul>
+<h4 id="三大資料架構">三大資料架構</h4>
+<ul>
+<li>Data Warehouse 資料倉儲</li>
+<li>Schema-on-Write</li>
+<li>強結構、ACID</li>
+<li>適核心交易</li>
+<li>Data Lake 資料湖</li>
+<li>Schema-on-Read</li>
+<li>任意格式、彈性高</li>
+<li>適原始資料保存</li>
+<li>Data Lakehouse 資料湖倉(現代主流)</li>
+<li>結合彈性 + 治理 + ACID</li>
+<li>工具:Delta Lake、Apache Iceberg、Apache Hudi</li>
+<li>雲端:AWS Lake Formation、Azure Data Lake、Google BigLake</li>
+</ul>
+<h4 id="acid-四特性">ACID 四特性</h4>
+<ul>
+<li>Atomicity 原子性(全成功或全 Rollback)</li>
+<li>Consistency 一致性(規則完整性)</li>
+<li>Isolation 隔離性(並行)</li>
+<li>Durability 持久性(已提交永久)</li>
+</ul>
+<h4 id="一致性策略">一致性策略</h4>
+<ul>
+<li>強一致性(交易 / 帳務)</li>
+<li>最終一致性(社群 / 分析,提升可用性)</li>
+<li>CAP 取捨(Consistency / Availability / Partition tolerance)</li>
+</ul>
+<h4 id="治理">治理</h4>
+<ul>
+<li>Metadata 元資料管理</li>
+<li>Data Catalog 資料目錄</li>
+<li>Data Steward 資料管理員</li>
+<li>版本控制</li>
+<li>Time Travel(Delta Lake)</li>
+<li>Incremental Query(Hudi)</li>
+<li>Snapshot</li>
+</ul>
+<h4 id="權限模型">權限模型</h4>
+<ul>
+<li>RBAC(角色為基)</li>
+<li>ABAC(屬性為基)</li>
+<li>DAC(自主存取)</li>
+<li>Zero Trust 零信任</li>
+<li>最小權限(Least Privilege)</li>
+<li>即時授權(JIT Access)</li>
+<li>持續驗證</li>
+<li>微分段(Microsegmentation)</li>
+</ul>
+<h4 id="知識圖譜設計">知識圖譜設計</h4>
+<ul>
+<li>RDF 三元組(Subject-Predicate-Object)</li>
+<li>屬性圖(Node + Edge + Property)</li>
+<li>互動屬性(時間戳記、裝置)→ 邊屬性</li>
+</ul>
+<hr />
+<h3 id="l22203-數據處理技術與工具">L22203 數據處理技術與工具</h3>
+<h4 id="處理框架">處理框架</h4>
+<ul>
+<li>Apache Hadoop(MapReduce + HDFS,批次)</li>
+<li>Apache Spark(記憶體運算 RDD/DataFrame、迭代計算)</li>
+<li>Apache Flink(低延遲串流、CEP)</li>
+<li>Apache Beam(統一批次 + 串流抽象)</li>
+</ul>
+<h4 id="即時-串流">即時 / 串流</h4>
+<ul>
+<li>Kafka(訊息佇列)</li>
+<li>Kinesis(AWS)</li>
+<li>Pub/Sub(GCP)</li>
+<li>Event Hub(Azure)</li>
+<li>Spark Streaming</li>
+<li>Flink</li>
+</ul>
+<h4 id="管線編排-etl-elt">管線編排(ETL/ELT)</h4>
+<ul>
+<li>Apache Airflow</li>
+<li>Prefect</li>
+<li>Kubeflow Pipelines</li>
+<li>Luigi</li>
+</ul>
+<h4 id="資料前處理">資料前處理</h4>
+<ul>
+<li>編碼(Encoding)</li>
+<li>One-hot(無序、低基數)</li>
+<li>Ordinal(有序)</li>
+<li>Label Encoding(陷阱:無序資料會引入虛假順序)</li>
+<li>Target Encoding(注意資料洩漏)</li>
+<li>縮放(Scaling)</li>
+<li>Min-Max(壓到 [0,1])</li>
+<li>Z-score(均值 0、標準差 1,「不」會壓到 [0,1])</li>
+<li>Robust Scaling(用中位數 + IQR,對極端值穩健)</li>
+<li>分箱(Binning)</li>
+<li>等寬 / 等頻 / K-means</li>
+<li>特徵衍生</li>
+<li>例:銷售金額 / 瀏覽次數 → 單次轉換金額</li>
+</ul>
+<hr />
+<h2 id="l223-大數據分析方法與工具">L223 大數據分析方法與工具</h2>
+<h3 id="l22301-統計學在大數據中的應用">L22301 統計學在大數據中的應用</h3>
+<h4 id="大數據統計挑戰">大數據統計挑戰</h4>
+<ul>
+<li>即時計算限制</li>
+<li>結構性偏誤(資料來源非隨機)</li>
+<li>p 值膨脹(大樣本下顯著性過敏)</li>
+<li>多重檢定 → 偽陽性風險升高</li>
+<li>母體界線模糊</li>
+<li>資源限制(Bootstrap、Bayesian 計算成本高)</li>
+</ul>
+<h4 id="應對策略">應對策略</h4>
+<ul>
+<li>配合效果量(Effect Size)</li>
+<li>Bonferroni / FDR 校正</li>
+<li>近似演算法(下節)</li>
+</ul>
+<hr />
+<h3 id="l22302-常見的大數據分析方法">L22302 常見的大數據分析方法</h3>
+<h4 id="近似演算法-大數據三大代表">近似演算法(大數據三大代表)</h4>
+<ul>
+<li>HyperLogLog(基數估計;不重複數)</li>
+<li>Count-Min Sketch(高頻項估計;Top-K)</li>
+<li>Welford's Method(線上均值 / 變異數)</li>
+<li>t-digest(近似分位數)</li>
+<li>Reservoir Sampling</li>
+</ul>
+<h4 id="時序分析">時序分析</h4>
+<ul>
+<li>Moving Average / EMA</li>
+<li>ARIMA(殘差需白噪音;ACF 自相關函數)</li>
+<li>殘差非隨機 → 配適不足</li>
+<li>Prophet(Meta;季節性 + 節慶 + 缺失值穩健)</li>
+<li>LSTM / Transformer(深度時序)</li>
+<li>工具:Spark MLlib、TimescaleDB、Meta Kats</li>
+</ul>
+<h4 id="圖網路分析">圖網路分析</h4>
+<ul>
+<li>中心性</li>
+<li>Degree(連結數)</li>
+<li>Betweenness(橋樑)</li>
+<li>Closeness(快速傳播)</li>
+<li>Eigenvector / PageRank(影響力)</li>
+<li>社群偵測(Louvain、Modularity)</li>
+<li>圖嵌入(Node2Vec、GraphSAGE)</li>
+<li>工具:GraphX、Neo4j、NetworkX、iGraph、Gephi</li>
+</ul>
+<h4 id="文字分析">文字分析</h4>
+<ul>
+<li>預處理:斷詞、TF-IDF</li>
+<li>詞嵌入:Word2Vec、GloVe、FastText、BERT</li>
+<li>主題模型:LDA(Latent Dirichlet Allocation)</li>
+<li>任務:NER、情感分析、分類</li>
+<li>工具:Spark NLP、spaCy、Hugging Face、Gensim</li>
+</ul>
+<h4 id="地理空間分析">地理空間分析</h4>
+<ul>
+<li>資料型態:點 / 線 / 面</li>
+<li>空間特性</li>
+<li>空間異質性</li>
+<li>空間自相關(鄰近商店銷售互相影響)</li>
+<li>方法</li>
+<li>熱點分析:KDE、Getis-Ord Gi*</li>
+<li>自相關:Moran's I</li>
+<li>內插:IDW、Kriging</li>
+<li>地理加權迴歸(GWR)</li>
+<li>工具:PostGIS、Apache Sedona(GeoSpark)、GeoPandas</li>
+</ul>
+<h4 id="異常偵測">異常偵測</h4>
+<ul>
+<li>Isolation Forest</li>
+<li>One-Class SVM</li>
+<li>Autoencoder(重建誤差)</li>
+<li>LOF(Local Outlier Factor)</li>
+</ul>
+<h4 id="關聯規則">關聯規則</h4>
+<ul>
+<li>Apriori 演算法</li>
+<li>Apriori 性質(反單調性)</li>
+<li>三指標</li>
+<li>Support(共現比例)</li>
+<li>Confidence(條件機率)</li>
+<li>Lift(&gt;1 為正向關聯)</li>
+</ul>
+<hr />
+<h3 id="l22303-數據可視化工具">L22303 數據可視化工具</h3>
+<h4 id="數值型分佈呈現">數值型分佈呈現</h4>
+<ul>
+<li>直方圖(Histogram)</li>
+<li>KDE 曲線(平滑分佈)</li>
+<li>箱型圖(分佈 + 異常值)</li>
+</ul>
+<h4 id="多變數關聯">多變數關聯</h4>
+<ul>
+<li>散佈圖</li>
+<li>散佈圖矩陣</li>
+<li>相關係數矩陣 + 熱力圖</li>
+</ul>
+<h4 id="類別型呈現">類別型呈現</h4>
+<ul>
+<li>長條圖(類別比較)</li>
+<li>圓餅圖(比例;類別&lt;6)</li>
+<li>堆疊長條圖</li>
+</ul>
+<h4 id="設計原則-edward-tufte">設計原則(Edward Tufte)</h4>
+<ul>
+<li>數據密度(Data Density)</li>
+<li>同圖整合多區域 + 顏色區分</li>
+<li>以閱讀者為中心</li>
+<li>圖表類型符合資料</li>
+<li>簡化資訊、去除冗餘</li>
+<li>合理用色</li>
+<li>支援互動探索</li>
+</ul>
+<h4 id="工具分類">工具分類</h4>
+<ul>
+<li>工具內建報表</li>
+<li>Excel、Google Sheets</li>
+<li>自行搭建</li>
+<li>Python:Matplotlib、Seaborn、Plotly</li>
+<li>JS:D3.js、Chart.js</li>
+<li>半商業化</li>
+<li>Apache Superset、Metabase、Redash</li>
+<li>商業 BI</li>
+<li>Tableau、Power BI、Looker、Qlik</li>
+<li>即時監控</li>
+<li>Grafana(時序 + InfluxDB)</li>
+<li>Kibana(Elasticsearch)</li>
+</ul>
+<hr />
+<h2 id="l224-大數據在-ai-之應用">L224 大數據在 AI 之應用</h2>
+<h3 id="l22401-大數據與機器學習">L22401 大數據與機器學習</h3>
+<h4 id="大數據-5v-對-ml-流程的影響">大數據 5V 對 ML 流程的影響</h4>
+<ul>
+<li>Volume → 分散式訓練、抽樣</li>
+<li>Variety → 多模態 + 統一資料平台</li>
+<li>Velocity → 線上 / 增量學習</li>
+<li>Veracity → 資料品質管理 + 漂移偵測</li>
+<li>Value → 特徵選擇 + 主動學習</li>
+</ul>
+<h4 id="訓練效能加速">訓練效能加速</h4>
+<ul>
+<li>硬體</li>
+<li>GPU / TPU</li>
+<li>分散式訓練</li>
+<li>Data Parallel</li>
+<li>Model Parallel</li>
+<li>訓練優化</li>
+<li>混合精度訓練(Mixed Precision FP16+FP32)</li>
+<li>梯度累積(Gradient Accumulation)</li>
+<li>梯度壓縮(Top-k Sparsification、Quantization)</li>
+<li>Early Stopping</li>
+<li>Checkpointing</li>
+<li>Data Sharding(GPU 不足對策)</li>
+</ul>
+<h4 id="即時-ml">即時 ML</h4>
+<ul>
+<li>平台:Kafka + Flink + Spark Streaming</li>
+<li>Online Learning(SGDClassifier、Vowpal Wabbit、River)</li>
+<li>Incremental Learning</li>
+<li>部署:Model Switching、Canary Release</li>
+</ul>
+<h4 id="漂移偵測">漂移偵測</h4>
+<ul>
+<li>工具:Evidently、WhyLabs</li>
+<li>統計方法:KS test、KL Divergence、PSI</li>
+</ul>
+<hr />
+<h3 id="l22402-大數據在鑑別式-ai-中的應用">L22402 大數據在鑑別式 AI 中的應用</h3>
+<h4 id="任務情境">任務情境</h4>
+<ul>
+<li>詐欺偵測</li>
+<li>顧客流失預測</li>
+<li>醫療診斷</li>
+<li>設備故障預測</li>
+<li>信用評分</li>
+</ul>
+<h4 id="模型選用">模型選用</h4>
+<ul>
+<li>結構化:RF / XGBoost / LightGBM / Logistic Regression</li>
+<li>影像:CNN / ResNet</li>
+<li>時序:LSTM / Transformer</li>
+<li>多模態:CLIP + BERT 融合</li>
+</ul>
+<h4 id="標註策略">標註策略</h4>
+<ul>
+<li>人工標註(高品質、高成本)</li>
+<li>半自動標註(規則 + 校正)</li>
+<li>群眾外包(MTurk、Appen)</li>
+<li>主動學習(模型挑值得標的)</li>
+</ul>
+<hr />
+<h3 id="l22403-大數據在生成式-ai-中的應用">L22403 大數據在生成式 AI 中的應用</h3>
+<h4 id="資料品質四要素">資料品質四要素</h4>
+<ul>
+<li>多樣性(模態 / 風格 / 主題)</li>
+<li>代表性(避免文化 / 性別偏誤)</li>
+<li>高品質(無雜訊、無低品質樣本)</li>
+<li>時效性(隨環境更新)</li>
+</ul>
+<h4 id="應用情境">應用情境</h4>
+<ul>
+<li>語言生成(客服、文案、程式碼)</li>
+<li>圖像生成(廣告、設計、虛擬偶像)</li>
+<li>多模態(文字轉圖、圖文問答)</li>
+<li>資料增強(模擬數據)</li>
+</ul>
+<h4 id="偏誤類型">偏誤類型</h4>
+<ul>
+<li>性別與族群偏誤</li>
+<li>地區與文化偏誤</li>
+<li>時效性偏誤</li>
+</ul>
+<hr />
+<h3 id="l22404-大數據隱私保護-安全與合規">L22404 大數據隱私保護、安全與合規</h3>
+<h4 id="個資識別">個資識別</h4>
+<ul>
+<li>直接識別資訊(PII):姓名、Email、身分證</li>
+<li>準識別資訊(Quasi-Identifiers):出生日期、郵遞區號</li>
+<li>間接識別資訊:Cookie、IP、地理定位</li>
+</ul>
+<h4 id="敏感度層級">敏感度層級</h4>
+<ul>
+<li>一般資料</li>
+<li>機密資料</li>
+<li>個人資料</li>
+<li>高度敏感個資(健康、財務、政治)</li>
+</ul>
+<h4 id="pia-隱私影響評估">PIA 隱私影響評估</h4>
+<ul>
+<li>資料流盤點 → 風險辨識 → 影響分析 → 緩解 → 持續監督</li>
+</ul>
+<h4 id="pets-隱私強化技術">PETs(隱私強化技術)</h4>
+<ul>
+<li>基礎匿名化</li>
+<li>Masking 遮蔽(王○○)</li>
+<li>Hashing 雜湊(SHA-256)</li>
+<li>Generalization 泛化(地址→台北市)</li>
+<li>Suppression 抑制</li>
+<li>Pseudonymization 偽匿名化</li>
+<li>進階技術</li>
+<li>k-匿名(K-Anonymity)<ul>
+<li>至少 k−1 筆其他紀錄具相同準識別組合</li>
+</ul>
+</li>
+<li>l-多樣性(L-Diversity)</li>
+<li>t-接近性(T-Closeness)</li>
+<li>隨機擾動(Noise Injection)</li>
+<li>差分隱私(Differential Privacy;DP-SGD;ε)</li>
+<li>聯邦學習(Federated Learning;不傳原始資料)</li>
+<li>同態加密(Homomorphic Encryption;FHE/PHE)<ul>
+<li>加密狀態下可進行數值運算</li>
+</ul>
+</li>
+<li>安全多方計算(MPC)</li>
+<li>數位簽章</li>
+</ul>
+<h4 id="法規對照">法規對照</h4>
+<ul>
+<li>GDPR(歐盟)</li>
+<li>CCPA(美加州)</li>
+<li>PDPA(台灣)</li>
+<li>HIPAA(美國醫療)</li>
+<li>PCI-DSS(支付卡產業)</li>
+</ul>
+<h4 id="合法依據">合法依據</h4>
+<ul>
+<li>明確同意</li>
+<li>契約必要</li>
+<li>公共利益 / 學術研究</li>
+<li>非個人資料(經匿名化)</li>
+</ul>
+<h4 id="隱私技術組合-高頻考點">隱私技術組合(高頻考點)</h4>
+<ul>
+<li>不共享原始資料 → MPC / 聯邦</li>
+<li>平台不解密 → 同態加密</li>
+<li>傳輸完整性 → 雜湊 + 對稱加密</li>
+<li>結果加噪 → 差分隱私</li>
+</ul>
+  </main>
+</div>
+<script>
+// 目錄高亮 + 搜尋
+(function(){
+    const search = document.getElementById('search');
+    const tocLinks = document.querySelectorAll('.toc a');
+    if (search) {
+        search.addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            tocLinks.forEach(a => {
+                a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
+            });
+        });
+    }
+    const tocToggle = document.querySelector('.toc-toggle');
+    const toc = document.querySelector('.toc');
+    if (tocToggle && toc) {
+        tocToggle.addEventListener('click', () => toc.classList.toggle('show'));
+    }
+})();
+</script>
+</body>
+</html>

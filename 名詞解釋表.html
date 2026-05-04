@@ -1,0 +1,3212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📇 IPAS AI 中級 — 名詞解釋表(閃卡版)</title>
+<style>
+:root { --accent: #7c3aed; --bg-top: #e9d5ff; }
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: #f9fafb;
+    color: #1f2329;
+    margin: 0; padding: 0;
+    line-height: 1.7;
+}
+.header {
+    background: linear-gradient(135deg, #e9d5ff, #fef3c7);
+    padding: 24px 28px 20px;
+    border-bottom: 3px solid #7c3aed;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+}
+.header h1 { margin: 0 0 4px; font-size: 22px; color: #7c3aed; }
+.header .sub { font-size: 13px; color: #5e6470; }
+.toc-toggle {
+    position: absolute; right: 16px; top: 24px;
+    background: #7c3aed; color: #fff; border: none;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px;
+    cursor: pointer; font-weight: 600;
+}
+.layout { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; }
+.toc {
+    flex-shrink: 0; width: 260px; padding: 20px 16px;
+    border-right: 1px solid #e3e6eb; height: calc(100vh - 80px);
+    overflow-y: auto; position: sticky; top: 80px;
+    font-size: 13px; line-height: 1.6; background: #fff;
+}
+.toc h3 { font-size: 12px; color: #5e6470; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+.toc a { display: block; color: #1f2329; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+.toc a:hover { background: #f1f5f9; color: #7c3aed; }
+.toc a.h2 { font-weight: 700; color: #7c3aed; margin-top: 6px; }
+.toc a.h3 { padding-left: 14px; }
+.toc a.h4 { padding-left: 24px; font-size: 12px; color: #5e6470; }
+.content {
+    flex: 1; padding: 24px 32px;
+    max-width: 920px;
+    word-break: break-word;
+}
+.content h1, .content h2, .content h3, .content h4 {
+    color: #7c3aed;
+    margin-top: 26px; margin-bottom: 10px; font-weight: 700;
+    scroll-margin-top: 90px;
+}
+.content h1 { font-size: 24px; border-bottom: 2px solid #7c3aed; padding-bottom: 8px; }
+.content h2 { font-size: 20px; border-bottom: 1px solid #e3e6eb; padding-bottom: 6px; }
+.content h3 { font-size: 17px; }
+.content h4 { font-size: 15px; color: #2e3540; }
+.content p, .content li { font-size: 14px; }
+.content code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 3px;
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 13px;
+    color: #db2777;
+}
+.content pre {
+    background: #1f2329; color: #e3e6eb; padding: 14px 18px;
+    border-radius: 8px; overflow-x: auto; font-size: 12.5px;
+    line-height: 1.55;
+}
+.content pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+.content table {
+    border-collapse: collapse; width: 100%; margin: 12px 0;
+    font-size: 13px;
+}
+.content table th, .content table td {
+    border: 1px solid #e3e6eb; padding: 8px 12px; text-align: left;
+    vertical-align: top;
+}
+.content table th { background: #f8fafc; font-weight: 700; color: #7c3aed; }
+.content table tr:nth-child(2n) td { background: #fafbfc; }
+.content blockquote {
+    border-left: 4px solid #7c3aed;
+    background: #f8fafc; padding: 8px 14px; margin: 12px 0;
+    color: #5e6470; font-size: 13.5px; border-radius: 0 6px 6px 0;
+}
+.content hr { border: none; border-top: 1px dashed #d8dde4; margin: 28px 0; }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin: 4px 0; }
+.content strong { color: #1f2329; }
+.content a { color: #7c3aed; }
+.search-box {
+    width: 100%; padding: 6px 10px; border: 1px solid #d8dde4;
+    border-radius: 6px; font-size: 13px; margin-bottom: 12px; font-family: inherit;
+}
+@media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .toc { display: none; }
+    .toc.show { display: block; width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid #e3e6eb; }
+    .content { padding: 16px; }
+    .toc-toggle { display: block; }
+}
+@media (min-width: 769px) {
+    .toc-toggle { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📇 IPAS AI 中級 — 名詞解釋表(閃卡版)</h1>
+  <div class="sub">445 條極簡名詞 · 中英對照 + 記憶比喻</div>
+  <button class="toc-toggle" type="button">📋 目錄</button>
+</div>
+<div class="layout">
+  <aside class="toc"><input class="search-box" id="search" placeholder="🔍 搜尋章節...">
+<h3>目錄</h3>
+<a class="h2" href="#a-共通基礎-50-詞">A. 共通基礎(50 詞)</a>
+<a class="h3" href="#a1-學習範式">A1. 學習範式</a>
+<a class="h3" href="#a2-模型本質">A2. 模型本質</a>
+<a class="h3" href="#a3-訓練核心觀念">A3. 訓練核心觀念</a>
+<a class="h3" href="#a4-評估指標">A4. 評估指標</a>
+<a class="h2" href="#b-科目一-人工智慧技術應用規劃-80-詞">B. 科目一 人工智慧技術應用規劃(80 詞)</a>
+<a class="h3" href="#b1-nlp">B1. NLP</a>
+<a class="h3" href="#b2-cv">B2. CV</a>
+<a class="h3" href="#b3-生成式-ai">B3. 生成式 AI</a>
+<a class="h3" href="#b4-多模態與部署">B4. 多模態與部署</a>
+<a class="h3" href="#b5-ai-治理與評估">B5. AI 治理與評估</a>
+<a class="h2" href="#c-科目二-大數據處理分析與應用-80-詞">C. 科目二 大數據處理分析與應用(80 詞)</a>
+<a class="h3" href="#c1-敘述統計">C1. 敘述統計</a>
+<a class="h3" href="#c2-機率分佈">C2. 機率分佈</a>
+<a class="h3" href="#c3-假設檢定">C3. 假設檢定</a>
+<a class="h3" href="#c4-資料工程">C4. 資料工程</a>
+<a class="h3" href="#c5-處理框架與分析">C5. 處理框架與分析</a>
+<a class="h3" href="#c6-視覺化與隱私">C6. 視覺化與隱私</a>
+<a class="h2" href="#d-科目三-機器學習技術與應用-120-詞">D. 科目三 機器學習技術與應用(120 詞)</a>
+<a class="h3" href="#d1-數學基礎">D1. 數學基礎</a>
+<a class="h3" href="#d2-優化與正則化">D2. 優化與正則化</a>
+<a class="h3" href="#d3-監督式演算法">D3. 監督式演算法</a>
+<a class="h3" href="#d4-非監督式">D4. 非監督式</a>
+<a class="h3" href="#d5-降維-獨立區塊-高頻考">D5. 降維(獨立區塊;高頻考)</a>
+<a class="h3" href="#d6-異常與關聯">D6. 異常與關聯</a>
+<a class="h3" href="#d7-深度學習">D7. 深度學習</a>
+<a class="h3" href="#d8-評估與調校">D8. 評估與調校</a>
+<a class="h3" href="#d9-偏見與治理">D9. 偏見與治理</a>
+<a class="h2" href="#e-高頻陷阱詞-臨場回憶-30-詞">E. 高頻陷阱詞(臨場回憶 30 詞)</a>
+<a class="h2" href="#使用提示">使用提示</a>
+<a class="h3" href="#製作圖片閃卡建議">製作圖片閃卡建議</a>
+<a class="h3" href="#複習節奏建議-7-天倒數">複習節奏建議(7 天倒數)</a></aside>
+  <main class="content">
+    <h1>IPAS AI 中級 — 必背名詞解釋表(閃卡版)</h1>
+<blockquote>
+<p><strong>使用原則</strong>:每條 = 名詞(中英) + 一句話定義(極簡) + 記憶比喻
+<strong>閃卡用法</strong>:正面=名詞,背面=定義+比喻;熟練後可遮一邊測驗
+<strong>建議順序</strong>:共通基礎 → 科二統計 → 科三 ML → 科一 AI 應用</p>
+</blockquote>
+<hr />
+<h2 id="a-共通基礎-50-詞">A. 共通基礎(50 詞)</h2>
+<h3 id="a1-學習範式">A1. 學習範式</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞 (English)</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>監督式學習 (Supervised)</td>
+<td>用「有答案」資料訓練</td>
+<td>老師批改作業</td>
+</tr>
+<tr>
+<td>2</td>
+<td>非監督式學習 (Unsupervised)</td>
+<td>用「無答案」資料找結構</td>
+<td>自己整理書桌</td>
+</tr>
+<tr>
+<td>3</td>
+<td>半監督式學習 (Semi-supervised)</td>
+<td>少量答案 + 大量無答案</td>
+<td>老師只給範例</td>
+</tr>
+<tr>
+<td>4</td>
+<td>自監督式學習 (Self-supervised)</td>
+<td>資料本身產生訓練訊號</td>
+<td>玩填空遊戲</td>
+</tr>
+<tr>
+<td>5</td>
+<td>強化式學習 (Reinforcement)</td>
+<td>透過獎懲學行為</td>
+<td>訓練狗坐下</td>
+</tr>
+<tr>
+<td>6</td>
+<td>遷移學習 (Transfer Learning)</td>
+<td>把舊任務知識搬到新任務</td>
+<td>會騎機車學騎車</td>
+</tr>
+<tr>
+<td>7</td>
+<td>多任務學習 (Multi-task)</td>
+<td>同時學多個相關任務</td>
+<td>一心多用</td>
+</tr>
+<tr>
+<td>8</td>
+<td>元學習 (Meta-learning)</td>
+<td>學「如何更快學」</td>
+<td>學讀書方法</td>
+</tr>
+<tr>
+<td>9</td>
+<td>終身學習 (Lifelong/Continual)</td>
+<td>學新但不忘舊</td>
+<td>避免「災難性遺忘」</td>
+</tr>
+<tr>
+<td>10</td>
+<td>主動學習 (Active Learning)</td>
+<td>模型挑值得標註的樣本</td>
+<td>學生自己提問題</td>
+</tr>
+<tr>
+<td>11</td>
+<td>弱監督學習 (Weakly Supervised)</td>
+<td>用不精確或雜訊標籤</td>
+<td>模糊提示也能學</td>
+</tr>
+<tr>
+<td>12</td>
+<td>少樣本學習 (Few-shot)</td>
+<td>極少樣本學新任務</td>
+<td>看 3 張就懂</td>
+</tr>
+<tr>
+<td>13</td>
+<td>一樣本學習 (One-shot)</td>
+<td>每類只給 1 個樣本</td>
+<td>人臉辨識首見即記</td>
+</tr>
+<tr>
+<td>14</td>
+<td>零樣本學習 (Zero-shot)</td>
+<td>完全沒看過也能分類</td>
+<td>看描述猜動物</td>
+</tr>
+<tr>
+<td>15</td>
+<td>批次學習 (Batch Learning)</td>
+<td>一次用全部資料訓練</td>
+<td>期中考一次到位</td>
+</tr>
+<tr>
+<td>16</td>
+<td>線上學習 (Online Learning)</td>
+<td>資料來就立即更新</td>
+<td>邊看邊學</td>
+</tr>
+<tr>
+<td>17</td>
+<td>增量學習 (Incremental)</td>
+<td>不必全部重訓即更新</td>
+<td>加章節不重讀全書</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a2-模型本質">A2. 模型本質</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18</td>
+<td>鑑別式 (Discriminative)</td>
+<td>學「邊界」分類 / 預測</td>
+<td>畫線分組</td>
+</tr>
+<tr>
+<td>19</td>
+<td>生成式 (Generative)</td>
+<td>學「分布」造新樣本</td>
+<td>模仿畫家</td>
+</tr>
+<tr>
+<td>20</td>
+<td>表徵學習 (Representation)</td>
+<td>自動學有用的特徵</td>
+<td>自己整理重點</td>
+</tr>
+<tr>
+<td>21</td>
+<td>集成學習 (Ensemble)</td>
+<td>多模型集思廣益</td>
+<td>投票最準</td>
+</tr>
+<tr>
+<td>22</td>
+<td>深度學習 (Deep Learning)</td>
+<td>多層神經網路自動學特徵</td>
+<td>層層抽象</td>
+</tr>
+<tr>
+<td>23</td>
+<td>機率式學習 (Probabilistic)</td>
+<td>用機率分布建模</td>
+<td>算機率而非答案</td>
+</tr>
+<tr>
+<td>24</td>
+<td>聯邦學習 (Federated)</td>
+<td>資料不集中,只傳模型參數</td>
+<td>各自練習互傳心得</td>
+</tr>
+<tr>
+<td>25</td>
+<td>分散式學習 (Distributed)</td>
+<td>運算分散在多機</td>
+<td>大家分工算</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3-訓練核心觀念">A3. 訓練核心觀念</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>過擬合 (Overfitting)</td>
+<td>訓練好、測試差</td>
+<td>死背題庫</td>
+</tr>
+<tr>
+<td>27</td>
+<td>欠擬合 (Underfitting)</td>
+<td>訓練、測試都差</td>
+<td>沒讀書</td>
+</tr>
+<tr>
+<td>28</td>
+<td>偏差 (Bias)</td>
+<td>模型「想太少」看不到規律</td>
+<td>太簡單</td>
+</tr>
+<tr>
+<td>29</td>
+<td>變異 (Variance)</td>
+<td>模型「想太多」對雜訊敏感</td>
+<td>太敏感</td>
+</tr>
+<tr>
+<td>30</td>
+<td>偏差–變異權衡</td>
+<td>Bias 與 Variance 不可兼得</td>
+<td>蹺蹺板</td>
+</tr>
+<tr>
+<td>31</td>
+<td>泛化能力 (Generalization)</td>
+<td>模型對「新資料」的表現</td>
+<td>舉一反三</td>
+</tr>
+<tr>
+<td>32</td>
+<td>資料洩漏 (Data Leakage)</td>
+<td>測試資訊偷偷進訓練</td>
+<td>偷看答案</td>
+</tr>
+<tr>
+<td>33</td>
+<td>模型漂移 (Model Drift)</td>
+<td>模型表現隨時間變差</td>
+<td>過期商品</td>
+</tr>
+<tr>
+<td>34</td>
+<td>資料漂移 (Data Drift)</td>
+<td>輸入分佈隨時間變</td>
+<td>顧客口味變</td>
+</tr>
+<tr>
+<td>35</td>
+<td>概念漂移 (Concept Drift)</td>
+<td>輸入–標籤關係變了</td>
+<td>詐欺手法翻新</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a4-評估指標">A4. 評估指標</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>Accuracy 準確率</td>
+<td>全部答對的比例</td>
+<td>整體考試分數</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Precision 精確率</td>
+<td>預測為正中真為正比例</td>
+<td>抓的犯人多少真犯</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Recall 召回率</td>
+<td>真為正中被找出的比例</td>
+<td>真犯人抓到幾成</td>
+</tr>
+<tr>
+<td>39</td>
+<td>F1 分數</td>
+<td>P 與 R 的調和平均</td>
+<td>兩者兼顧</td>
+</tr>
+<tr>
+<td>40</td>
+<td>F-beta</td>
+<td>β&gt;1 重 Recall;β&lt;1 重 Precision</td>
+<td>偏重哪邊看 β</td>
+</tr>
+<tr>
+<td>41</td>
+<td>ROC-AUC</td>
+<td>模型分辨正負類的能力</td>
+<td>越接近 1 越強</td>
+</tr>
+<tr>
+<td>42</td>
+<td>混淆矩陣 (Confusion Matrix)</td>
+<td>TP/FP/TN/FN 表格</td>
+<td>對錯交叉表</td>
+</tr>
+<tr>
+<td>43</td>
+<td>MSE/RMSE/MAE</td>
+<td>迴歸誤差三指標</td>
+<td>MSE 罰大誤差</td>
+</tr>
+<tr>
+<td>44</td>
+<td>R² 決定係數</td>
+<td>模型解釋變異的比例</td>
+<td>0.85 = 解釋 85%</td>
+</tr>
+<tr>
+<td>45</td>
+<td>IoU</td>
+<td>預測框與真實框重疊比例</td>
+<td>重疊越多越準</td>
+</tr>
+<tr>
+<td>46</td>
+<td>mAP</td>
+<td>物件偵測綜合精準度</td>
+<td>IoU 閾值越高越嚴</td>
+</tr>
+<tr>
+<td>47</td>
+<td>BLEU</td>
+<td>機器翻譯 n-gram 相似度</td>
+<td>翻譯像不像</td>
+</tr>
+<tr>
+<td>48</td>
+<td>ROUGE</td>
+<td>摘要召回率指標</td>
+<td>抓到關鍵詞了沒</td>
+</tr>
+<tr>
+<td>49</td>
+<td>MOS</td>
+<td>人耳評語音自然度</td>
+<td>1–5 分主觀打分</td>
+</tr>
+<tr>
+<td>50</td>
+<td>WER 字錯率</td>
+<td>語音辨識錯誤率</td>
+<td>越低越準</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b-科目一-人工智慧技術應用規劃-80-詞">B. 科目一 人工智慧技術應用規劃(80 詞)</h2>
+<h3 id="b1-nlp">B1. NLP</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51</td>
+<td>NLP 自然語言處理</td>
+<td>讓電腦理解 / 產生人話</td>
+<td>翻譯機</td>
+</tr>
+<tr>
+<td>52</td>
+<td>NLU 自然語言理解</td>
+<td>NLP 中「聽懂」階段</td>
+<td>聽得懂</td>
+</tr>
+<tr>
+<td>53</td>
+<td>NLG 自然語言生成</td>
+<td>NLP 中「說出」階段</td>
+<td>說得出</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Tokenization 分詞</td>
+<td>把句子切成詞或子詞</td>
+<td>切水果</td>
+</tr>
+<tr>
+<td>55</td>
+<td>POS 詞性標注</td>
+<td>標每個詞的語法角色</td>
+<td>名/動/形</td>
+</tr>
+<tr>
+<td>56</td>
+<td>NER 命名實體辨識</td>
+<td>抽出人名、地名、金額</td>
+<td>找專有名詞</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Lemmatization 詞形還原</td>
+<td>running → run(保留語意)</td>
+<td>還原原型</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Stemming 詞幹提取</td>
+<td>暴力裁字尾(可能不是字)</td>
+<td>happiness → happi</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Stopword 停用詞</td>
+<td>「的、在、is」等高頻無用詞</td>
+<td>沒重點的字</td>
+</tr>
+<tr>
+<td>60</td>
+<td>One-hot Encoding</td>
+<td>一位 1、其餘 0 的稀疏向量</td>
+<td>開關燈</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Bag of Words</td>
+<td>只算詞頻,忽略順序</td>
+<td>字詞袋裝</td>
+</tr>
+<tr>
+<td>62</td>
+<td>TF-IDF</td>
+<td>詞頻 × 稀有度</td>
+<td>強調關鍵詞</td>
+</tr>
+<tr>
+<td>63</td>
+<td>N-gram</td>
+<td>連續 N 個詞當特徵</td>
+<td>短語片段</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Word2Vec</td>
+<td>預測式靜態詞嵌入</td>
+<td>CBOW / Skip-gram</td>
+</tr>
+<tr>
+<td>65</td>
+<td>CBOW</td>
+<td>上下文 → 預測中心詞</td>
+<td>看周圍猜中間</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Skip-gram</td>
+<td>中心詞 → 預測上下文</td>
+<td>看中間猜周圍</td>
+</tr>
+<tr>
+<td>67</td>
+<td>GloVe</td>
+<td>共現統計矩陣分解詞向量</td>
+<td>全局詞共現</td>
+</tr>
+<tr>
+<td>68</td>
+<td>FastText</td>
+<td>子詞 n-gram 加總,可處理 OOV</td>
+<td>拼字亦可猜</td>
+</tr>
+<tr>
+<td>69</td>
+<td>ELMo</td>
+<td>BiLSTM 語境型詞嵌入</td>
+<td>看上下文變意思</td>
+</tr>
+<tr>
+<td>70</td>
+<td>BERT</td>
+<td>雙向 Transformer + MLM</td>
+<td>雙向理解王</td>
+</tr>
+<tr>
+<td>71</td>
+<td>MLM 遮罩語言模型</td>
+<td>隨機遮詞讓模型猜</td>
+<td>填空練習</td>
+</tr>
+<tr>
+<td>72</td>
+<td>GPT</td>
+<td>單向 Transformer + 自迴歸</td>
+<td>一字接一字</td>
+</tr>
+<tr>
+<td>73</td>
+<td>T5</td>
+<td>所有 NLP 任務都當「文字→文字」</td>
+<td>統一格式</td>
+</tr>
+<tr>
+<td>74</td>
+<td>RNN</td>
+<td>循環神經網路,序列依時序</td>
+<td>一個接一個</td>
+</tr>
+<tr>
+<td>75</td>
+<td>LSTM</td>
+<td>RNN + 三門解決梯度消失</td>
+<td>有記憶閥門</td>
+</tr>
+<tr>
+<td>76</td>
+<td>GRU</td>
+<td>LSTM 簡化版(兩門)</td>
+<td>精簡記憶</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Self-Attention 自注意力</td>
+<td>詞與詞間直接算關聯</td>
+<td>全班互看</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Multi-head Attention</td>
+<td>多組 Attention 看不同子空間</td>
+<td>多角度觀察</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Positional Encoding</td>
+<td>補回位置資訊</td>
+<td>標座號</td>
+</tr>
+<tr>
+<td>80</td>
+<td>RAG 檢索增強生成</td>
+<td>先查資料再生成答案</td>
+<td>開卷考</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Hallucination 幻覺</td>
+<td>LLM 一本正經胡說八道</td>
+<td>編故事</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Prompt Engineering</td>
+<td>設計提示詞引導模型</td>
+<td>下指令藝術</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Few-shot Learning</td>
+<td>Prompt 給幾個範例</td>
+<td>看樣學樣</td>
+</tr>
+<tr>
+<td>84</td>
+<td>Chain-of-Thought (CoT)</td>
+<td>先推理後答案</td>
+<td>寫過程</td>
+</tr>
+<tr>
+<td>85</td>
+<td>Fine-tuning 微調</td>
+<td>用特定領域資料再訓練</td>
+<td>補習班加強</td>
+</tr>
+<tr>
+<td>86</td>
+<td>BLEU / ROUGE</td>
+<td>翻譯 / 摘要評估指標</td>
+<td>比對相似度</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Back-Translation 反向翻譯</td>
+<td>譯回再譯來補語料</td>
+<td>自製平行語料</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Attention Collapse</td>
+<td>注意力分布太平均失焦</td>
+<td>看哪都一樣</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b2-cv">B2. CV</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>89</td>
+<td>Image Classification 影像分類</td>
+<td>整張圖貼一個類別</td>
+<td>這是貓還是狗</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Object Detection 物件偵測</td>
+<td>框出位置 + 類別</td>
+<td>圈出人臉</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Semantic Segmentation 語意分割</td>
+<td>像素分類但不分實體</td>
+<td>全部車輛同色</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Instance Segmentation 實例分割</td>
+<td>像素分類 + 區分個體</td>
+<td>每台車不同色</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Panoptic Segmentation 全景分割</td>
+<td>語意 + 實例整合</td>
+<td>兩者合一</td>
+</tr>
+<tr>
+<td>94</td>
+<td>CNN 卷積神經網路</td>
+<td>用卷積核掃描圖像</td>
+<td>拿放大鏡看局部</td>
+</tr>
+<tr>
+<td>95</td>
+<td>Convolutional Layer 卷積層</td>
+<td>抽局部特徵(邊緣、紋理)</td>
+<td>第一層看線條</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Pooling 池化</td>
+<td>下採樣降維(取最大或平均)</td>
+<td>縮圖</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Local Receptive Field</td>
+<td>卷積核只看小區域</td>
+<td>局部視野</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Parameter Sharing</td>
+<td>同一 kernel 全圖共用</td>
+<td>一把刷子掃全圖</td>
+</tr>
+<tr>
+<td>99</td>
+<td>LeNet</td>
+<td>最早 CNN(手寫數字)</td>
+<td>CNN 鼻祖</td>
+</tr>
+<tr>
+<td>100</td>
+<td>AlexNet</td>
+<td>2012 ImageNet 突破</td>
+<td>DL 元年</td>
+</tr>
+<tr>
+<td>101</td>
+<td>VGG</td>
+<td>深度 19 層 + 3×3 小卷積</td>
+<td>深而簡</td>
+</tr>
+<tr>
+<td>102</td>
+<td>ResNet</td>
+<td>殘差連接,可達 152 層</td>
+<td>跳線解梯度消失</td>
+</tr>
+<tr>
+<td>103</td>
+<td>YOLO</td>
+<td>即時物件偵測</td>
+<td>一次看完</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Faster R-CNN</td>
+<td>區域提議 + 高準確度</td>
+<td>兩階段精準</td>
+</tr>
+<tr>
+<td>105</td>
+<td>U-Net</td>
+<td>編解碼 + Skip,醫學影像</td>
+<td>U 字型</td>
+</tr>
+<tr>
+<td>106</td>
+<td>Mask R-CNN</td>
+<td>Faster R-CNN + 像素遮罩</td>
+<td>加遮罩</td>
+</tr>
+<tr>
+<td>107</td>
+<td>IoU 交集比聯集</td>
+<td>預測框與真實框重疊度</td>
+<td>重疊越多越準</td>
+</tr>
+<tr>
+<td>108</td>
+<td>mAP 平均精準度</td>
+<td>IoU 閾值越高越嚴</td>
+<td>物件偵測指標王</td>
+</tr>
+<tr>
+<td>109</td>
+<td>ViT Vision Transformer</td>
+<td>把圖切片給 Transformer 處理</td>
+<td>圖也用 Attention</td>
+</tr>
+<tr>
+<td>110</td>
+<td>CLIP</td>
+<td>圖文對比學習至共享空間</td>
+<td>看文字找圖</td>
+</tr>
+<tr>
+<td>111</td>
+<td>SAM (Segment Anything)</td>
+<td>Meta 通用分割模型</td>
+<td>任意分割</td>
+</tr>
+<tr>
+<td>112</td>
+<td>LabelImg / CVAT</td>
+<td>影像標註工具</td>
+<td>人工畫框</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b3-生成式-ai">B3. 生成式 AI</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>113</td>
+<td>GAN 對抗生成</td>
+<td>生成器 vs 判別器互相欺騙</td>
+<td>偽造者 vs 警察</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Generator 生成器</td>
+<td>從噪聲做新樣本</td>
+<td>偽造大師</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Discriminator 判別器</td>
+<td>分辨真假樣本</td>
+<td>鑑定師</td>
+</tr>
+<tr>
+<td>116</td>
+<td>Mode Collapse 模式崩潰</td>
+<td>GAN 老產出同樣東西</td>
+<td>沒創意</td>
+</tr>
+<tr>
+<td>117</td>
+<td>WGAN</td>
+<td>用 Wasserstein 距離穩定訓練</td>
+<td>改評分制</td>
+</tr>
+<tr>
+<td>118</td>
+<td>VAE 變分自編碼器</td>
+<td>機率潛在空間 + 重建</td>
+<td>壓縮再解壓</td>
+</tr>
+<tr>
+<td>119</td>
+<td>Diffusion 擴散模型</td>
+<td>逐步去噪生成</td>
+<td>從雪花還原圖</td>
+</tr>
+<tr>
+<td>120</td>
+<td>Stable Diffusion</td>
+<td>開源主流圖像生成</td>
+<td>開源 DALL·E</td>
+</tr>
+<tr>
+<td>121</td>
+<td>DALL·E</td>
+<td>OpenAI 文字→圖像</td>
+<td>畫畫機</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Midjourney</td>
+<td>藝術風格商業生成</td>
+<td>美術館等級</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Autoregressive 自迴歸</td>
+<td>一個接一個生成</td>
+<td>接龍</td>
+</tr>
+<tr>
+<td>124</td>
+<td>RLHF 人類反饋強化學習</td>
+<td>用人類偏好訓練模型</td>
+<td>讓 AI 學人類愛好</td>
+</tr>
+<tr>
+<td>125</td>
+<td>Red Teaming 紅隊</td>
+<td>主動誘發有害輸出找漏洞</td>
+<td>模擬攻擊</td>
+</tr>
+<tr>
+<td>126</td>
+<td>Alignment 對齊</td>
+<td>讓模型符合人類價值</td>
+<td>AI 學做人</td>
+</tr>
+<tr>
+<td>127</td>
+<td>Deepfake 深偽</td>
+<td>AI 偽造影音</td>
+<td>換臉騙術</td>
+</tr>
+<tr>
+<td>128</td>
+<td>Watermarking 浮水印</td>
+<td>標記 AI 生成內容</td>
+<td>蓋章追溯</td>
+</tr>
+<tr>
+<td>129</td>
+<td>Agentic AI 代理式</td>
+<td>能自主規劃多步任務</td>
+<td>小秘書</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Autonomous System 自治系統</td>
+<td>在授權內自主完成</td>
+<td>老闆只設目標</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b4-多模態與部署">B4. 多模態與部署</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>131</td>
+<td>Multimodal AI 多模態</td>
+<td>同時處理多種感知</td>
+<td>五感並用</td>
+</tr>
+<tr>
+<td>132</td>
+<td>Modality 模態</td>
+<td>一種資料類型(文/圖/聲)</td>
+<td>感官</td>
+</tr>
+<tr>
+<td>133</td>
+<td>Early Fusion 早期融合</td>
+<td>在原始資料層整合</td>
+<td>食材先混</td>
+</tr>
+<tr>
+<td>134</td>
+<td>Late Fusion 晚期融合</td>
+<td>各自抽特徵後再合併</td>
+<td>各自烹調最後拼盤</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Batch Serving</td>
+<td>定期批次推論</td>
+<td>每日報表</td>
+</tr>
+<tr>
+<td>136</td>
+<td>Real-time Serving</td>
+<td>即時 API 推論</td>
+<td>秒回</td>
+</tr>
+<tr>
+<td>137</td>
+<td>Edge Serving</td>
+<td>在裝置端推論</td>
+<td>不上雲</td>
+</tr>
+<tr>
+<td>138</td>
+<td>Docker</td>
+<td>容器化執行環境</td>
+<td>把程式裝箱</td>
+</tr>
+<tr>
+<td>139</td>
+<td>Kubernetes (K8s)</td>
+<td>容器編排平台</td>
+<td>貨櫃指揮中心</td>
+</tr>
+<tr>
+<td>140</td>
+<td>Auto Scaling</td>
+<td>流量大就自動加機</td>
+<td>自動擴點</td>
+</tr>
+<tr>
+<td>141</td>
+<td>Canary Release</td>
+<td>5% 流量試新版</td>
+<td>小白鼠先測</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Phased Rollout 漸進部署</td>
+<td>從一個專科逐步擴展</td>
+<td>分區開放</td>
+</tr>
+<tr>
+<td>143</td>
+<td>A/B Testing</td>
+<td>兩版本流量分流比較</td>
+<td>雙盲測試</td>
+</tr>
+<tr>
+<td>144</td>
+<td>MLOps</td>
+<td>ML 版的 DevOps</td>
+<td>ML 自動化流水線</td>
+</tr>
+<tr>
+<td>145</td>
+<td>CI 持續整合</td>
+<td>commit 觸發自動測試</td>
+<td>自動驗收</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Model Registry</td>
+<td>集中管理模型版本</td>
+<td>模型書架</td>
+</tr>
+<tr>
+<td>147</td>
+<td>PSI Population Stability Index</td>
+<td>偵測輸入分佈漂移</td>
+<td>顧客變了沒</td>
+</tr>
+<tr>
+<td>148</td>
+<td>KL Divergence</td>
+<td>衡量分佈差異</td>
+<td>分佈距離尺</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b5-ai-治理與評估">B5. AI 治理與評估</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>149</td>
+<td>POC 概念驗證</td>
+<td>小範圍測試可行性</td>
+<td>試做小樣品</td>
+</tr>
+<tr>
+<td>150</td>
+<td>ROI 投資報酬率</td>
+<td>(回報−成本)/成本</td>
+<td>賺多少倍</td>
+</tr>
+<tr>
+<td>151</td>
+<td>NPV 淨現值</td>
+<td>折現後的總價值</td>
+<td>折現後賺多少</td>
+</tr>
+<tr>
+<td>152</td>
+<td>Payback Period 回收期</td>
+<td>投資多久回本</td>
+<td>幾年回本</td>
+</tr>
+<tr>
+<td>153</td>
+<td>KPI 關鍵績效指標</td>
+<td>量化目標</td>
+<td>業績達標數字</td>
+</tr>
+<tr>
+<td>154</td>
+<td>As-Is / To-Be</td>
+<td>現況流程 / 理想流程</td>
+<td>現在 / 未來</td>
+</tr>
+<tr>
+<td>155</td>
+<td>Stakeholder 利害關係人</td>
+<td>與專案有關的人</td>
+<td>各方勢力</td>
+</tr>
+<tr>
+<td>156</td>
+<td>Risk Matrix 風險矩陣</td>
+<td>機率×影響的二維表</td>
+<td>紅黃綠燈</td>
+</tr>
+<tr>
+<td>157</td>
+<td>XAI 可解釋 AI</td>
+<td>讓 AI 決策可被理解</td>
+<td>解釋為什麼</td>
+</tr>
+<tr>
+<td>158</td>
+<td>SHAP / LIME</td>
+<td>兩大 XAI 解釋工具</td>
+<td>看特徵貢獻</td>
+</tr>
+<tr>
+<td>159</td>
+<td>Model Card 模型說明書</td>
+<td>紀錄模型用途、限制</td>
+<td>模型身分證</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Data Catalog 資料目錄</td>
+<td>集中盤點所有資料</td>
+<td>圖書館目錄</td>
+</tr>
+<tr>
+<td>161</td>
+<td>GDPR</td>
+<td>歐盟個資保護法</td>
+<td>歐洲護資</td>
+</tr>
+<tr>
+<td>162</td>
+<td>PDPA 台灣個資法</td>
+<td>台灣個資保護</td>
+<td>台版 GDPR</td>
+</tr>
+<tr>
+<td>163</td>
+<td>HIPAA</td>
+<td>美國醫療資訊法</td>
+<td>美醫療隱私</td>
+</tr>
+<tr>
+<td>164</td>
+<td>PCI-DSS</td>
+<td>信用卡支付安全標準</td>
+<td>刷卡防護</td>
+</tr>
+<tr>
+<td>165</td>
+<td>GDPR Art.17 刪除權</td>
+<td>用戶可要求刪資料</td>
+<td>被遺忘權</td>
+</tr>
+<tr>
+<td>166</td>
+<td>GDPR Art.22 反對自動化決策</td>
+<td>用戶可要求人工複核</td>
+<td>真人重看</td>
+</tr>
+<tr>
+<td>167</td>
+<td>DPIA 隱私影響評估</td>
+<td>評估資料處理風險</td>
+<td>隱私體檢</td>
+</tr>
+<tr>
+<td>168</td>
+<td>Non-repudiation 不可否認性</td>
+<td>行為可追溯不能賴帳</td>
+<td>簽名作證</td>
+</tr>
+<tr>
+<td>169</td>
+<td>Digital Signature 數位簽章</td>
+<td>加密證明簽署者身分</td>
+<td>電子章</td>
+</tr>
+<tr>
+<td>170</td>
+<td>Adversarial Attack 對抗攻擊</td>
+<td>微小擾動騙過模型</td>
+<td>隱形改造</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="c-科目二-大數據處理分析與應用-80-詞">C. 科目二 大數據處理分析與應用(80 詞)</h2>
+<h3 id="c1-敘述統計">C1. 敘述統計</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>171</td>
+<td>Mean 算術平均</td>
+<td>加總除以個數</td>
+<td>普通平均</td>
+</tr>
+<tr>
+<td>172</td>
+<td>Geometric Mean 幾何平均</td>
+<td>n 個值的乘積開 n 次方</td>
+<td>算成長率用</td>
+</tr>
+<tr>
+<td>173</td>
+<td>Harmonic Mean 調和平均</td>
+<td>n / Σ(1/xᵢ)</td>
+<td>算速率用</td>
+</tr>
+<tr>
+<td>174</td>
+<td>Median 中位數</td>
+<td>排序後中間那個</td>
+<td>不怕極端值</td>
+</tr>
+<tr>
+<td>175</td>
+<td>Mode 眾數</td>
+<td>最常出現的值</td>
+<td>最熱門</td>
+</tr>
+<tr>
+<td>176</td>
+<td>Variance 變異數</td>
+<td>與平均距離平方平均</td>
+<td>散得多遠</td>
+</tr>
+<tr>
+<td>177</td>
+<td>SD 標準差</td>
+<td>變異數開根號</td>
+<td>Var 的平方根</td>
+</tr>
+<tr>
+<td>178</td>
+<td>Range 全距</td>
+<td>最大值 − 最小值</td>
+<td>跨多遠</td>
+</tr>
+<tr>
+<td>179</td>
+<td>IQR 四分位距</td>
+<td>Q3 − Q1</td>
+<td>中間 50% 範圍</td>
+</tr>
+<tr>
+<td>180</td>
+<td>Q1/Q2/Q3 四分位數</td>
+<td>25%、50%、75% 切點</td>
+<td>切四等分</td>
+</tr>
+<tr>
+<td>181</td>
+<td>Box Plot 箱形圖</td>
+<td>視覺化分位數與離群值</td>
+<td>盒鬚圖</td>
+</tr>
+<tr>
+<td>182</td>
+<td>Skewness 偏度</td>
+<td>分佈對稱程度</td>
+<td>尾巴偏哪邊</td>
+</tr>
+<tr>
+<td>183</td>
+<td>Kurtosis 峰度</td>
+<td>尾部厚度與峰尖度</td>
+<td>多尖、多胖尾</td>
+</tr>
+<tr>
+<td>184</td>
+<td>Z-score</td>
+<td>(x−μ)/σ</td>
+<td>離平均幾個 σ</td>
+</tr>
+<tr>
+<td>185</td>
+<td>Outlier 離群值</td>
+<td>偏離整體的極端值</td>
+<td>班上特例</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c2-機率分佈">C2. 機率分佈</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>186</td>
+<td>PMF 機率質量函數</td>
+<td>離散值的點機率</td>
+<td>骰子各面機率</td>
+</tr>
+<tr>
+<td>187</td>
+<td>PDF 機率密度函數</td>
+<td>連續值的密度</td>
+<td>點密度</td>
+</tr>
+<tr>
+<td>188</td>
+<td>CDF 累積分佈函數</td>
+<td>機率累加到某值</td>
+<td>累計到此</td>
+</tr>
+<tr>
+<td>189</td>
+<td>E(X) 期望值</td>
+<td>隨機變數平均</td>
+<td>長期平均</td>
+</tr>
+<tr>
+<td>190</td>
+<td>Var(X) 變異數</td>
+<td>平方偏差平均</td>
+<td>散開程度</td>
+</tr>
+<tr>
+<td>191</td>
+<td>Bernoulli 伯努利</td>
+<td>單次成敗試驗</td>
+<td>拋一次硬幣</td>
+</tr>
+<tr>
+<td>192</td>
+<td>Binomial 二項分佈</td>
+<td>n 次伯努利的成功次數</td>
+<td>拋 n 次</td>
+</tr>
+<tr>
+<td>193</td>
+<td>Poisson 卜瓦松</td>
+<td>固定時間內事件數</td>
+<td>平均 λ 次</td>
+</tr>
+<tr>
+<td>194</td>
+<td>Normal 常態分佈</td>
+<td>鐘型對稱</td>
+<td>鐘形曲線</td>
+</tr>
+<tr>
+<td>195</td>
+<td>Uniform 均勻分佈</td>
+<td>各值機率相同</td>
+<td>機率扁平</td>
+</tr>
+<tr>
+<td>196</td>
+<td>Exponential 指數分佈</td>
+<td>等待時間;無記憶性</td>
+<td>不管等多久從頭算</td>
+</tr>
+<tr>
+<td>197</td>
+<td>Chi-square 卡方</td>
+<td>常態平方和</td>
+<td>用於卡方檢定</td>
+</tr>
+<tr>
+<td>198</td>
+<td>CLT 中央極限定理</td>
+<td>樣本均值趨近常態</td>
+<td>平均一定鐘形</td>
+</tr>
+<tr>
+<td>199</td>
+<td>Lognormal 對數常態</td>
+<td>取 log 後為常態</td>
+<td>偏態變對稱</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c3-假設檢定">C3. 假設檢定</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>H₀ 虛無假設</td>
+<td>「沒有差異」的預設立場</td>
+<td>嫌犯無罪推定</td>
+</tr>
+<tr>
+<td>201</td>
+<td>H₁ 對立假設</td>
+<td>「有差異」的主張</td>
+<td>想證明的事</td>
+</tr>
+<tr>
+<td>202</td>
+<td>α 顯著水準</td>
+<td>容許型一錯誤上限</td>
+<td>誤判紅線</td>
+</tr>
+<tr>
+<td>203</td>
+<td>p 值</td>
+<td>「假如 H₀ 真」出現此資料機率</td>
+<td>p 越小越可疑</td>
+</tr>
+<tr>
+<td>204</td>
+<td>Type I Error 型一錯誤</td>
+<td>誤拒 H₀(假警報)</td>
+<td>把好人當壞人</td>
+</tr>
+<tr>
+<td>205</td>
+<td>Type II Error 型二錯誤</td>
+<td>誤留 H₀(漏判)</td>
+<td>把壞人放走</td>
+</tr>
+<tr>
+<td>206</td>
+<td>Power 檢定力</td>
+<td>1 − β,正確拒絕能力</td>
+<td>抓壞人的本事</td>
+</tr>
+<tr>
+<td>207</td>
+<td>t-test t 檢定</td>
+<td>比較平均(σ 未知)</td>
+<td>平均差異測試</td>
+</tr>
+<tr>
+<td>208</td>
+<td>Paired t-test 配對 t</td>
+<td>同人前後測差值</td>
+<td>治療前後</td>
+</tr>
+<tr>
+<td>209</td>
+<td>Two-proportion Z 雙比例 Z</td>
+<td>兩組比例差檢定</td>
+<td>良率比較</td>
+</tr>
+<tr>
+<td>210</td>
+<td>ANOVA 變異數分析</td>
+<td>三組以上平均比較</td>
+<td>多組均值差</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Chi-square Test 卡方檢定</td>
+<td>類別變數獨立性 / 適配度</td>
+<td>類別關聯</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Pearson r</td>
+<td>線性相關係數 −1~1</td>
+<td>線性關聯強度</td>
+</tr>
+<tr>
+<td>213</td>
+<td>Spearman ρ</td>
+<td>等級相關係數</td>
+<td>排序關聯</td>
+</tr>
+<tr>
+<td>214</td>
+<td>Mann-Whitney U</td>
+<td>非參數兩組獨立比較</td>
+<td>t 的非參數版</td>
+</tr>
+<tr>
+<td>215</td>
+<td>Bonferroni</td>
+<td>多重檢定 α 校正</td>
+<td>切蛋糕分配 α</td>
+</tr>
+<tr>
+<td>216</td>
+<td>CI 信賴區間</td>
+<td>母體參數可能落的範圍</td>
+<td>估計區間</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c4-資料工程">C4. 資料工程</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>217</td>
+<td>5V</td>
+<td>Volume/Variety/Velocity/Veracity/Value</td>
+<td>大數據五大特性</td>
+</tr>
+<tr>
+<td>218</td>
+<td>Structured 結構化</td>
+<td>表格欄位固定</td>
+<td>Excel 表</td>
+</tr>
+<tr>
+<td>219</td>
+<td>Semi-structured 半結構化</td>
+<td>有結構但欄位彈性</td>
+<td>JSON、XML</td>
+</tr>
+<tr>
+<td>220</td>
+<td>Unstructured 非結構化</td>
+<td>無固定格式</td>
+<td>影像、文字、語音</td>
+</tr>
+<tr>
+<td>221</td>
+<td>MCAR 完全隨機缺失</td>
+<td>缺失與任何變數無關</td>
+<td>純隨機</td>
+</tr>
+<tr>
+<td>222</td>
+<td>MAR 隨機缺失</td>
+<td>缺失與其他變數有關</td>
+<td>可預測</td>
+</tr>
+<tr>
+<td>223</td>
+<td>MNAR 非隨機缺失</td>
+<td>缺失與該值本身相關</td>
+<td>高收入不填薪資</td>
+</tr>
+<tr>
+<td>224</td>
+<td>ETL</td>
+<td>抽取 / 轉換 / 載入</td>
+<td>資料搬運三步驟</td>
+</tr>
+<tr>
+<td>225</td>
+<td>Data Lake 資料湖</td>
+<td>任意格式儲存,事後解析</td>
+<td>湖中啥都丟</td>
+</tr>
+<tr>
+<td>226</td>
+<td>Data Warehouse 資料倉儲</td>
+<td>結構化、強治理</td>
+<td>整理好的書庫</td>
+</tr>
+<tr>
+<td>227</td>
+<td>Data Lakehouse 資料湖倉</td>
+<td>Lake + Warehouse 結合</td>
+<td>湖加倉</td>
+</tr>
+<tr>
+<td>228</td>
+<td>HDFS</td>
+<td>Hadoop 分散式檔案系統</td>
+<td>大檔切片存多機</td>
+</tr>
+<tr>
+<td>229</td>
+<td>NoSQL</td>
+<td>非關聯式資料庫總稱</td>
+<td>不只 SQL</td>
+</tr>
+<tr>
+<td>230</td>
+<td>Key-Value DB</td>
+<td>鍵值對資料庫</td>
+<td>字典</td>
+</tr>
+<tr>
+<td>231</td>
+<td>Document DB</td>
+<td>文件型資料庫</td>
+<td>一卷一卷的</td>
+</tr>
+<tr>
+<td>232</td>
+<td>Graph DB</td>
+<td>圖形資料庫</td>
+<td>節點 + 邊</td>
+</tr>
+<tr>
+<td>233</td>
+<td>ACID</td>
+<td>原子/一致/隔離/持久</td>
+<td>交易四特性</td>
+</tr>
+<tr>
+<td>234</td>
+<td>Atomicity 原子性</td>
+<td>全部成功或全部回復</td>
+<td>全有或全無</td>
+</tr>
+<tr>
+<td>235</td>
+<td>Consistency 一致性</td>
+<td>滿足完整性規則</td>
+<td>規則不破</td>
+</tr>
+<tr>
+<td>236</td>
+<td>Isolation 隔離性</td>
+<td>並行交易不互擾</td>
+<td>各自為政</td>
+</tr>
+<tr>
+<td>237</td>
+<td>Durability 持久性</td>
+<td>已提交永久保存</td>
+<td>不會消失</td>
+</tr>
+<tr>
+<td>238</td>
+<td>CAP</td>
+<td>一致/可用/分區容忍三選二</td>
+<td>取捨三角</td>
+</tr>
+<tr>
+<td>239</td>
+<td>RBAC</td>
+<td>角色為基存取控制</td>
+<td>看角色給權限</td>
+</tr>
+<tr>
+<td>240</td>
+<td>Zero Trust 零信任</td>
+<td>永遠不預設信任</td>
+<td>從不放心</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c5-處理框架與分析">C5. 處理框架與分析</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>241</td>
+<td>Hadoop / MapReduce</td>
+<td>批次分散運算經典</td>
+<td>老牌大數據</td>
+</tr>
+<tr>
+<td>242</td>
+<td>Spark</td>
+<td>記憶體運算、迭代快</td>
+<td>Hadoop 加速版</td>
+</tr>
+<tr>
+<td>243</td>
+<td>Flink</td>
+<td>低延遲串流引擎</td>
+<td>即時處理</td>
+</tr>
+<tr>
+<td>244</td>
+<td>Beam</td>
+<td>批次 + 串流統一抽象</td>
+<td>跨平台抽象</td>
+</tr>
+<tr>
+<td>245</td>
+<td>Kafka</td>
+<td>訊息佇列(串流)</td>
+<td>大水管</td>
+</tr>
+<tr>
+<td>246</td>
+<td>Airflow</td>
+<td>任務排程平台</td>
+<td>流程編排器</td>
+</tr>
+<tr>
+<td>247</td>
+<td>HyperLogLog</td>
+<td>估計不重複數量</td>
+<td>算「有幾種」</td>
+</tr>
+<tr>
+<td>248</td>
+<td>Count-Min Sketch</td>
+<td>估計高頻項</td>
+<td>Top-K 找熱門</td>
+</tr>
+<tr>
+<td>249</td>
+<td>Welford's Method</td>
+<td>線上算均值/變異數</td>
+<td>邊收邊算</td>
+</tr>
+<tr>
+<td>250</td>
+<td>Reservoir Sampling</td>
+<td>串流隨機抽樣</td>
+<td>蓄水池抽樣</td>
+</tr>
+<tr>
+<td>251</td>
+<td>t-digest</td>
+<td>近似分位數</td>
+<td>估 Q1/Q3 用</td>
+</tr>
+<tr>
+<td>252</td>
+<td>ARIMA</td>
+<td>經典時序模型</td>
+<td>自迴歸 + 差分 + 移動平均</td>
+</tr>
+<tr>
+<td>253</td>
+<td>Prophet</td>
+<td>Meta 開源時序工具</td>
+<td>季節 + 節慶友善</td>
+</tr>
+<tr>
+<td>254</td>
+<td>LDA Topic Model</td>
+<td>文本主題模型</td>
+<td>自動找話題</td>
+</tr>
+<tr>
+<td>255</td>
+<td>Apriori</td>
+<td>購物籃關聯規則演算法</td>
+<td>啤酒尿布</td>
+</tr>
+<tr>
+<td>256</td>
+<td>Support 支持度</td>
+<td>同時出現的比例</td>
+<td>共現多少</td>
+</tr>
+<tr>
+<td>257</td>
+<td>Confidence 信賴度</td>
+<td>條件機率 P(B</td>
+<td>A)</td>
+</tr>
+<tr>
+<td>258</td>
+<td>Lift 提升度</td>
+<td>&gt;1 為正向關聯</td>
+<td>比隨機強多少</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c6-視覺化與隱私">C6. 視覺化與隱私</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>259</td>
+<td>Histogram 直方圖</td>
+<td>看連續值分佈</td>
+<td>分桶高度</td>
+</tr>
+<tr>
+<td>260</td>
+<td>KDE 核密度估計</td>
+<td>平滑分佈曲線</td>
+<td>平滑直方圖</td>
+</tr>
+<tr>
+<td>261</td>
+<td>Heatmap 熱力圖</td>
+<td>顏色強度顯示矩陣值</td>
+<td>深淺看大小</td>
+</tr>
+<tr>
+<td>262</td>
+<td>Correlation Matrix</td>
+<td>多變數兩兩相關係數表</td>
+<td>變數關係表</td>
+</tr>
+<tr>
+<td>263</td>
+<td>Tufte Data Density</td>
+<td>同空間最大化資訊</td>
+<td>不浪費版面</td>
+</tr>
+<tr>
+<td>264</td>
+<td>Tableau / Power BI</td>
+<td>商業 BI 工具</td>
+<td>拖拉拉做圖</td>
+</tr>
+<tr>
+<td>265</td>
+<td>Grafana</td>
+<td>即時監控儀表板</td>
+<td>即時告警牆</td>
+</tr>
+<tr>
+<td>266</td>
+<td>PII 個資</td>
+<td>直接可識別個人資訊</td>
+<td>姓名、ID</td>
+</tr>
+<tr>
+<td>267</td>
+<td>Quasi-Identifier 準識別</td>
+<td>組合可推回個人</td>
+<td>出生 + 郵遞區號</td>
+</tr>
+<tr>
+<td>268</td>
+<td>Anonymization 匿名化</td>
+<td>移除可識別資訊</td>
+<td>蓋掉名字</td>
+</tr>
+<tr>
+<td>269</td>
+<td>Pseudonymization 偽匿名</td>
+<td>換代碼但可還原</td>
+<td>用化名</td>
+</tr>
+<tr>
+<td>270</td>
+<td>k-Anonymity</td>
+<td>k 筆紀錄具相同準識別組合</td>
+<td>至少 k 個雙胞胎</td>
+</tr>
+<tr>
+<td>271</td>
+<td>Differential Privacy 差分隱私</td>
+<td>加噪保護單筆存在</td>
+<td>統計加雜訊</td>
+</tr>
+<tr>
+<td>272</td>
+<td>Federated Learning 聯邦</td>
+<td>不傳原始資料,只傳模型參數</td>
+<td>各家練自己的</td>
+</tr>
+<tr>
+<td>273</td>
+<td>Homomorphic Encryption 同態加密</td>
+<td>加密狀態仍可運算</td>
+<td>鎖著還能算</td>
+</tr>
+<tr>
+<td>274</td>
+<td>MPC 安全多方計算</td>
+<td>多方協作不洩漏各自資料</td>
+<td>暗中合作</td>
+</tr>
+<tr>
+<td>275</td>
+<td>Hash 雜湊</td>
+<td>單向轉固定字串</td>
+<td>不可逆指紋</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="d-科目三-機器學習技術與應用-120-詞">D. 科目三 機器學習技術與應用(120 詞)</h2>
+<h3 id="d1-數學基礎">D1. 數學基礎</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>276</td>
+<td>Bayes 貝氏定理</td>
+<td>P(A</td>
+<td>B)=P(B</td>
+</tr>
+<tr>
+<td>277</td>
+<td>MLE 最大概似</td>
+<td>找最可能產生資料的參數</td>
+<td>「最像」估計</td>
+</tr>
+<tr>
+<td>278</td>
+<td>MAP 最大事後</td>
+<td>MLE + 先驗信念</td>
+<td>加先入為主</td>
+</tr>
+<tr>
+<td>279</td>
+<td>Vector 向量</td>
+<td>數值有序組合</td>
+<td>一串數字</td>
+</tr>
+<tr>
+<td>280</td>
+<td>Matrix 矩陣</td>
+<td>二維數值表</td>
+<td>二維表格</td>
+</tr>
+<tr>
+<td>281</td>
+<td>Tensor 張量</td>
+<td>多維數值陣列</td>
+<td>高維矩陣</td>
+</tr>
+<tr>
+<td>282</td>
+<td>L1 Norm</td>
+<td>絕對值總和</td>
+<td>曼哈頓距離</td>
+</tr>
+<tr>
+<td>283</td>
+<td>L2 Norm</td>
+<td>平方和開根號</td>
+<td>直線距離</td>
+</tr>
+<tr>
+<td>284</td>
+<td>Eigenvalue 特徵值</td>
+<td>矩陣縮放方向的縮放量</td>
+<td>主軸長度</td>
+</tr>
+<tr>
+<td>285</td>
+<td>Eigenvector 特徵向量</td>
+<td>矩陣作用後方向不變的向量</td>
+<td>主軸方向</td>
+</tr>
+<tr>
+<td>286</td>
+<td>EVD 特徵值分解</td>
+<td>A=QΛQᵀ(限對稱方陣)</td>
+<td>主軸拆解</td>
+</tr>
+<tr>
+<td>287</td>
+<td>SVD 奇異值分解</td>
+<td>M=UΣVᵀ(任意矩陣)</td>
+<td>通用分解王</td>
+</tr>
+<tr>
+<td>288</td>
+<td>Convex 凸函數</td>
+<td>唯一最小值</td>
+<td>碗型</td>
+</tr>
+<tr>
+<td>289</td>
+<td>Non-convex 非凸</td>
+<td>多個局部最小</td>
+<td>山谷地形</td>
+</tr>
+<tr>
+<td>290</td>
+<td>Local Optima 局部最優</td>
+<td>只是附近最低</td>
+<td>小山谷</td>
+</tr>
+<tr>
+<td>291</td>
+<td>Saddle Point 鞍點</td>
+<td>一方向凹一方向凸</td>
+<td>馬鞍形</td>
+</tr>
+<tr>
+<td>292</td>
+<td>Gradient 梯度</td>
+<td>函數變化最快方向</td>
+<td>上坡最陡的路</td>
+</tr>
+<tr>
+<td>293</td>
+<td>Gradient Descent 梯度下降</td>
+<td>沿負梯度更新參數</td>
+<td>走下坡找谷底</td>
+</tr>
+<tr>
+<td>294</td>
+<td>Learning Rate 學習率</td>
+<td>每步走多大</td>
+<td>步伐大小</td>
+</tr>
+<tr>
+<td>295</td>
+<td>Loss Function 損失函數</td>
+<td>衡量預測與真實差距</td>
+<td>錯多少</td>
+</tr>
+<tr>
+<td>296</td>
+<td>MSE 均方誤差</td>
+<td>平方平均(罰大誤差)</td>
+<td>大錯重罰</td>
+</tr>
+<tr>
+<td>297</td>
+<td>Cross-Entropy 交叉熵</td>
+<td>分類常用損失</td>
+<td>機率距離</td>
+</tr>
+<tr>
+<td>298</td>
+<td>Monte Carlo 蒙地卡羅</td>
+<td>隨機抽樣模擬機率</td>
+<td>大量抽樣估算</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d2-優化與正則化">D2. 優化與正則化</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>299</td>
+<td>SGD 隨機梯度下降</td>
+<td>用一筆/小批資料更新</td>
+<td>邊走邊修</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Mini-batch</td>
+<td>小批量更新</td>
+<td>折衷現代主流</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Momentum 動量</td>
+<td>累積過去梯度方向</td>
+<td>慣性續行</td>
+</tr>
+<tr>
+<td>302</td>
+<td>Adagrad</td>
+<td>自適應學習率(歷史平方)</td>
+<td>變動少的給多</td>
+</tr>
+<tr>
+<td>303</td>
+<td>RMSprop</td>
+<td>滑動平均修正 Adagrad</td>
+<td>RNN 友善</td>
+</tr>
+<tr>
+<td>304</td>
+<td>Adam</td>
+<td>Momentum + RMSprop</td>
+<td>最常用王者</td>
+</tr>
+<tr>
+<td>305</td>
+<td>Gradient Clipping 梯度裁剪</td>
+<td>限制梯度上限</td>
+<td>防爆保險絲</td>
+</tr>
+<tr>
+<td>306</td>
+<td>Vanishing Gradient 梯度消失</td>
+<td>反向傳播時梯度趨 0</td>
+<td>深層訊號傳不到</td>
+</tr>
+<tr>
+<td>307</td>
+<td>Exploding Gradient 梯度爆炸</td>
+<td>梯度過大發散</td>
+<td>數值炸裂</td>
+</tr>
+<tr>
+<td>308</td>
+<td>L1 / Lasso</td>
+<td>加絕對值懲罰,稀疏化</td>
+<td>自動特徵選擇</td>
+</tr>
+<tr>
+<td>309</td>
+<td>L2 / Ridge</td>
+<td>加平方懲罰,壓小權重</td>
+<td>不會歸零</td>
+</tr>
+<tr>
+<td>310</td>
+<td>Elastic Net</td>
+<td>L1 + L2 結合</td>
+<td>雙效合一</td>
+</tr>
+<tr>
+<td>311</td>
+<td>Dropout</td>
+<td>隨機關閉神經元</td>
+<td>強迫團隊不靠某人</td>
+</tr>
+<tr>
+<td>312</td>
+<td>Batch Normalization</td>
+<td>批次內標準化</td>
+<td>穩定訓練</td>
+</tr>
+<tr>
+<td>313</td>
+<td>Layer Normalization</td>
+<td>樣本內標準化</td>
+<td>NLP/Transformer 用</td>
+</tr>
+<tr>
+<td>314</td>
+<td>Early Stopping</td>
+<td>驗證變差就停</td>
+<td>見好就收</td>
+</tr>
+<tr>
+<td>315</td>
+<td>Patience 耐心值</td>
+<td>連續 n 輪未改善才停</td>
+<td>等等看再決定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d3-監督式演算法">D3. 監督式演算法</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>316</td>
+<td>Linear Regression 線性迴歸</td>
+<td>連續預測,擬合直線</td>
+<td>直線預測</td>
+</tr>
+<tr>
+<td>317</td>
+<td>OLS 最小平方法</td>
+<td>誤差平方和最小化</td>
+<td>擬合方法經典</td>
+</tr>
+<tr>
+<td>318</td>
+<td>Logistic Regression 邏輯迴歸</td>
+<td>二元分類用 Sigmoid</td>
+<td>機率分類器</td>
+</tr>
+<tr>
+<td>319</td>
+<td>Sigmoid</td>
+<td>把值壓到 (0,1)</td>
+<td>S 曲線</td>
+</tr>
+<tr>
+<td>320</td>
+<td>Softmax</td>
+<td>多類別輸出機率</td>
+<td>多元 Sigmoid</td>
+</tr>
+<tr>
+<td>321</td>
+<td>Decision Tree 決策樹</td>
+<td>一連串 if-else 分裂</td>
+<td>流程圖</td>
+</tr>
+<tr>
+<td>322</td>
+<td>Gini Impurity 吉尼不純度</td>
+<td>樹分裂準則之一</td>
+<td>越純越好</td>
+</tr>
+<tr>
+<td>323</td>
+<td>Information Gain 資訊增益</td>
+<td>用熵衡量分裂好壞</td>
+<td>切後更整齊</td>
+</tr>
+<tr>
+<td>324</td>
+<td>Pruning 剪枝</td>
+<td>砍掉不必要分支</td>
+<td>修剪樹枝</td>
+</tr>
+<tr>
+<td>325</td>
+<td>Random Forest 隨機森林</td>
+<td>多棵樹投票(Bagging)</td>
+<td>群樹智慧</td>
+</tr>
+<tr>
+<td>326</td>
+<td>Bagging</td>
+<td>並行訓練多模型平均</td>
+<td>大家投票</td>
+</tr>
+<tr>
+<td>327</td>
+<td>Boosting</td>
+<td>串行修正前模型錯誤</td>
+<td>後浪修前浪</td>
+</tr>
+<tr>
+<td>328</td>
+<td>AdaBoost</td>
+<td>加權訓練弱分類器</td>
+<td>錯題多練</td>
+</tr>
+<tr>
+<td>329</td>
+<td>GBDT 梯度提升樹</td>
+<td>逐棵擬合殘差</td>
+<td>補上一棵的錯</td>
+</tr>
+<tr>
+<td>330</td>
+<td>XGBoost</td>
+<td>GBDT + 正則 + 並行</td>
+<td>GBDT 加強版</td>
+</tr>
+<tr>
+<td>331</td>
+<td>LightGBM</td>
+<td>Histogram + Leaf-wise</td>
+<td>比 XGBoost 更快</td>
+</tr>
+<tr>
+<td>332</td>
+<td>SVM 支援向量機</td>
+<td>找最大邊界超平面</td>
+<td>兩派之間的中線</td>
+</tr>
+<tr>
+<td>333</td>
+<td>Margin 邊界</td>
+<td>分隔線到最近樣本距離</td>
+<td>越寬越穩</td>
+</tr>
+<tr>
+<td>334</td>
+<td>Support Vector 支援向量</td>
+<td>決定邊界的關鍵點</td>
+<td>邊界上的人</td>
+</tr>
+<tr>
+<td>335</td>
+<td>Kernel Trick 核技巧</td>
+<td>映射高維讓資料可分</td>
+<td>升維變直線</td>
+</tr>
+<tr>
+<td>336</td>
+<td>RBF Kernel</td>
+<td>徑向基函數核</td>
+<td>非線性最常用</td>
+</tr>
+<tr>
+<td>337</td>
+<td>KNN K 近鄰</td>
+<td>看 K 個最近鄰投票</td>
+<td>物以類聚</td>
+</tr>
+<tr>
+<td>338</td>
+<td>Curse of Dimensionality</td>
+<td>維度高所有距離趨同</td>
+<td>高維看不出近遠</td>
+</tr>
+<tr>
+<td>339</td>
+<td>Naive Bayes 樸素貝氏</td>
+<td>假設特徵條件獨立</td>
+<td>簡化貝氏</td>
+</tr>
+<tr>
+<td>340</td>
+<td>Laplace Smoothing 拉普拉斯平滑</td>
+<td>防零機率問題</td>
+<td>加 1 補底</td>
+</tr>
+<tr>
+<td>341</td>
+<td>LDA / QDA</td>
+<td>線性 / 二次判別分析</td>
+<td>機率分類器</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d4-非監督式">D4. 非監督式</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>342</td>
+<td>K-Means</td>
+<td>指定 K 個質心做分群</td>
+<td>物以類聚分 K 堆</td>
+</tr>
+<tr>
+<td>343</td>
+<td>Centroid 質心</td>
+<td>群的平均位置</td>
+<td>群中心</td>
+</tr>
+<tr>
+<td>344</td>
+<td>Elbow Method 手肘法</td>
+<td>找 K 值的轉折點</td>
+<td>看曲線拐彎</td>
+</tr>
+<tr>
+<td>345</td>
+<td>Silhouette Score 輪廓係數</td>
+<td>群聚緊密 + 分離度</td>
+<td>越接近 1 越好</td>
+</tr>
+<tr>
+<td>346</td>
+<td>Hierarchical Clustering 階層分群</td>
+<td>由下而上合併或上而下分裂</td>
+<td>樹狀分群</td>
+</tr>
+<tr>
+<td>347</td>
+<td>Dendrogram 樹狀圖</td>
+<td>階層分群的視覺化</td>
+<td>樹狀層級</td>
+</tr>
+<tr>
+<td>348</td>
+<td>DBSCAN</td>
+<td>密度為基的分群</td>
+<td>找密集點堆</td>
+</tr>
+<tr>
+<td>349</td>
+<td>Core Point 核心點</td>
+<td>ε 內 ≥ MinPts</td>
+<td>DBSCAN 主角</td>
+</tr>
+<tr>
+<td>350</td>
+<td>Border Point 邊界點</td>
+<td>自己非核心但落在 Core 鄰域</td>
+<td>邊緣支持者</td>
+</tr>
+<tr>
+<td>351</td>
+<td>Noise Point 雜訊點</td>
+<td>都不是,被歸為雜訊</td>
+<td>路人甲</td>
+</tr>
+<tr>
+<td>352</td>
+<td>ε / MinPts</td>
+<td>DBSCAN 兩超參數</td>
+<td>半徑 + 最少點</td>
+</tr>
+<tr>
+<td>353</td>
+<td>GMM 高斯混合模型</td>
+<td>用多個常態分群</td>
+<td>多鐘形混合</td>
+</tr>
+<tr>
+<td>354</td>
+<td>EM 演算法</td>
+<td>GMM 訓練法,期望 + 最大化</td>
+<td>反覆估計</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d5-降維-獨立區塊-高頻考">D5. 降維(獨立區塊;高頻考)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>355</td>
+<td>PCA 主成分分析</td>
+<td>找最大變異方向降維</td>
+<td>保留主軸</td>
+</tr>
+<tr>
+<td>356</td>
+<td>LDA 線性判別分析</td>
+<td>監督式降維、最大化類別分離</td>
+<td>唯一監督式</td>
+</tr>
+<tr>
+<td>357</td>
+<td>ICA 獨立成分分析</td>
+<td>拆成統計獨立成分</td>
+<td>訊號分離</td>
+</tr>
+<tr>
+<td>358</td>
+<td>Kernel PCA</td>
+<td>PCA 的非線性延伸</td>
+<td>升維後 PCA</td>
+</tr>
+<tr>
+<td>359</td>
+<td>t-SNE</td>
+<td>非線性視覺化降維</td>
+<td>畫圖看群聚</td>
+</tr>
+<tr>
+<td>360</td>
+<td>UMAP</td>
+<td>比 t-SNE 快的視覺化降維</td>
+<td>t-SNE 快車版</td>
+</tr>
+<tr>
+<td>361</td>
+<td>Autoencoder 自編碼器</td>
+<td>神經網路壓縮再重建</td>
+<td>摺紙再展開</td>
+</tr>
+<tr>
+<td>362</td>
+<td>NMF 非負矩陣分解</td>
+<td>結果非負、易解釋</td>
+<td>主題分析常用</td>
+</tr>
+<tr>
+<td>363</td>
+<td>Random Projection</td>
+<td>隨機矩陣投影降維</td>
+<td>隨機砸線</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d6-異常與關聯">D6. 異常與關聯</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>364</td>
+<td>Isolation Forest 孤立森林</td>
+<td>隨機切分孤立異常點</td>
+<td>異常容易被切出</td>
+</tr>
+<tr>
+<td>365</td>
+<td>One-Class SVM</td>
+<td>學「正常」邊界的 SVM</td>
+<td>找正常範圍</td>
+</tr>
+<tr>
+<td>366</td>
+<td>LOF 局部離群因子</td>
+<td>看局部密度比鄰居稀疏</td>
+<td>跟鄰居比稀疏度</td>
+</tr>
+<tr>
+<td>367</td>
+<td>Apriori 演算法</td>
+<td>找頻繁項集 + 規則</td>
+<td>啤酒尿布找關聯</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d7-深度學習">D7. 深度學習</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>368</td>
+<td>Neural Network 神經網路</td>
+<td>模仿生物神經元疊起來</td>
+<td>多層計算單元</td>
+</tr>
+<tr>
+<td>369</td>
+<td>Perceptron 感知器</td>
+<td>最早的神經元模型</td>
+<td>一個神經元</td>
+</tr>
+<tr>
+<td>370</td>
+<td>MLP 多層感知器</td>
+<td>全連接前饋網路</td>
+<td>標準神經網路</td>
+</tr>
+<tr>
+<td>371</td>
+<td>Backpropagation 反向傳播</td>
+<td>用連鎖律算梯度更新</td>
+<td>從錯誤回推修</td>
+</tr>
+<tr>
+<td>372</td>
+<td>Activation 激活函數</td>
+<td>引入非線性</td>
+<td>神經元開關</td>
+</tr>
+<tr>
+<td>373</td>
+<td>ReLU</td>
+<td>max(0, x),最常用</td>
+<td>負的歸零</td>
+</tr>
+<tr>
+<td>374</td>
+<td>Tanh</td>
+<td>(-1,1) 範圍激活</td>
+<td>Sigmoid 加強</td>
+</tr>
+<tr>
+<td>375</td>
+<td>LeakyReLU</td>
+<td>負區也給小斜率</td>
+<td>不會死亡</td>
+</tr>
+<tr>
+<td>376</td>
+<td>Encoder-Decoder 編碼解碼器</td>
+<td>壓縮再生成的兩段架構</td>
+<td>壓再放</td>
+</tr>
+<tr>
+<td>377</td>
+<td>Transformer</td>
+<td>Self-Attention + 並行架構</td>
+<td>DL 革命</td>
+</tr>
+<tr>
+<td>378</td>
+<td>Q/K/V</td>
+<td>Query/Key/Value 三角色</td>
+<td>提問/鑰匙/答案</td>
+</tr>
+<tr>
+<td>379</td>
+<td>FFN 前饋網路</td>
+<td>Transformer 中的全連接層</td>
+<td>後處理器</td>
+</tr>
+<tr>
+<td>380</td>
+<td>Residual Connection</td>
+<td>跳線連接</td>
+<td>跳級保訊號</td>
+</tr>
+<tr>
+<td>381</td>
+<td>Layer Normalization</td>
+<td>層內歸一化</td>
+<td>穩定 Transformer</td>
+</tr>
+<tr>
+<td>382</td>
+<td>Tokenization</td>
+<td>切詞為模型輸入單位</td>
+<td>切 token</td>
+</tr>
+<tr>
+<td>383</td>
+<td>BERT / GPT / T5 / ViT</td>
+<td>主流 Transformer 變體</td>
+<td>應用全光譜</td>
+</tr>
+<tr>
+<td>384</td>
+<td>Knowledge Distillation 知識蒸餾</td>
+<td>大模型教小模型</td>
+<td>老師教學生</td>
+</tr>
+<tr>
+<td>385</td>
+<td>Quantization 量化</td>
+<td>FP32 → INT8</td>
+<td>數值降精度</td>
+</tr>
+<tr>
+<td>386</td>
+<td>QAT 量化感知訓練</td>
+<td>訓練時即模擬量化</td>
+<td>預習量化</td>
+</tr>
+<tr>
+<td>387</td>
+<td>Pruning 剪枝</td>
+<td>砍掉小權重連結</td>
+<td>修身減肥</td>
+</tr>
+<tr>
+<td>388</td>
+<td>Mixed Precision 混合精度</td>
+<td>FP16 + FP32 訓練</td>
+<td>雙精度加速</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d8-評估與調校">D8. 評估與調校</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>389</td>
+<td>Hold-out</td>
+<td>切訓練 / 驗證 / 測試</td>
+<td>一刀切</td>
+</tr>
+<tr>
+<td>390</td>
+<td>K-fold CV</td>
+<td>切 K 份輪流驗證</td>
+<td>輪流當評審</td>
+</tr>
+<tr>
+<td>391</td>
+<td>Stratified K-fold</td>
+<td>維持類別比例的 K-fold</td>
+<td>比例切</td>
+</tr>
+<tr>
+<td>392</td>
+<td>LOOCV 留一交叉驗證</td>
+<td>每次留一筆驗證</td>
+<td>一個一個試</td>
+</tr>
+<tr>
+<td>393</td>
+<td>Stratified LOOCV</td>
+<td>留一 + 維持比例</td>
+<td>小資料不平衡用</td>
+</tr>
+<tr>
+<td>394</td>
+<td>Time Series CV</td>
+<td>訓練只能看過去</td>
+<td>不能偷看未來</td>
+</tr>
+<tr>
+<td>395</td>
+<td>Rolling Window</td>
+<td>滑動視窗驗證</td>
+<td>視窗向前滑</td>
+</tr>
+<tr>
+<td>396</td>
+<td>Bootstrap</td>
+<td>有放回抽樣評估</td>
+<td>抽多次再平均</td>
+</tr>
+<tr>
+<td>397</td>
+<td>Hyperparameter 超參數</td>
+<td>訓練前要設定的參數</td>
+<td>出廠調節旋鈕</td>
+</tr>
+<tr>
+<td>398</td>
+<td>Grid Search 網格搜尋</td>
+<td>全組合測試</td>
+<td>地毯式搜尋</td>
+</tr>
+<tr>
+<td>399</td>
+<td>Random Search 隨機搜尋</td>
+<td>隨機抽組合測試</td>
+<td>高維更有效率</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bayesian Optimization</td>
+<td>動態調整搜尋方向</td>
+<td>越測越聰明</td>
+</tr>
+<tr>
+<td>401</td>
+<td>AutoML</td>
+<td>自動化模型選擇與調校</td>
+<td>模型懶人包</td>
+</tr>
+<tr>
+<td>402</td>
+<td>SMOTE</td>
+<td>合成少數類樣本</td>
+<td>造假平衡資料</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Undersampling 欠採樣</td>
+<td>砍多數類</td>
+<td>平衡資料簡單法</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Class Weight 類別權重</td>
+<td>給少數類更高權重</td>
+<td>重視少數</td>
+</tr>
+<tr>
+<td>405</td>
+<td>Focal Loss</td>
+<td>強調難分類樣本的損失</td>
+<td>專心學難題</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d9-偏見與治理">D9. 偏見與治理</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>一句話定義</th>
+<th>記憶比喻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>406</td>
+<td>Sampling Bias 抽樣偏差</td>
+<td>訓練樣本不代表整體</td>
+<td>只訪老顧客</td>
+</tr>
+<tr>
+<td>407</td>
+<td>Feature Bias 特徵偏差</td>
+<td>變數與敏感屬性高度相關</td>
+<td>代理特徵</td>
+</tr>
+<tr>
+<td>408</td>
+<td>Label Bias 標籤偏差</td>
+<td>人工標註帶主觀偏見</td>
+<td>標註者偏心</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Demographic Parity 群體平等</td>
+<td>各群體獲正向預測比例相等</td>
+<td>結果公平</td>
+</tr>
+<tr>
+<td>410</td>
+<td>Equal Opportunity 機會平等</td>
+<td>真正例的 TPR 各群相等</td>
+<td>該過的都過</td>
+</tr>
+<tr>
+<td>411</td>
+<td>Equalized Odds</td>
+<td>TPR + FPR 都相等</td>
+<td>雙指標公平</td>
+</tr>
+<tr>
+<td>412</td>
+<td>Adversarial Debiasing 對抗去偏</td>
+<td>訓練時阻止學敏感屬性</td>
+<td>抗偏訓練</td>
+</tr>
+<tr>
+<td>413</td>
+<td>Calibration 結果校準</td>
+<td>各群體分數重新對齊</td>
+<td>調整分數含意</td>
+</tr>
+<tr>
+<td>414</td>
+<td>Threshold Adjustment 門檻調整</td>
+<td>各群分類門檻不同</td>
+<td>對症調門檻</td>
+</tr>
+<tr>
+<td>415</td>
+<td>AIF360 / Fairlearn</td>
+<td>兩大公平性工具</td>
+<td>IBM / 微軟出品</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-高頻陷阱詞-臨場回憶-30-詞">E. 高頻陷阱詞(臨場回憶 30 詞)</h2>
+<blockquote>
+<p>這些是 150 題公告試題反覆出現的「易混 / 易誤」名詞。考前 2 小時再看一次。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名詞</th>
+<th>易誤陷阱</th>
+<th>正解一句話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>416</td>
+<td>Standardization</td>
+<td>「會壓到 [0,1]」是錯的</td>
+<td>那是 Min-Max;Z-score 均值 0 SD 1</td>
+</tr>
+<tr>
+<td>417</td>
+<td>Label Encoding</td>
+<td>「無序類別也可用」是錯的</td>
+<td>會引入虛假順序,用 One-hot</td>
+</tr>
+<tr>
+<td>418</td>
+<td>Accuracy</td>
+<td>「不平衡資料用 Accuracy」是錯的</td>
+<td>用 F1 / Recall / ROC-AUC</td>
+</tr>
+<tr>
+<td>419</td>
+<td>LDA(降維)</td>
+<td>「不需標籤」是錯的</td>
+<td>LDA 是唯一監督式降維</td>
+</tr>
+<tr>
+<td>420</td>
+<td>t-SNE</td>
+<td>「適合建模前處理」是錯的</td>
+<td>主要用於視覺化</td>
+</tr>
+<tr>
+<td>421</td>
+<td>ICA</td>
+<td>「找最大變異」是錯的</td>
+<td>找的是統計獨立成分</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Autoencoder</td>
+<td>「一定線性」是錯的</td>
+<td>通常做非線性降維</td>
+</tr>
+<tr>
+<td>423</td>
+<td>NMF</td>
+<td>「任意正負皆可」是錯的</td>
+<td>只處理非負資料</td>
+</tr>
+<tr>
+<td>424</td>
+<td>生成式模型</td>
+<td>「信用評分卡標準步驟」是錯的</td>
+<td>不屬於傳統評分卡流程</td>
+</tr>
+<tr>
+<td>425</td>
+<td>Adam 動量</td>
+<td>「Adam 沒有動量」是錯的</td>
+<td>Adam「內建」動量 + RMSprop</td>
+</tr>
+<tr>
+<td>426</td>
+<td>過擬合對策</td>
+<td>「擴增特徵」是錯的</td>
+<td>反而提升複雜度</td>
+</tr>
+<tr>
+<td>427</td>
+<td>p &gt; α</td>
+<td>「H₀ 為真」是錯的</td>
+<td>只是「無法拒絕」</td>
+</tr>
+<tr>
+<td>428</td>
+<td>Lift &gt; 1</td>
+<td>「無關」是錯的</td>
+<td>是「正向關聯」</td>
+</tr>
+<tr>
+<td>429</td>
+<td>上鬚(箱形圖)</td>
+<td>「等於最大值」是錯的</td>
+<td>只是不含離群值的最大</td>
+</tr>
+<tr>
+<td>430</td>
+<td>CLT</td>
+<td>「資料本身會變常態」是錯的</td>
+<td>是「樣本均值」會趨常態</td>
+</tr>
+<tr>
+<td>431</td>
+<td>PCA 前處理</td>
+<td>「不需標準化」是錯的</td>
+<td>否則大尺度欄位主導</td>
+</tr>
+<tr>
+<td>432</td>
+<td>二項常態近似</td>
+<td>「樣本大就行」是錯的</td>
+<td>需 np&gt;5 且 n(1−p)&gt;5</td>
+</tr>
+<tr>
+<td>433</td>
+<td>同態加密</td>
+<td>「需先解密才能算」是錯的</td>
+<td>加密狀態下可直接運算</td>
+</tr>
+<tr>
+<td>434</td>
+<td>聯邦學習</td>
+<td>「集中資料訓練」是錯的</td>
+<td>資料不離開本地</td>
+</tr>
+<tr>
+<td>435</td>
+<td>防火牆</td>
+<td>「對抗對抗樣本」是錯的</td>
+<td>對抗攻擊需 Adversarial Training</td>
+</tr>
+<tr>
+<td>436</td>
+<td>DBSCAN</td>
+<td>「需指定 K」是錯的</td>
+<td>用 ε + MinPts</td>
+</tr>
+<tr>
+<td>437</td>
+<td>RNN</td>
+<td>「平行處理」是錯的</td>
+<td>必須序列依時序</td>
+</tr>
+<tr>
+<td>438</td>
+<td>Multi-head</td>
+<td>「為了省參數」是錯的</td>
+<td>為了多子空間關聯</td>
+</tr>
+<tr>
+<td>439</td>
+<td>移除敏感欄位</td>
+<td>「就能消除偏見」是錯的</td>
+<td>代理變數仍會重建偏見</td>
+</tr>
+<tr>
+<td>440</td>
+<td>K-fold + 同時調超參</td>
+<td>「結果可信」是錯的</td>
+<td>會資料洩漏導致樂觀偏差</td>
+</tr>
+<tr>
+<td>441</td>
+<td>線性激活函數</td>
+<td>「多層更強」是錯的</td>
+<td>多層線性 = 單層線性</td>
+</tr>
+<tr>
+<td>442</td>
+<td>Recall vs Precision</td>
+<td>「Recall 高就是好」是錯的</td>
+<td>看任務,漏判代價高才重</td>
+</tr>
+<tr>
+<td>443</td>
+<td>Confidence (Lift)</td>
+<td>「Confidence 高就有用」未必</td>
+<td>需配合 Lift &gt; 1</td>
+</tr>
+<tr>
+<td>444</td>
+<td>XGBoost</td>
+<td>「等於 Random Forest」是錯的</td>
+<td>RF=Bagging;XGB=Boosting</td>
+</tr>
+<tr>
+<td>445</td>
+<td>Hard-coding</td>
+<td>「等於 ML」是錯的</td>
+<td>寫死規則 vs 從資料學</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="使用提示">使用提示</h2>
+<h3 id="製作圖片閃卡建議">製作圖片閃卡建議</h3>
+<p>正面範本:</p>
+<pre><code>名詞:Z-score
+英文:Standardization
+</code></pre>
+<p>背面範本:</p>
+<pre><code>定義:(x − μ) / σ
+比喻:離平均幾個 σ
+陷阱:不會壓到 [0,1](那是 Min-Max)
+</code></pre>
+<h3 id="複習節奏建議-7-天倒數">複習節奏建議(7 天倒數)</h3>
+<ul>
+<li>D7 (5/16):A 共通 50 詞</li>
+<li>D6 (5/17):C 科二 80 詞</li>
+<li>D5 (5/18):D1–D2 數學優化 40 詞</li>
+<li>D4 (5/19):D3–D6 演算法 60 詞</li>
+<li>D3 (5/20):D7–D9 DL + 治理 50 詞</li>
+<li>D2 (5/21):B 科一 80 詞</li>
+<li>D1 (5/22):<strong>只看 E 高頻陷阱詞 30 條 + 主檔 §3 易混表</strong></li>
+</ul>
+<hr />
+<p>來源:三科學習指引 + 150 題中級公告試題 + 三份考試總表(機器學習分類 / 過擬合 / 降維) + 初級全文講義 + 主檔 v3</p>
+  </main>
+</div>
+<script>
+// 目錄高亮 + 搜尋
+(function(){
+    const search = document.getElementById('search');
+    const tocLinks = document.querySelectorAll('.toc a');
+    if (search) {
+        search.addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            tocLinks.forEach(a => {
+                a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
+            });
+        });
+    }
+    const tocToggle = document.querySelector('.toc-toggle');
+    const toc = document.querySelector('.toc');
+    if (tocToggle && toc) {
+        tocToggle.addEventListener('click', () => toc.classList.toggle('show'));
+    }
+})();
+</script>
+</body>
+</html>
